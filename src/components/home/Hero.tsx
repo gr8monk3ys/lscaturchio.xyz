@@ -43,10 +43,12 @@ export function Hero() {
 
       {/* The portrait, in colour and as tall as the cell beside it. */}
       {/* Preloaded, but not `fetchPriority="high"`: on a phone this plate is
-          full-width and sits below the Ask form, so the heading is the LCP
-          there and the portrait must not jump ahead of the hand font. `sizes`
-          follows the cell: the full viewport in one column, a third of it
-          beside the statement. */}
+          full-width and sits below the Ask form, so the statement is the LCP
+          there and the portrait must not jump ahead of its font. `sizes` is the
+          width the image is drawn at, which is not the cell's width: the cell
+          is as tall as the text beside it and `object-cover` scales the
+          near-square file to that height. That is about 125vw in the 4:5 phone
+          cell and 650 to 740px from `md` until 34vw overtakes it. */}
       <figure className="flex flex-col">
         <div className="relative aspect-4/5 flex-1 md:aspect-auto md:min-h-[28rem]">
           <Image
@@ -54,7 +56,7 @@ export function Hero() {
             alt="Lorenzo Scaturchio"
             fill
             priority
-            sizes="(max-width: 767px) 100vw, 34vw"
+            sizes="(max-width: 767px) 125vw, max(740px, 34vw)"
             className="object-cover object-top"
           />
         </div>

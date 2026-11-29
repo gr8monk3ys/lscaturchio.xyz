@@ -50,7 +50,9 @@ const bodyFont = Instrument_Sans({
 });
 
 // The catalogue serif: statements and ledes on the full-bleed plates. Not
-// preloaded, for the same reason as the hand: the portrait is the mobile LCP.
+// preloaded: a root-layout preload is paid on every route and only the home
+// page sets text in it. The statement there is the phone LCP, and with `swap`
+// it paints at once in the fallback serif.
 const serifFont = EB_Garamond({
   subsets: ["latin"],
   display: "swap",

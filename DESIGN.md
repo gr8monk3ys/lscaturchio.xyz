@@ -8,7 +8,7 @@ colors:
   paper: "#e5e2d7"
   paper-card: "#ebe9e0"
   paper-tinted: "#d8d5ca"
-  paper-warm: "#f5ebe0"
+  paper-warm: "#d9d4c4"
   ink: "#1a1f23"
   ink-muted: "#49505a"
   hairline: "#c7c1b3"
@@ -19,8 +19,8 @@ colors:
   night-ink-muted: "#abb0ba"
   night-hairline: "#292c32"
   signal-error: "#a61b1b"
-  signal-success: "#16a249"
-  signal-warning: "#f59f0a"
+  signal-success: "#0d632d"
+  signal-warning: "#7a4f05"
   signal-info: "#3c83f6"
 typography:
   display:
@@ -187,14 +187,14 @@ A warm-grey, low-chroma paper palette with one deep green ink, a sand-toned hair
 - **Paper** (#e5e2d7; `--background`): the page. A pale warm grey, hue 47 at 87% lightness, with the noise grain laid over it. It was #f9f8f5 until the museum redesign.
 - **Paper Card** (#ebe9e0; `--card`): a surface one shade lighter than the page, used for buttons, list rows and cards so they sit on the paper rather than above it.
 - **Paper Tinted** (#d8d5ca; `--muted`): the "recessed" tone. Used at 55% opacity for pressed or secondary surfaces, and full-strength for disabled controls.
-- **Paper Warm** (#f5ebe0; `--accent`): a sand highlight for hover fills and the rare emphasised block.
+- **Paper Warm** (#d9d4c4; `--accent`): the paper one step darker than Paper Tinted, for hover fills and the rare emphasised block. It was the sand highlight #f5ebe0 until the museum redesign, which on the grey paper read lighter than the page.
 - **Ink** (#1a1f23; `--foreground`): body text. A cool near-black with a blue cast that keeps the warm paper from going yellow.
 - **Ink Muted** (#49505a; `--muted-foreground`): captions, wall labels, descriptions, placeholders. Everything that is metadata rather than the work. Darkened from #606976 with the paper: the old value measured 4.26:1 on #e5e2d7, this one 6.24:1 (5.54:1 on Paper Tinted).
 - **Hairline** (#c7c1b3; `--border`): the soft rule of every surface not yet set as a plate. A sand tone, never grey, drawn at 1px and often at 40–90% opacity. **Ink Rule** (`--rule`, Tailwind `border-rule` / `bg-rule` / `divide-rule`): the 1px line between plates and cells. It is Ink (#1a1f23) by day and #6a7181 at night, 3.8:1 on the night page. It is a separate token so restyling a surface as plates never changes a border anywhere else.
 - **Night** (#111317), **Night Card** (#16181d), **Night Tinted** (#25272d), **Night Ink** (#fafafa), **Night Ink Muted** (#abb0ba), **Night Hairline** (#292c32): the dark-mode counterparts, hue 220, cool rather than warm.
 
 ### Signal
-- **Error** (#a61b1b light / #e87c7c dark), **Success** (#16a249), **Warning** (#f59f0a), **Info** (#3c83f6): status colours for form errors, toasts and badges only. Each has a 10–15% tinted background variant. They never appear as decoration.
+- **Error** (#a61b1b light / #e87c7c dark), **Success** (#0d632d light / #21c45d dark), **Warning** (#7a4f05 light / #f59f0a dark), **Info** (#3c83f6): status colours for form errors, toasts and badges only. Each has a 10–15% tinted background variant. They never appear as decoration.
 - Error was #ef4444 in both this document and the stylesheet, which measures **3.58:1 on Paper** — under the 4.5:1 body floor, and this palette renders error text as body copy. Its dark value was shadcn's untouched #7f1d1d at **1.86:1 on night paper**, the only token in the set that got *darker* at night. Both are corrected; the rule they broke is the one below.
 
 ### Named Rules
@@ -277,11 +277,11 @@ A scrim is not elevation: nothing rises, nothing casts. Flat paper holds.
 
 ## Shapes
 
-The form language is soft-cornered paper with one square exception. Buttons and controls use 14px corners (the xl step); small buttons 10px; the shadcn-style Card wrapper 18px; the raw `neu-card` utility 12px. Chips, badges, the ask button and the navigation's control pill are fully round. Radius never goes below 6px on a control, and never above 18px on a container.
+The form language is soft-cornered paper with one square exception. Buttons and controls use 14px corners (the xl step); small buttons 10px; the shadcn-style Card wrapper 18px; the raw `neu-card` utility 12px. Chips and badges are fully round. On the plates the ask button is square and the header carries no control pill. Radius never goes below 6px on a control, and never above 18px on a container.
 
 Two elements are deliberately square: the portrait plate in the masthead (a hairline-bordered square photograph with a mono caption below, like a placard) and the underline input, which has no radius and no box, only a bottom rule. Squareness marks the work; roundness marks the interface.
 
-Borders are always 1px Hairline, frequently at reduced opacity (40% under the nav, 60% above the footer, 70–90% on tinted surfaces). Glass utilities (`glass`, `glass-subtle`, `glass-heavy`: 40–75% paper with 8–20px blur) exist for overlays and are not for content surfaces.
+Borders are always 1px Hairline, frequently at reduced opacity (70–90% on tinted surfaces). The header and footer are the exception: each is closed by a full-strength Ink Rule. Glass utilities (`glass`, `glass-subtle`, `glass-heavy`: 40–75% paper with 8–20px blur) exist for overlays and are not for content surfaces.
 
 This paragraph used to name the command palette as the example, and the palette does not use them: it is opaque `bg-popover` inside a 1px hairline, and it is better that way — glass over body copy at the palette's size smears the text behind it into noise. The implementation was right and the document was wrong, so the document follows it. What the palette needs to read as a layer is the scrim (see the Scrim Rule), not translucency. Glass remains available for chrome that sits over *itself*; the fixed navigation bar was the real instance and no longer uses it.
 
@@ -538,7 +538,7 @@ nothing.
 - **Don't** build SaaS landing-page furniture: gradient blobs, three-column feature tiles, pill badges as decoration, glowing buttons.
 - **Don't** use monospace as a voice. It is the label beside the work, never headings or body copy; the site is not a terminal.
 - **Don't** set the handwriting in body text, controls or labels, and don't set body copy in anything but Instrument Sans, or EB Garamond on a plate.
-- **Don't** use neutral grey for rules or muted surfaces; every neutral is warm paper (hue 30–38) in light mode and cool night (hue 220) in dark.
+- **Don't** use neutral grey for rules or muted surfaces; every neutral is warm-grey paper (hue 42–47) in light mode and cool night (hue 220) in dark.
 - **Don't** introduce a second accent colour; Moss exists for secondary fills and the four signal colours are for status only.
 - **Don't** round the portrait plate or box the underline input; squareness marks the work, roundness marks the interface. Nothing on a plate is rounded.
 - **Don't** define `--spacing-xs..4xl` tokens in `@theme`; in Tailwind v4 they shadow the `max-w-*` container scale and collapse layouts.

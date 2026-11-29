@@ -1075,4 +1075,56 @@ test.describe('design invariants, in the DOM', () => {
       expect(body, `"${gloss}" should be printed on /blog`).toContain(gloss)
     }
   })
+
+  test('no image is drawn larger than the file fetched for it', async ({ page }) => {
+    // `sizes` describes a width, and an `object-cover` image in a cell taller
+    // than its file's ratio is scaled to the cell's height. The home portrait
+    // declared `34vw` for a cell that drew it 679px wide at 1024, fetched
+    // `w=360`, and painted the LCP image at 1.9x.
+    const offenders: string[] = []
+
+    for (const viewport of [
+      { width: 768, height: 1000 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/', { waitUntil: 'networkidle' })
+
+      const bad = await page.evaluate(() => {
+        const out: string[] = []
+        for (const img of Array.from(document.querySelectorAll('img'))) {
+          const fetched = Number(new URL(img.currentSrc || 'x:', location.href).searchParams.get('w'))
+          if (!img.complete || !fetched || !img.naturalWidth) continue
+          const box = img.getBoundingClientRect()
+          if (box.width === 0 || box.height === 0) continue
+          const ratio = img.naturalWidth / img.naturalHeight
+          const drawn =
+            getComputedStyle(img).objectFit === 'cover'
+              ? Math.max(box.width, box.height * ratio)
+              : box.width
+          const scale = (drawn * devicePixelRatio) / fetched
+          if (scale > 1.2) {
+            out.push(
+              `${new URL(img.currentSrc).searchParams.get('url')} fetched w=${fetched}, drawn ${Math.round(drawn)}px (${scale.toFixed(2)}x)`
+            )
+          }
+        }
+        return out
+      })
+
+      offenders.push(...bad.map((line) => `${viewport.width}x${viewport.height}: ${line}`))
+    }
+
+    expect(
+      offenders,
+      [
+        'An image is upscaled past 1.2x, so it paints soft.',
+        'Set `sizes` to the width the image is drawn at: for `object-cover` in a',
+        'tall cell that is the cell height times the file ratio, not the cell width.',
+        '',
+        ...offenders,
+      ].join('\n')
+    ).toEqual([])
+  })
 })
