@@ -8,7 +8,7 @@ People who have been handed a requirements document longer than the system it
 
 In 2001 the FBI hired Science Applications International Corp. to modernize the software its agents used to manage cases. The plan [came in three steps](https://spectrum.ieee.org/who-killed-the-virtual-case-file). First, put the five most heavily used investigative applications behind a point-and-click web interface. Then rebuild the bureau's intranet. Finally, find a way to replace the FBI's 40-odd investigative applications. Among them was Automated Case Support, a system that [debuted in 1995 on a 1970s-era database](https://spectrum.ieee.org/who-killed-the-virtual-case-file). Agents originally reached it through IBM 3270 green-screen terminals and worked through its menus with function keys.
 
-The first step did not survive review. A team of seven assessed the web interface SAIC was designing for ACS. Finished, it would have let agents [point and click their way through](https://spectrum.ieee.org/who-killed-the-virtual-case-file) filling out official forms, "but not much else." Two bureau officials who saw that limitation convinced the FBI's leadership, and then the director, that the bureau needed an entirely new database, interface and applications instead.
+The first step did not survive review. A team of seven assessed the web interface SAIC was designing for ACS. Finished, it would have let agents [point and click their way through](https://spectrum.ieee.org/who-killed-the-virtual-case-file) filling out official forms, "but not much else." Two bureau officials who saw that limitation convinced the bureau's IT chief, and later the director, that the bureau needed an entirely new database, interface and applications instead.
 
 So in December 2001, three months after the September 11 attacks, the FBI [asked SAIC to stop building the web front end](https://spectrum.ieee.org/who-killed-the-virtual-case-file) and design a new application and database that would replace ACS outright. The delivery date moved earlier, to December 2003. The switch would be a flash cutover, which Harry Goldstein's 2005 account in *IEEE Spectrum* describes without decoration: people would log off from ACS on Friday afternoon and log on to the new system on Monday morning.
 
@@ -18,7 +18,7 @@ One sentence in Goldstein's piece sits in parentheses and does more work than mo
 
 ## A pediatrician's law
 
-John Gall was a pediatrician in Ann Arbor who retired in 2001 after [more than 40 years of private practice](https://en.wikipedia.org/wiki/John_Gall_(author)), and who studied how systems fail as a sideline. His 1975 book has a subtitle that runs on for a paragraph, promising "the very first annotated compendium of basic systems axioms" for "scientists, engineers, laboratory workers, administrators, public officials, systems analysts, etc., etc., etc., and the general public."
+John Gall was a pediatrician in Ann Arbor who retired in 2001 after [more than 40 years of private practice](https://en.wikipedia.org/wiki/John_Gall_(author)), and who studied how systems fail as a sideline. His 1975 book, *General Systemantics*, has a subtitle that runs on for a paragraph, promising "the very first annotated compendium of basic systems axioms" for "scientists, engineers, laboratory workers, administrators, public officials, systems analysts, etc., etc., etc., and the general public."
 
 The passage people quote from it:
 
@@ -40,7 +40,7 @@ The proposal [attracted little interest](https://en.wikipedia.org/wiki/History_o
 
 Gall's law has a second edge, and it cuts the people who already own something that works.
 
-In April 2000 Joel Spolsky wrote that Netscape had made ["the single worst strategic mistake that any software company can make"](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/) when it decided to rewrite its browser from scratch. There was never a Netscape 5.0. Version 6.0 was only entering its first public beta, almost three years after 4.0, and Spolsky watched the company sit by while its market share plummeted.
+In April 2000 Joel Spolsky wrote that Netscape had made ["the single worst strategic mistake that any software company can make"](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/) when it decided to rewrite its browser from scratch. There was never a Netscape 5.0. Version 6.0 was only entering its first public beta, almost three years after 4.0, and the company, he wrote, sat by helplessly while its market share plummeted.
 
 His argument was about what old code contains. A two-page function that looks like a mess has grown "little hairs," and each hair is a bug fix. One handles the user who yanks a floppy disk out halfway through reading a file. Another is an ugly `LoadLibrary` call that keeps the program running on old versions of Windows 95. Each of those bugs, he wrote, "took weeks of real-world usage before they were found," and the fix might be a couple of characters. "When you throw away code and start from scratch, you are throwing away all that knowledge."
 
@@ -50,9 +50,9 @@ The Virtual Case File was a rewrite in exactly this sense. ACS was antiquated an
 
 ## The cheap specification
 
-Gall was writing when designing a complex system from scratch was expensive enough that most people couldn't try. The cost worked as a kind of protection. You built something small because something small was what you could afford, and Gall's law got obeyed by default.
+Jorge Arango, who has long promoted Gall's law to students and clients, [explains why it held](https://jarango.com/2026/06/26/still-holds-galls-law/) mostly in terms of money. You can only throw so much cash and so many person-hours at a problem, so teams built minimum viable products. He adds that organisations with more resources break the law more often than scrappy startups. For everyone else, the budget did some of the work the law asks for.
 
-That protection is going. Jorge Arango [put it plainly in June](https://jarango.com/2026/06/26/still-holds-galls-law/): "An afternoon with Claude can yield a comprehensive spec for a very complex system," and further sessions can build a first release with every instrument in the orchestra. His conclusion is that the discipline the budget used to impose now has to be imposed on purpose.
+His point in June was that this protection is going: "An afternoon with Claude can yield a comprehensive spec for a very complex system," and further sessions can build a first release with every instrument in the orchestra. His conclusion is that the discipline the budget used to impose now has to be imposed on purpose.
 
 The FBI's 800 pages took months of meetings; Arango's "comprehensive spec" takes an afternoon. What the two have in common sits underneath the prose. Nobody yet knew which of those pages described the work, and the only way to find out was to put something small in front of an agent with a case to close and watch what they did with it. A specification drafted by a language model has that problem in a stronger form, since its author has never done the work it describes. A document that reads well may still be [a claim nobody has had a reason to check](/blog/audit-only-checks-what-it-reaches), and the cheaper the document, the more of them there are likely to be.
 
