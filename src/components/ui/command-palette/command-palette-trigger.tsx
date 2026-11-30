@@ -19,7 +19,7 @@ export function CommandPaletteTrigger({ className, onOpen }: TriggerProps): Reac
       data-command-palette-trigger
       onClick={onOpen}
       className={cn(
-        'flex items-center gap-2 rounded-lg border border-border/50 bg-muted/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+        'flex items-center gap-2 border border-border/50 bg-muted/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
         className
       )}
     >
@@ -28,7 +28,7 @@ export function CommandPaletteTrigger({ className, onOpen }: TriggerProps): Reac
       <span aria-hidden="true" className="hidden sm:inline">Search</span>
       <kbd
         aria-hidden="true"
-        className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[0.72rem] font-medium"
+        className="hidden sm:inline-flex h-5 items-center gap-1 border bg-muted px-1.5 font-mono text-[0.72rem] font-medium"
       >
         <span className="text-xs">⌘</span>K
       </kbd>

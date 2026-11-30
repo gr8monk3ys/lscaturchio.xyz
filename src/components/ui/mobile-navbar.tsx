@@ -25,7 +25,7 @@ const CommandPalette = dynamic(
     loading: () => (
       <div
         aria-hidden
-        className="h-9 w-9 rounded-lg border border-border/50 bg-muted/40"
+        className="h-9 w-9 border border-border/50 bg-muted/40"
       />
     ),
   }

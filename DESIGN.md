@@ -277,7 +277,7 @@ A scrim is not elevation: nothing rises, nothing casts. Flat paper holds.
 
 ## Shapes
 
-The form language is soft-cornered paper with one square exception. Buttons and controls use 14px corners (the xl step); small buttons 10px; the shadcn-style Card wrapper 18px; the raw `neu-card` utility 12px. Chips and badges are fully round. On the plates the ask button is square and the header carries no control pill. Off the plates, radius never goes below 6px on a control, and never above 18px on a container.
+The form language is soft-cornered paper with one square exception. Buttons and controls use 14px corners (the xl step); small buttons 10px; the shadcn-style Card wrapper 18px; the raw `neu-card` utility 12px. Chips and badges are fully round. On the plates the ask button is square, and the header carries no control pill: its search trigger and theme toggle are square too. Off the plates, radius never goes below 6px on a control, and never above 18px on a container.
 
 Two elements are deliberately square: the portrait plate in the masthead (a square-cornered photograph filling its ruled cell, 4:5 on a phone and as tall as the statement beside it from `md`, with no border of its own) and the underline input, which has no radius and no box, only a bottom rule. Squareness marks the work; roundness marks the interface.
 
@@ -540,7 +540,7 @@ nothing.
 - **Don't** set the handwriting in body text, controls or labels, and don't set body copy in anything but Instrument Sans, or EB Garamond on a plate.
 - **Don't** use neutral grey for rules or muted surfaces; every neutral is warm-grey paper (hue 42–47) in light mode and cool night (hue 220) in dark.
 - **Don't** introduce a second accent colour; Moss exists for secondary fills and the four signal colours are for status only.
-- **Don't** round the portrait plate or box the underline input; squareness marks the work, roundness marks the interface. Nothing a plate sets is rounded; the header's search trigger and theme toggle are shared controls that keep their 10px and 14px corners until the chrome moves over in a later phase.
+- **Don't** round the portrait plate or box the underline input; squareness marks the work, roundness marks the interface. Nothing a plate sets is rounded, and the header's search trigger and theme toggle are square with it.
 - **Don't** define `--spacing-xs..4xl` tokens in `@theme`; in Tailwind v4 they shadow the `max-w-*` container scale and collapse layouts.
 
 - **Don't** ship a skeleton, shimmer or pulsing placeholder; a `loading.tsx` parks the real content behind a script, so the fallback is what a reader without JavaScript keeps.
@@ -554,6 +554,6 @@ Added with the museum redesign. Phase 1 sets the header, the footer and the home
 - **Modest padding.** A cell pads with `plate-cell`, `clamp(14px, 1.5vw, 24px)`. Space inside a cell does the breathing; there is no 64–96px band between plates.
 - **Three voices.** The handwriting for titles, the site name and short notes; EB Garamond for the statement and for ledes and blurbs (`text-statement`, `text-lede`); IBM Plex Mono for the wall label.
 - **Images whole and in colour.** The portrait is a tall cell beside the statement. A project cover takes two thirds of its row at its own 16:10 with its text as the ruled label cell beside it. The ratio is a floor: where the label runs taller than the cover (`lg` to about 1200px) the cover fills the row and loses a little from its sides, rather than leaving the ink ground showing under it.
-- **Flat.** No blur, no pill, and no shadow but the primary ask button's 1px ledge (the Two Sheets Rule). No rounded corner except the header's search trigger and theme toggle, as above.
+- **Flat.** No blur, no pill, and no shadow but the primary ask button's 1px ledge (the Two Sheets Rule). No rounded corner, the header's search trigger and theme toggle included.
 - **One column on a phone.** Every row stacks below `lg` (the masthead below `md`); the currently strip and the footer's site map sit two-up.
 - **Night.** Plates use tokens only, so the dark palette applies unchanged; the rule lifts to #6a7181 so it stays a clear hairline on the night page.
