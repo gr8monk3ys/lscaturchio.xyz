@@ -101,9 +101,10 @@ export async function CurrentlyStrip({ latestPost, latestRepo }: CurrentlyStripP
                 />
                 {item.label}
               </span>
-              {/* Set whole, not truncated: the cell has the room, and an
-                  ellipsis says text is missing without saying what. */}
-              <span className="text-lede text-foreground transition-colors group-hover:text-primary">
+              {/* Set whole, not truncated: an ellipsis says text is missing
+                  without saying what. "Building" is a live repo name, which
+                  can be one unbroken word wider than a phone's cell. */}
+              <span className="text-lede wrap-anywhere text-foreground transition-colors group-hover:text-primary">
                 {item.text}
               </span>
             </Link>

@@ -40,12 +40,7 @@ export function ScrollCaseStudies() {
                 <span className="label-mono shrink-0">{entryNumber}</span>
                 <span className="min-w-0 flex-1">
                   <span className="label-mono block">{item.kicker}</span>
-                  {/* The ellipsis says text is missing without saying what
-                      it was, so the `title` gives it back. */}
-                  <span
-                    title={item.title}
-                    className="block text-base font-semibold text-foreground group-hover:text-primary"
-                  >
+                  <span className="block text-base font-semibold text-foreground group-hover:text-primary">
                     {item.title}
                   </span>
                 </span>
@@ -61,8 +56,8 @@ export function ScrollCaseStudies() {
         </LedgerRows>
       </div>
 
-      {/* Plates: the cover large, in colour and whole (the files are 16:10),
-          with its label as the ruled cell beside it. Sides alternate. */}
+      {/* Plates: the cover large and in colour (the files are 16:10), with
+          its label as the ruled cell beside it. Sides alternate. */}
       {CASE_STUDIES.map((item, index) => {
         const coverSecond = index % 2 === 1;
         return (
@@ -77,13 +72,19 @@ export function ScrollCaseStudies() {
                 : "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
             )}
           >
-            <div className={cn("relative aspect-16/10 w-full", coverSecond && "lg:order-2")}>
+            {/* The ratio is a floor, held by the spacer: the cell itself
+                stretches to its row, so a label taller than the cover (`lg` to
+                about 1200px) crops the cover's sides instead of leaving the
+                grid's ink ground showing beneath it. `sizes` is the drawn
+                width, which there is the row height times 16/10. */}
+            <div className={cn("relative", coverSecond && "lg:order-2")}>
+              <div aria-hidden="true" className="aspect-16/10 w-full" />
               <Image
                 src={item.coverSrc}
                 alt={`${item.title} preview`}
                 fill
                 className="object-cover"
-                sizes="(max-width: 1023px) 100vw, 67vw"
+                sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 80vw, 67vw"
               />
             </div>
 

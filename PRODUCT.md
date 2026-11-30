@@ -116,7 +116,8 @@ set the chat answers from.
 - Existing identity assets: `public/signature.png`, `public/cursive.svg`, the
   favicon and app icons, a hero portrait. Typefaces currently loaded: Lorenzo Hand
   (my own handwriting, display; Fraunces behind it as glyph fallback),
-  Instrument Sans (body), IBM Plex Mono. These are the incumbent
+  Instrument Sans (body), EB Garamond (statements and ledes on the plates),
+  IBM Plex Mono. These are the incumbent
   implementation, not a stated binding constraint; see DESIGN.md when it exists.
 
 ## Evidence on Hand
