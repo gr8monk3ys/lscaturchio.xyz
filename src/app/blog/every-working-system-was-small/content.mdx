@@ -50,19 +50,19 @@ The proposal [attracted little interest](https://en.wikipedia.org/wiki/History_o
 
 Gall's law has a second edge, and it cuts the people who already own something that works.
 
-In April 2000 Joel Spolsky wrote that Netscape had made ["the single worst strategic mistake that any software company can make"](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/) when it decided to rewrite its browser from scratch. There was never a Netscape 5.0. Version 6.0 was only entering its first public beta, almost three years after 4.0, and the company, he wrote, sat by helplessly while its market share plummeted.
+In April 2000, on *Joel on Software*, Joel Spolsky wrote that Netscape had made ["the single worst strategic mistake that any software company can make"](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/) when it decided to rewrite its browser from scratch. There was never a Netscape 5.0. Version 6.0 was only entering its first public beta, almost three years after 4.0, and the company, he wrote, sat by helplessly while its market share plummeted.
 
 His argument was about what old code contains. A two-page function that looks like a mess has grown "little hairs," and each hair is a bug fix. One handles the user who yanks a floppy disk out halfway through reading a file. Another is an ugly `LoadLibrary` call that keeps the program running on old versions of Windows 95. Each of those bugs, he wrote, "took weeks of real-world usage before they were found," and the fix might be a couple of characters. "When you throw away code and start from scratch, you are throwing away all that knowledge."
 
-Set beside Gall, a rewrite is a complex system designed from scratch that happens to share a name with one that worked. The old code's hairs are the record of its evolution from something simple. The new code has the requirements document and none of the hairs.
+Set beside Gall, a rewrite is a complex system designed from scratch to do the job of one that worked. The old code's hairs are the record of its evolution from something simple. The new code has the requirements document and none of the hairs.
 
 The Virtual Case File was a rewrite in exactly this sense. ACS was antiquated and hard to use, and [only the most dedicated agents had the patience to learn it](https://spectrum.ieee.org/who-killed-the-virtual-case-file). It was also the system that held the cases.
 
 ## The cheap specification
 
-Jorge Arango, who has long promoted Gall's law to students and clients, [explains why it held](https://jarango.com/2026/06/26/still-holds-galls-law/) mostly in terms of money. You can only throw so much cash and so many person-hours at a problem, so teams built minimum viable products. He adds that organisations with more resources break the law more often than scrappy startups. For everyone else, the budget did some of the work the law asks for.
+Jorge Arango, who has long promoted Gall's law to students and clients, explains why it held mostly in terms of money in ["Still Holds: Gall's Law"](https://jarango.com/2026/06/26/still-holds-galls-law/), a June 2026 post on his site. You can only throw so much cash and so many person-hours at a problem, so teams built minimum viable products. He adds that organisations with more resources break the law more often than scrappy startups. For everyone else, the budget did some of the work the law asks for.
 
-His point in June was that this protection is going: "An afternoon with Claude can yield a comprehensive spec for a very complex system," and further sessions can build a first release with every instrument in the orchestra. His conclusion is that the discipline the budget used to impose now has to be imposed on purpose.
+His point in that post is that this protection is going: "An afternoon with Claude can yield a comprehensive spec for a very complex system," and further sessions can build a first release with every instrument in the orchestra. His conclusion is that the discipline the budget used to impose now has to be imposed on purpose.
 
 The FBI's 800 pages took months of meetings; Arango's "comprehensive spec" takes an afternoon. What the two have in common sits underneath the prose. Nobody yet knew which of those pages described the work, and the only way to find out was to put something small in front of an agent with a case to close and watch what they did with it. A specification drafted by a language model has that problem in a stronger form, since its author has never done the work it describes. A document that reads well may still be [a claim nobody has had a reason to check](/blog/audit-only-checks-what-it-reaches), and the cheaper the document, the more of them there are likely to be.
 
@@ -71,5 +71,3 @@ The FBI's 800 pages took months of meetings; Arango's "comprehensive spec" takes
 The FBI did eventually get a case management system. It was called Sentinel, and after [several delays, new leadership and a switch to agile development](https://en.wikipedia.org/wiki/Sentinel_(FBI)) it was in use across the bureau on July 1, 2012.
 
 That is eleven years after the contract for the web front end. From December 2001, when the front end was dropped, to April 2005, when the Virtual Case File was, the cases lived in ACS. When Goldstein's article ran that year, ACS was [still in use](https://spectrum.ieee.org/who-killed-the-virtual-case-file), and so was the web interface the bureau's own specialists had put together as a stopgap.
-
-A front end on the old programs, the step the contract had dropped, was the part agents were using.
