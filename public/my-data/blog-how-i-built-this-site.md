@@ -90,7 +90,7 @@ cwebp -q 85 -resize 1920 0 input.jpg -o output.webp
 
 Some individual files were dramatic: coachella.webp went from 16MB to 840KB, a 94.8% reduction, and the portrait dropped from 1.1MB to 124KB. The average across all images landed near 90%.
 
-Beyond images, I lean on dynamic imports to code-split the heavy components, subset the fonts and serve them with `display=swap`, set aggressive cache headers in middleware, and lazy-load anything below the fold. The site ends up scoring 95+ on Lighthouse, with a 1.2s first contentful paint and 2.1s time to interactive.
+Beyond images, I lean on dynamic imports to code-split the heavy components, subset the fonts and serve them with `display=swap`, and lazy-load anything below the fold. Back then I also set aggressive cache headers in middleware; there's no such middleware now. In January 2025 the site scored 95+ on Lighthouse, with a 1.2s first contentful paint and 2.1s time to interactive.
 
 ---
 
@@ -213,7 +213,7 @@ The whole thing is public at [github.com/gr8monk3ys/lscaturchio.xyz](https://git
 
 ### Next.js configuration
 
-This is the 2025 config. The [current one](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/next.config.mjs) is mostly redirects for URLs that moved, wrapped in the Sentry and bot-protection plugins.
+This is the 2025 config. The [current one](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/next.config.mjs) is mostly redirects, security headers and image settings, wrapped in the bot-protection plugin and, when a Sentry DSN is set, in Sentry's.
 
 ```javascript
 // next.config.mjs
@@ -260,7 +260,7 @@ export const POST = withRateLimit(handler, "PUBLIC_READ");
 
 ## Future improvements
 
-In January 2025 the soon list was a view counter and reactions on posts, blog series, and updated-on dates for older pieces. All of it shipped: views and reactions are stored per post, essays sit in [series](/series), and this post carries an updated date at the top. The further-out list went less well. A [stats page](/stats) exists; interactive code playgrounds and a guest-post section aren't here. The someday pile, multi-language support, a React Native app, paid content, is still someday.
+In January 2025 the soon list was a view counter and reactions on posts, blog series, and updated-on dates for older pieces. All of it shipped: views and reactions are stored per post, essays sit in [series](/series), and this post carries an updated date at the top. The further-out list went less well. A [stats page](/stats) exists; interactive code playgrounds and a guest-post section aren't here. From the someday pile, multi-language support shipped: URLs prefixed for Spanish, French, Hindi, Arabic and Chinese, translated in the browser by Google Translate. A React Native app and paid content are still someday.
 
 ---
 
