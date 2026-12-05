@@ -23,11 +23,13 @@ export default defineConfig({
       ],
       // Ratchet: set just below actual coverage so CI fails on regressions.
       // Raise these as coverage improves; never lower them.
+      // Last raised 2026-12-04 to measured 90.7 / 81.9 / 89.0 / 92.2; they had
+      // drifted 4-5 points below it.
       thresholds: {
-        statements: 86,
-        branches: 76,
-        functions: 83,
-        lines: 88,
+        statements: 90,
+        branches: 81,
+        functions: 88,
+        lines: 91,
       },
     },
   },
