@@ -6,3 +6,4 @@ print/
 .env*
 .claude/settings.local.json
 reports/
+CLAUDE.local.md
