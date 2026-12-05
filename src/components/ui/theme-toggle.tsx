@@ -27,7 +27,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="group relative inline-flex h-10 w-10 items-center justify-center rounded-xl neu-button transition-colors"
+      className="group relative inline-flex h-10 w-10 items-center justify-center neu-button transition-colors"
       aria-label="Toggle theme"
     >
       {/* One Pen Rule: muted at rest, Forest Ink on hover/focus. */}

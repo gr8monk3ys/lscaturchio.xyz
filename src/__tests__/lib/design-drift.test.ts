@@ -643,3 +643,27 @@ describe("overlay layers", () => {
     expect(raw, "Use var(--z-index-<layer>) so CSS-only layers sit in the same order.").toEqual([]);
   });
 });
+
+/**
+ * DESIGN.md: nothing on a plate is rounded, the header included. The search
+ * trigger and theme toggle are shared components, so they kept their corners
+ * through the first pass of the redesign and a review had to find them.
+ */
+describe("header controls", () => {
+  const SQUARE = [
+    "src/components/ui/theme-toggle.tsx",
+    "src/components/ui/command-palette/command-palette-trigger.tsx",
+  ];
+
+  it.each(SQUARE)("%s sets no rounded corner", (relative) => {
+    const source = stripComments(fs.readFileSync(path.join(process.cwd(), relative), "utf-8"));
+    const offenders = source
+      .split("\n")
+      .flatMap((line, index) => (/\brounded(?:-[a-z0-9[\]-]+)?\b/.test(line) ? [`${relative}:${index + 1} — ${line.trim()}`] : []));
+
+    expect(
+      offenders,
+      ["Header controls are square. Remove the rounded-* class.", "", ...offenders].join("\n")
+    ).toEqual([]);
+  });
+});
