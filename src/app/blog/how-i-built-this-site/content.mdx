@@ -1,13 +1,15 @@
 export const meta = {
-  title: "How I Built This Site: A Technical Deep Dive",
-  description: "The architecture and decisions behind lscaturchio.xyz, from Next.js 16 to RAG-powered search.",
+  title: "How I Built This Site",
+  description:
+    "The architecture behind lscaturchio.xyz as I built it in January 2025, with notes on which parts have since been replaced.",
   date: "2025-01-19",
+  updated: "2026-12-08",
   image: "/images/blog/how-i-built-this-site.webp",
   tags: ["technology", "AI", "design"],
   stage: "budding",
 };
 
-> **Update, October 2026:** parts of this have changed since I wrote it. The database moved from Supabase to Neon, which is still Postgres with pgvector, so search works the same way. Embeddings now come from OpenAI's `text-embedding-3-small` at 768 dimensions, and when there's no OpenAI key the site falls back to `nomic-embed-text` running in Ollama. The code and setup notes below show the original version.
+> Updated December 2026. This post is dated, and it has aged the way dated posts do. The code below is the January 2025 version; where the prose had stopped being true, I've said so in place. The database moved from Supabase to Neon, still Postgres with pgvector, reached over Neon's HTTP driver with plain SQL and no ORM ([ADR 0003](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/docs/adr/0003-neon-postgres-over-http.md)). The embedding model is now OpenAI's `text-embedding-3-small` at 768 dimensions, and when there's no OpenAI key the site falls back to `nomic-embed-text` running in Ollama ([embeddings.ts](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/src/lib/embeddings.ts)). Search is no longer vector-only either. It runs pgvector and Postgres full-text search side by side and fuses the two rankings ([retrieval.ts](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/src/lib/retrieval.ts)). The stack as it stands, kept up to date, is on the [colophon](/colophon).
 
 ## Why I built this
 
@@ -17,15 +19,15 @@ I wanted a portfolio that showed off my AI and web work, and I also wanted a pla
 
 ### The stack
 
-On the front end I'm running Next.js 16 with the App Router, which gives me server components, streaming, and a development experience I genuinely enjoy. Styling is Tailwind, with dark mode built in. Animations and page transitions go through Framer Motion. Everything is TypeScript in strict mode, with zero `any` types.
+On the front end I'm running Next.js 16 with the App Router, which gives me server components, streaming, and a development experience I genuinely enjoy. Styling is Tailwind, with dark mode built in. Animations go through Framer Motion, loaded only on the few pages that use it; it used to be sold here as doing page transitions too, and there are none now. Everything is TypeScript in strict mode, with zero `any` types.
 
-The backend is mostly Next.js API routes running as serverless functions. Data and vector search live in Supabase (Postgres with pgvector), the chat and embeddings come from the OpenAI API, and the contact form sends through Resend. Hosting is Vercel, with version control and CI/CD on GitHub.
+The backend is mostly Next.js API routes running as serverless functions. Data and vector search lived in Supabase (Postgres with pgvector), the chat and embeddings go to the OpenAI API first (the chat can fall back to OpenRouter or Ollama), and the contact form sends through Resend. Hosting is Vercel, with version control and CI/CD on GitHub.
 
 ### Why these choices?
 
 I picked Next.js over Gatsby or Astro for the server components and streaming SSR, and because the built-in API routes meant I didn't have to stand up a separate backend. The TypeScript support sealed it.
 
-Supabase won over Firebase and MongoDB for one reason above the others: the pgvector extension. Postgres I already knew, the free tier is generous, and being open source matters to me. Semantic search without a second specialized database was the deciding feature.
+Supabase won over Firebase and MongoDB for one reason above the others: the pgvector extension. Postgres I already knew, the free tier is generous, and being open source matters to me. Semantic search without a second specialized database was the deciding feature. That reasoning outlived Supabase itself. When the site moved to Neon the SQL came along unchanged, which is why the migrations still sit in a folder called `supabase/migrations` ([ADR 0003](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/docs/adr/0003-neon-postgres-over-http.md)).
 
 Strict-mode TypeScript was non-negotiable. It catches bugs at compile time, the autocomplete is better, and refactoring stops being scary when the types are doing the bookkeeping for you.
 
@@ -59,7 +61,7 @@ const { data } = await supabase.rpc('match_embeddings', {
 });
 ```
 
-The result is that vague queries still land. Search for "AI stuff" and you get the RAG tutorials and prompt engineering posts, even though none of them contain that phrase. Vector search runs around 50ms on average, and the full API response comes back in roughly 200ms.
+The result is that vague queries still land. Search for "AI stuff" and you get the RAG tutorials and prompt engineering posts, even though none of them contain that phrase. In January 2025, vector search ran around 50ms on average and the full API response came back in roughly 200ms.
 
 ---
 
@@ -82,7 +84,7 @@ export const meta = {
 <CustomComponent prop="value" />
 ```
 
-The custom components that earn their keep are a CodeBlock with a copy button and syntax highlighting, inline newsletter signup forms, and the occasional embedded visualization. I write the prose in markdown, drop into React when a post needs something interactive, and the meta export stays type-safe. The table of contents generates itself from the headings.
+The custom components that earn their keep are a CodeBlock with a copy button and syntax highlighting, sidenotes, and an assumed-audience note. Essay pages also had an inline newsletter signup form, hidden now that signup is paused. I write the prose in markdown, drop into React when a post needs something interactive, and the meta export stays type-safe. The table of contents generates itself from the headings.
 
 ---
 
@@ -97,7 +99,7 @@ cwebp -q 85 -resize 1920 0 input.jpg -o output.webp
 
 Some individual files were dramatic: coachella.webp went from 16MB to 840KB, a 94.8% reduction, and the portrait dropped from 1.1MB to 124KB. The average across all images landed near 90%.
 
-Beyond images, I lean on dynamic imports to code-split the heavy components, subset the fonts and serve them with `display=swap`, set aggressive cache headers in middleware, and lazy-load anything below the fold. The site ends up scoring 95+ on Lighthouse, with a 1.2s first contentful paint and 2.1s time to interactive.
+Beyond images, I lean on dynamic imports to code-split the heavy components, subset the fonts and serve them with `display=swap`, and lazy-load anything below the fold. Back then I also set aggressive cache headers in middleware; there's no such middleware now. In January 2025 the site scored 95+ on Lighthouse, with a 1.2s first contentful paint and 2.1s time to interactive.
 
 ---
 
@@ -117,7 +119,9 @@ export const RATE_LIMIT_POLICIES = {
 export const POST = withRateLimit(handler, "CHAT");
 ```
 
-Chat gets 3 requests a minute, the newsletter and contact form get 3 per five minutes, and cheap public reads share 100 a minute. I kept it in-memory because it has no external dependencies, the lookups are microsecond-fast, and it's plenty for a personal site. If I ever need it to survive across instances I'll move it to Redis, but that day hasn't come.
+Chat gets 3 requests a minute, the newsletter and contact form get 3 per five minutes, and cheap public reads share 100 a minute. I kept it in-memory because it had no external dependencies, the lookups were microsecond-fast, and it was plenty for a personal site. If I ever needed it to survive across instances I'd move it to Redis, I wrote, but that day hadn't come.
+
+It came. An in-memory store only counts per instance, so the limiter now uses Upstash Redis when it's configured, and a circuit breaker drops it back to the per-instance memory store when Upstash fails ([rate-limit.ts](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/src/lib/rate-limit.ts)). Upstash did fail, for a month in September 2026, when the site went over its free-tier quota and every command came back an error.
 
 ---
 
@@ -173,7 +177,7 @@ lscaturchio.xyz/
 └── scripts/                   # Build scripts
 ```
 
-The patterns I hold to: server components by default, with `'use client'` only where I actually need state or effects; components colocated near where they're used; barrel exports to keep imports clean; and types written before the implementation they describe.
+The patterns I hold to: server components by default, with `'use client'` only where I actually need state or effects; components colocated near where they're used; and types written before the implementation they describe.
 
 ---
 
@@ -181,13 +185,15 @@ The patterns I hold to: server components by default, with `'use client'` only w
 
 A few things went better than expected. The App Router's development experience and performance held up. Strict TypeScript caught bugs early and often. Supabase's pgvector turned out to be far less work than I'd feared, and the image optimization paid off for almost no effort.
 
-A few things I'd do differently. Rate limiting went in too late, and the APIs nearly got abused before I added it; that should have been there on day one. Tests came after the features instead of alongside them, the error boundaries still let the occasional crash through, and I had to backfill a lot of documentation I should have written as I went.
+A few things I'd do differently. Rate limiting went in too late, and the APIs nearly got abused before I added it; that should have been there on day one. Tests came after the features instead of alongside them, the error boundaries still let the occasional crash through, and I had to backfill a lot of documentation I should have written as I went. The tests did catch up. A pull request here now has to pass lint, a type check, unit tests with coverage thresholds, a production build and a Playwright run before it can merge ([ci.yml](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/.github/workflows/ci.yml)).
 
 And a few things just surprised me. MDX meta imports don't behave the way I assumed, so I ended up duplicating some metadata. Search params in server components needed Suspense boundaries in more places than I expected. The dark-mode flash forced me into a theme provider backed by storage. And Vercel build timeouts bit me until I moved the heavier image work out of the build.
 
 ---
 
 ## Performance breakdown
+
+I measured these in January 2025 and haven't remeasured them since, so they describe a smaller site than the one you're reading. A number in a dated post is exactly the kind of claim [nothing goes back to check](/blog/audit-only-checks-what-it-reaches).
 
 ### Build time
 - Development: ~3s cold start, ~200ms hot reload
@@ -208,13 +214,15 @@ And a few things just surprised me. MDX meta imports don't behave the way I assu
 
 ## Open source & transparency
 
-The whole thing is public at [github.com/lscaturchio/lscaturchio.xyz](https://github.com/lscaturchio/lscaturchio.xyz): source, commit history, architecture docs, build scripts. What stays private is the obvious set, API keys in `.env.local`, analytics data, and the newsletter list. It's MIT licensed, so fork it and adapt it if it's useful.
+The whole thing is public at [github.com/gr8monk3ys/lscaturchio.xyz](https://github.com/gr8monk3ys/lscaturchio.xyz): source, commit history, architecture docs, build scripts. What stays private is the obvious set, API keys in `.env.local`, analytics data, and the newsletter list. It's licensed under the [GPL-3.0](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/LICENSE), so fork it and adapt it if it's useful.
 
 ---
 
 ## Tech stack deep dive
 
 ### Next.js configuration
+
+This is the 2025 config. The [current one](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/next.config.mjs) is mostly redirects, security headers and image settings, wrapped in the bot-protection plugin and, when a Sentry DSN is set, in Sentry's.
 
 ```javascript
 // next.config.mjs
@@ -233,9 +241,9 @@ export default {
 };
 ```
 
-### Supabase setup
+### Database setup
 
-Three tables do the work: `embeddings` for vector search (1536-dimensional, from OpenAI's ada-002 at the time; it's 768 dimensions from `text-embedding-3-small` now), `newsletter_subscribers` with unsubscribe tokens, and a planned `views` table for page-view tracking. Two RPC functions sit on top, `match_embeddings(query_embedding, threshold, count)` for semantic search and `count_active_subscribers()` for the newsletter stats.
+Three tables did the work at first: `embeddings` for vector search (1536-dimensional, from OpenAI's ada-002 at the time; it's 768 dimensions from `text-embedding-3-small` now), `newsletter_subscribers` with unsubscribe tokens, and a planned `views` table for page-view tracking. The views table stopped being planned. Views, newsletter subscribers and the embeddings live in Neon now; the [guestbook](/guestbook) runs on GitHub Discussions. Two RPC functions sit on top, `match_embeddings(query_embedding, threshold, count)` for semantic search and `count_active_subscribers()` for the newsletter stats.
 
 ### API route patterns
 
@@ -261,7 +269,7 @@ export const POST = withRateLimit(handler, "PUBLIC_READ");
 
 ## Future improvements
 
-Soon I want a view counter and reactions on posts, blog series, and updated-on dates for older pieces. Further out, I'd like interactive code playgrounds, a guest-post section, and a small analytics dashboard. The someday pile, multi-language support, a React Native app, paid content, has been sitting in my notes long enough that I'm honest about it being someday.
+In January 2025 the soon list was a view counter and reactions on posts, blog series, and updated-on dates for older pieces. All of it shipped, though not all of it stayed: views are stored per post, reactions arrived in November 2025 and came out again in February 2026, essays sit in [series](/series), and this post carries an updated date at the top. The further-out list went less well. A [stats page](/stats) exists; interactive code playgrounds and a guest-post section aren't here. From the someday pile, multi-language support shipped: URLs prefixed for Spanish, French, Hindi, Arabic and Chinese, translated in the browser by Google Translate. A React Native app and paid content are still someday.
 
 ---
 
