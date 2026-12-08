@@ -3,7 +3,7 @@ export const meta = {
   description:
     "The architecture behind lscaturchio.xyz as I built it in January 2025, with notes on which parts have since been replaced.",
   date: "2025-01-19",
-  updated: "2026-12-03",
+  updated: "2026-12-08",
   image: "/images/blog/how-i-built-this-site.webp",
   tags: ["technology", "AI", "design"],
   stage: "budding",
@@ -19,9 +19,9 @@ I wanted a portfolio that showed off my AI and web work, and I also wanted a pla
 
 ### The stack
 
-On the front end I'm running Next.js 16 with the App Router, which gives me server components, streaming, and a development experience I genuinely enjoy. Styling is Tailwind, with dark mode built in. Animations and page transitions go through Framer Motion. Everything is TypeScript in strict mode, with zero `any` types.
+On the front end I'm running Next.js 16 with the App Router, which gives me server components, streaming, and a development experience I genuinely enjoy. Styling is Tailwind, with dark mode built in. Animations go through Framer Motion, loaded only on the few pages that use it; it used to be sold here as doing page transitions too, and there are none now. Everything is TypeScript in strict mode, with zero `any` types.
 
-The backend is mostly Next.js API routes running as serverless functions. Data and vector search lived in Supabase (Postgres with pgvector), the chat and embeddings come from the OpenAI API, and the contact form sends through Resend. Hosting is Vercel, with version control and CI/CD on GitHub.
+The backend is mostly Next.js API routes running as serverless functions. Data and vector search lived in Supabase (Postgres with pgvector), the chat and embeddings go to the OpenAI API first (the chat can fall back to OpenRouter or Ollama), and the contact form sends through Resend. Hosting is Vercel, with version control and CI/CD on GitHub.
 
 ### Why these choices?
 
@@ -61,7 +61,7 @@ const { data } = await supabase.rpc('match_embeddings', {
 });
 ```
 
-The result is that vague queries still land. Search for "AI stuff" and you get the RAG tutorials and prompt engineering posts, even though none of them contain that phrase. Vector search runs around 50ms on average, and the full API response comes back in roughly 200ms.
+The result is that vague queries still land. Search for "AI stuff" and you get the RAG tutorials and prompt engineering posts, even though none of them contain that phrase. In January 2025, vector search ran around 50ms on average and the full API response came back in roughly 200ms.
 
 ---
 
@@ -84,7 +84,7 @@ export const meta = {
 <CustomComponent prop="value" />
 ```
 
-The custom components that earn their keep are a CodeBlock with a copy button and syntax highlighting, inline newsletter signup forms, and the occasional embedded visualization. I write the prose in markdown, drop into React when a post needs something interactive, and the meta export stays type-safe. The table of contents generates itself from the headings.
+The custom components that earn their keep are a CodeBlock with a copy button and syntax highlighting, sidenotes, and an assumed-audience note. Essay pages also had an inline newsletter signup form, hidden now that signup is paused. I write the prose in markdown, drop into React when a post needs something interactive, and the meta export stays type-safe. The table of contents generates itself from the headings.
 
 ---
 
@@ -177,7 +177,7 @@ lscaturchio.xyz/
 └── scripts/                   # Build scripts
 ```
 
-The patterns I hold to: server components by default, with `'use client'` only where I actually need state or effects; components colocated near where they're used; barrel exports to keep imports clean; and types written before the implementation they describe.
+The patterns I hold to: server components by default, with `'use client'` only where I actually need state or effects; components colocated near where they're used; and types written before the implementation they describe.
 
 ---
 
@@ -243,7 +243,7 @@ export default {
 
 ### Database setup
 
-Three tables did the work at first: `embeddings` for vector search (1536-dimensional, from OpenAI's ada-002 at the time; it's 768 dimensions from `text-embedding-3-small` now), `newsletter_subscribers` with unsubscribe tokens, and a planned `views` table for page-view tracking. The views table stopped being planned. Views, reactions, the guestbook, newsletter subscribers and the embeddings all live in Neon now ([ADR 0003](https://github.com/gr8monk3ys/lscaturchio.xyz/blob/main/docs/adr/0003-neon-postgres-over-http.md)). Two RPC functions sit on top, `match_embeddings(query_embedding, threshold, count)` for semantic search and `count_active_subscribers()` for the newsletter stats.
+Three tables did the work at first: `embeddings` for vector search (1536-dimensional, from OpenAI's ada-002 at the time; it's 768 dimensions from `text-embedding-3-small` now), `newsletter_subscribers` with unsubscribe tokens, and a planned `views` table for page-view tracking. The views table stopped being planned. Views, newsletter subscribers and the embeddings live in Neon now; the [guestbook](/guestbook) runs on GitHub Discussions. Two RPC functions sit on top, `match_embeddings(query_embedding, threshold, count)` for semantic search and `count_active_subscribers()` for the newsletter stats.
 
 ### API route patterns
 
@@ -269,7 +269,7 @@ export const POST = withRateLimit(handler, "PUBLIC_READ");
 
 ## Future improvements
 
-In January 2025 the soon list was a view counter and reactions on posts, blog series, and updated-on dates for older pieces. All of it shipped: views and reactions are stored per post, essays sit in [series](/series), and this post carries an updated date at the top. The further-out list went less well. A [stats page](/stats) exists; interactive code playgrounds and a guest-post section aren't here. From the someday pile, multi-language support shipped: URLs prefixed for Spanish, French, Hindi, Arabic and Chinese, translated in the browser by Google Translate. A React Native app and paid content are still someday.
+In January 2025 the soon list was a view counter and reactions on posts, blog series, and updated-on dates for older pieces. All of it shipped, though not all of it stayed: views are stored per post, reactions arrived in November 2025 and came out again in February 2026, essays sit in [series](/series), and this post carries an updated date at the top. The further-out list went less well. A [stats page](/stats) exists; interactive code playgrounds and a guest-post section aren't here. From the someday pile, multi-language support shipped: URLs prefixed for Spanish, French, Hindi, Arabic and Chinese, translated in the browser by Google Translate. A React Native app and paid content are still someday.
 
 ---
 
