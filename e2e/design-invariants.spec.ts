@@ -1075,4 +1075,129 @@ test.describe('design invariants, in the DOM', () => {
       expect(body, `"${gloss}" should be printed on /blog`).toContain(gloss)
     }
   })
+
+  test('no image is drawn larger than the file fetched for it', async ({ page }) => {
+    // `sizes` describes a width, and an `object-cover` image in a cell taller
+    // than its file's ratio is scaled to the cell's height. The home portrait
+    // declared `34vw` for a cell that drew it 679px wide at 1024, fetched
+    // `w=360`, and painted the LCP image at 1.9x.
+    const offenders: string[] = []
+
+    for (const viewport of [
+      { width: 768, height: 1000 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/', { waitUntil: 'networkidle' })
+
+      const bad = await page.evaluate(() => {
+        const out: string[] = []
+        for (const img of Array.from(document.querySelectorAll('img'))) {
+          const fetched = Number(new URL(img.currentSrc || 'x:', location.href).searchParams.get('w'))
+          if (!img.complete || !fetched || !img.naturalWidth) continue
+          const box = img.getBoundingClientRect()
+          if (box.width === 0 || box.height === 0) continue
+          const ratio = img.naturalWidth / img.naturalHeight
+          const drawn =
+            getComputedStyle(img).objectFit === 'cover'
+              ? Math.max(box.width, box.height * ratio)
+              : box.width
+          const scale = (drawn * devicePixelRatio) / fetched
+          if (scale > 1.2) {
+            out.push(
+              `${new URL(img.currentSrc).searchParams.get('url')} fetched w=${fetched}, drawn ${Math.round(drawn)}px (${scale.toFixed(2)}x)`
+            )
+          }
+        }
+        return out
+      })
+
+      offenders.push(...bad.map((line) => `${viewport.width}x${viewport.height}: ${line}`))
+    }
+
+    expect(
+      offenders,
+      [
+        'An image is upscaled past 1.2x, so it paints soft.',
+        'Set `sizes` to the width the image is drawn at: for `object-cover` in a',
+        'tall cell that is the cell height times the file ratio, not the cell width.',
+        '',
+        ...offenders,
+      ].join('\n')
+    ).toEqual([])
+  })
+
+  test('every plate cell fills its row', async ({ page }) => {
+    // `plate-grid` draws its rules as a 1px gap over an ink ground, so a cell
+    // shorter than its row leaves that ground showing as a black block. A
+    // cover held to 16:10 beside a taller label did, by 72px at 1024.
+    const offenders: string[] = []
+
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+
+      const bad = await page.evaluate(() => {
+        const out: string[] = []
+        for (const grid of Array.from(document.querySelectorAll('.plate-grid'))) {
+          const rows = new Map<number, DOMRect[]>()
+          for (const cell of Array.from(grid.children)) {
+            const box = cell.getBoundingClientRect()
+            if (box.width === 0 || box.height === 0) continue
+            const top = Math.round(box.top)
+            rows.set(top, [...(rows.get(top) ?? []), box])
+          }
+          for (const boxes of rows.values()) {
+            const tallest = Math.max(...boxes.map((box) => box.height))
+            const short = boxes.filter((box) => tallest - box.height > 1)
+            if (short.length === 0) continue
+            const label = grid.id || grid.className.toString().slice(0, 60)
+            out.push(`${label}: a cell is ${Math.round(tallest - Math.min(...short.map((box) => box.height)))}px short of its row`)
+          }
+        }
+        return out
+      })
+
+      offenders.push(...bad.map((line) => `${viewport.width}x${viewport.height}: ${line}`))
+    }
+
+    expect(
+      offenders,
+      [
+        'A `plate-grid` cell is shorter than its row, so the ink ground shows under it.',
+        'Let the cell stretch (no `aspect-*` or `self-start` on the grid item itself);',
+        'hold a ratio with a spacer inside the cell instead.',
+        '',
+        ...offenders,
+      ].join('\n')
+    ).toEqual([])
+  })
+
+  test('the currently strip wraps an unbroken title inside its cell', async ({ page }) => {
+    // "Building" prints a live repo name. With `truncate` gone and no wrapping
+    // rule, `PersonalizedPodcastGenerator` ran 88px into the next cell at 320.
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto('/')
+
+    const overflow = await page.evaluate(() => {
+      const out: string[] = []
+      for (const text of Array.from(document.querySelectorAll('ul.plate-grid > li > a > span.text-lede'))) {
+        text.textContent = 'PersonalizedPodcastGeneratorForEveryone'
+        const over = text.scrollWidth - text.clientWidth
+        if (over > 0) out.push(`runs ${over}px past its box`)
+      }
+      return { checked: document.querySelectorAll('ul.plate-grid > li > a > span.text-lede').length, out }
+    })
+
+    expect(overflow.checked, 'the strip should have cells to check').toBeGreaterThan(0)
+    expect(
+      overflow.out,
+      'A strip title is wider than its cell. Keep `wrap-anywhere` on the text in currently-strip.tsx.'
+    ).toEqual([])
+  })
 })

@@ -22,8 +22,8 @@ import path from "node:path";
 
 const CSS = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf-8");
 
-/** Approximate Paper and night paper, for contrast maths. */
-const BACKGROUNDS = { light: hslToRgb(38, 20, 97.5), dark: hslToRgb(220, 15, 7.8) };
+/** Paper (`--background`, #e5e2d7 since the museum redesign) and night paper, for contrast maths. */
+const BACKGROUNDS = { light: hslToRgb(47, 21, 87), dark: hslToRgb(220, 15, 7.8) };
 
 function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   const sn = s / 100;
@@ -156,6 +156,66 @@ describe("palette", () => {
       [
         `Body ink must clear 4.5:1 against the ${theme} page.`,
         "--destructive measured 3.58:1 light and 1.86:1 dark, and renders as body copy.",
+        "",
+        ...offenders,
+      ].join("\n")
+    ).toEqual([]);
+  });
+});
+
+/** DESIGN.md frontmatter colour → the token it documents, and the theme. */
+const DOCUMENTED: Record<string, [token: string, theme: "light" | "dark"]> = {
+  "forest-ink": ["primary", "light"],
+  "forest-ink-dark": ["primary", "dark"],
+  moss: ["secondary", "light"],
+  paper: ["background", "light"],
+  "paper-card": ["card", "light"],
+  "paper-tinted": ["muted", "light"],
+  "paper-warm": ["accent", "light"],
+  ink: ["foreground", "light"],
+  "ink-muted": ["muted-foreground", "light"],
+  hairline: ["border", "light"],
+  night: ["background", "dark"],
+  "night-card": ["card", "dark"],
+  "night-tinted": ["muted", "dark"],
+  "night-ink": ["foreground", "dark"],
+  "night-ink-muted": ["muted-foreground", "dark"],
+  "night-hairline": ["border", "dark"],
+  "signal-error": ["destructive", "light"],
+  "signal-success": ["success", "light"],
+  "signal-warning": ["warning", "light"],
+  "signal-info": ["info", "light"],
+};
+
+describe("DESIGN.md palette", () => {
+  const designMd = fs.readFileSync(path.join(process.cwd(), "DESIGN.md"), "utf-8");
+  const tokens = readTokens();
+
+  it("documents the colours globals.css declares", () => {
+    const offenders: string[] = [];
+
+    for (const [name, [token, theme]] of Object.entries(DOCUMENTED)) {
+      const hex = designMd.match(new RegExp(`^\\s*${name}:\\s*"#([0-9a-fA-F]{6})"`, "m"))?.[1];
+      const triple = tokens.get(token)?.[theme];
+      if (hex === undefined || triple === undefined) {
+        offenders.push(`${name} → --${token} (${theme}): missing from DESIGN.md or globals.css`);
+        continue;
+      }
+      const documented = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      const declared = hslToRgb(...triple).map(Math.round);
+      // Two steps per channel: the hexes are rounded from one-decimal HSL.
+      if (documented.some((value, i) => Math.abs(value - (declared[i] ?? NaN)) > 2)) {
+        const actual = declared.map((value) => value.toString(16).padStart(2, "0")).join("");
+        offenders.push(`${name} is #${hex} in DESIGN.md, but --${token} (${theme}) is #${actual}`);
+      }
+    }
+
+    expect(
+      offenders,
+      [
+        "DESIGN.md's `colors:` block must match the tokens in src/app/globals.css.",
+        "Update the hex in the frontmatter and the prose entry that repeats it.",
+        "--accent moved to #d9d4c4 while the document still called it the sand #f5ebe0.",
         "",
         ...offenders,
       ].join("\n")
