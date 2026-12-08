@@ -104,3 +104,4 @@ skills-lock.json
 # Evalite keeps its run history in node_modules/.evalite (already ignored);
 # `evalite export` writes a static copy of the UI here.
 /evalite-export/
+CLAUDE.local.md
