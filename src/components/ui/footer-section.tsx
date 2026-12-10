@@ -5,7 +5,7 @@ import { footerColumns } from "@/constants/navlinks";
 import { socials } from "@/constants/socials";
 
 const iconLinkClass =
-  "inline-flex h-10 w-10 items-center justify-center border border-rule text-foreground transition-colors duration-200 hover:border-primary hover:text-primary";
+  "inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors duration-200 hover:border-primary hover:text-primary";
 /** `min-h-11` on phones: this row measured 20px tall against WCAG 2.5.8's
  *  24px floor. The site map links below already carry `min-h-6`. */
 const utilityLinkClass =
@@ -22,21 +22,19 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    /* `-mt-px`: where the page above ends on its own ink rule (the home
-       plates do), this one lands on it instead of beside it. */
-    <footer className="relative -mt-px border-t border-rule bg-background text-foreground transition-colors duration-300">
-      {/* One ruled row the width of the viewport: the colophon, then a cell
-          per site-map column. Two-up on a phone, with the colophon across. */}
-      <div className="plate-grid grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+    /* The colophon, set like the last page of the book: the same column top
+       rules as every spread above it, then the site map. */
+    <footer className="relative mx-auto w-full max-w-[84rem] bg-background px-[clamp(1.25rem,4vw,4.5rem)] pt-12 text-foreground transition-colors duration-300">
+      <div className="grid grid-cols-2 gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-10 border-t-2 border-primary pt-8 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
         {/* Colophon */}
-        <div className="plate-cell col-span-2 space-y-5 py-8 lg:col-span-1">
+        <div className="col-span-2 space-y-5 lg:col-span-1">
           {/* `text-card-title`, not `text-section-title`. The site name in
               the footer rendered at 34.56px, larger than the content `h2`s
               inside an essay at 30px — so the loudest heading on a page
               about an idea was the author's name at the bottom of it. Same
               rank, quieter type: chrome should not outweigh the thing it
               frames. */}
-          <h2 className="text-card-title">Lorenzo Scaturchio</h2>
+          <h2 className="text-card-title text-primary">Lorenzo Scaturchio</h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             AI systems by day, essays about the world they land in the rest of
             the time. Built with Next.js and Neon — and rebuilt often.
@@ -88,7 +86,7 @@ function Footer() {
 
         {/* Site map */}
         {footerColumns.map((column) => (
-          <nav key={column.name} aria-label={column.name} className="plate-cell py-8">
+          <nav key={column.name} aria-label={column.name}>
             <h3 className="label-mono mb-3 block">
               {column.name}
             </h3>
@@ -109,7 +107,7 @@ function Footer() {
         ))}
       </div>
 
-      <div className="plate-cell flex flex-col items-center justify-between gap-4 border-t border-rule text-center md:flex-row">
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border py-6 text-center md:flex-row">
         <p className="label-mono">
           © {currentYear} · Los Angeles · A garden, not a homepage
         </p>

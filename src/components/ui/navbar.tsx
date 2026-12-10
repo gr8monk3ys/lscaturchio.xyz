@@ -13,10 +13,9 @@ const navLinkBaseClass =
 export function Navbar() {
   return (
     <>
-      {/* A flat signage row the width of the viewport, closed by the same ink
-          rule that divides the plates beneath it. Opaque paper: no shadow and
+      {/* A slim row on opaque paper, closed by a soft hairline: no shadow and
           no blur, so nothing reads through it. */}
-      <header className="site-header fixed top-0 z-chrome hidden border-b border-rule bg-background md:block">
+      <header className="site-header fixed top-0 z-chrome hidden border-b border-border bg-background md:block">
         <div className="w-full px-[clamp(14px,1.5vw,24px)]">
           <div className="flex h-[calc(5rem-1px)] items-center justify-between">
             <div className="w-[200px]">

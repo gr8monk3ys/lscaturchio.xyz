@@ -12,7 +12,7 @@ export function Prose({
       className={clsx(
         className,
         // Gallery reading experience: editorial rhythm on top of Tailwind prose.
-        "prose prose-lg max-w-none prose-gallery",
+        "prose prose-lg max-w-none prose-gallery font-serif",
         "prose-headings:font-display prose-headings:text-foreground prose-headings:font-semibold prose-headings:tracking-tight",
         "prose-p:text-foreground/90 prose-p:leading-relaxed",
         "prose-strong:text-foreground",

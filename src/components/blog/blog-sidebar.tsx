@@ -145,11 +145,11 @@ export function BlogSidebar({ slug }: { slug: string }) {
   return (
     <aside
       data-lenis-prevent
-      className="hidden xl:block xl:sticky xl:top-24 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto xl:py-8"
+      className="hidden xl:block xl:sticky xl:top-24 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto xl:pb-8"
       aria-label="Article sidebar"
     >
       {headings.length > 0 && (
-        <nav className="border border-border p-5" aria-label="Table of contents">
+        <nav className="border-t-2 border-primary pt-5" aria-label="Table of contents">
           <span className="label-mono mb-4 block">On this page</span>
           <ContentsList headings={headings} activeId={activeId} />
         </nav>

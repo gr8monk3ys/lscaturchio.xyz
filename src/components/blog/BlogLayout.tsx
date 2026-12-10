@@ -26,6 +26,8 @@ import { rankThemesForTags } from "@/lib/blog-themes";
 import { getSiteUrl } from "@/lib/site-url";
 import type { BlogPost } from "@/lib/getAllBlogs";
 import { StageBadge } from "@/components/blog/stage-badge";
+import { Gloss } from "@/components/ui/spread";
+import { STAGE_LABELS } from "@/lib/blog-stage";
 
 interface BlogLayoutProps {
   children: ReactNode;
@@ -76,7 +78,7 @@ export function BlogLayout({
       {/* Contents rail on the left, prose on the right. The rail is also first
           in the DOM, so the visual order and the focus order agree: a keyboard
           reader tabs the section list before the essay rather than after it. */}
-      <div className="xl:relative xl:grid xl:grid-cols-[260px_1fr] xl:gap-12 xl:items-start">
+      <div className="xl:relative xl:grid xl:grid-cols-[13rem_minmax(0,36rem)_minmax(13rem,1fr)] xl:gap-12 xl:items-start">
         <BlogSidebar slug={slug} />
 
         {/* `max-w-prose` (65ch), not `max-w-2xl` (672px).
@@ -89,7 +91,7 @@ export function BlogLayout({
             rule says to replace with `max-w-prose` when the scale moves. The
             scale moved. This is the site's most-read surface and the rule was
             written for it. */}
-        <div className="mx-auto max-w-xl xl:mx-0">
+        <div className="mx-auto max-w-xl border-t-2 border-foreground pt-5 xl:mx-0">
           {/* The leaf is the essay's own title. Without it the crumb read
                   "Building rag systems" above an h1 saying "Building RAG
                   Systems in Production" — and the same string went into the
@@ -146,7 +148,7 @@ export function BlogLayout({
                 {post.title}
               </Heading>
 
-              <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">
+              <p className="text-statement mt-5 max-w-2xl text-muted-foreground">
                 {post.description}
               </p>
 
@@ -156,7 +158,7 @@ export function BlogLayout({
 
               {/* Byline as a wall label: the reader who arrived mid-essay
                   should leave knowing who wrote it without hunting. */}
-              <p className="label-mono mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="label-mono mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 xl:hidden">
                 <span className="text-foreground">Lorenzo Scaturchio</span>
                 <span aria-hidden className="text-foreground/25">·</span>
                 <span>Los Angeles</span>
@@ -271,6 +273,27 @@ export function BlogLayout({
           </article>
         </div>
 
+        {/* The margin: who wrote this, what the stage claims, and the threads
+            it belongs to. From `xl` only; below it the byline row and the
+            Explore row carry the same facts inline. */}
+        <aside
+          aria-label="About this essay"
+          className="hidden space-y-6 border-t-2 border-primary pt-5 xl:sticky xl:top-28 xl:block"
+        >
+          <Gloss label="Written by" href="/about">
+            Lorenzo Scaturchio, in Los Angeles
+          </Gloss>
+          {post.stage && (
+            <Gloss label={STAGE_LABELS[post.stage].label}>
+              {STAGE_LABELS[post.stage].blurb.replace(/\.$/, "")}
+            </Gloss>
+          )}
+          {relatedHubs.slice(0, 3).map((hub) => (
+            <Gloss key={hub.slug} label="Part of the thread" href={`/topics/${hub.slug}`}>
+              {hub.title}
+            </Gloss>
+          ))}
+        </aside>
       </div>
     </Container>
     </>

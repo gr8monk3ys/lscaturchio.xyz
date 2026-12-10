@@ -145,7 +145,7 @@ describe("command palette content search", () => {
     });
 
     const titles = result.current.groupedCommands.navigation.map((c) => c.title);
-    expect(titles).toContain("Hire me");
+    expect(titles).toContain("Experience");
     expect(mockFetch).not.toHaveBeenCalled();
   });
 });

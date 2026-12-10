@@ -46,7 +46,7 @@ export interface NavCategory {
 const NAV_META: Record<string, { name: string; icon: NavCategory['icon']; description?: string }> = {
   '/': { name: 'Home', icon: Home, description: 'The front door' },
   '/about': { name: 'About', icon: User, description: 'Who I am' },
-  '/professional': { name: 'Hire me', icon: Briefcase, description: 'Experience, tools and the resume' },
+  '/professional': { name: 'Experience', icon: Briefcase, description: 'Experience, tools and the resume' },
   '/projects': { name: 'Projects', icon: FolderKanban, description: 'Things I built' },
   '/work-with-me': { name: 'Consulting', icon: Handshake, description: 'Contract and build engagements' },
   '/uses': { name: 'Uses', icon: Wrench, description: 'My setup and tools' },

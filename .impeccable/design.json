@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T18:26:04.632Z",
+  "generatedAt": "2026-12-10T06:02:02.124Z",
   "title": "Design System: lscaturchio.xyz",
   "extensions": {
     "colorMeta": {
@@ -9,14 +9,14 @@
         "displayName": "Forest Ink",
         "canonical": "#184e35",
         "tonalRamp": [
-          "#123a28",
-          "#1e6242",
-          "#2a885d",
-          "#36b077",
-          "#50c991",
-          "#76d5a9",
-          "#9ee1c2",
-          "#c4edda"
+          "#123b28",
+          "#1f6545",
+          "#2c9062",
+          "#3abb7f",
+          "#5fce9b",
+          "#8adbb6",
+          "#b5e8d0",
+          "#e0f5eb"
         ]
       },
       "forest-ink-dark": {
@@ -25,88 +25,118 @@
         "canonical": "#42a979",
         "tonalRamp": [
           "#153727",
-          "#245c42",
-          "#32805c",
-          "#40a576",
-          "#5abf90",
-          "#7fcda8",
-          "#a3dbc1",
-          "#c8eada"
+          "#255f44",
+          "#358861",
+          "#45b07e",
+          "#69c49a",
+          "#91d4b5",
+          "#b9e4d0",
+          "#e2f4eb"
         ]
       },
       "moss": {
-        "role": "secondary",
+        "role": "primary",
         "displayName": "Moss",
         "canonical": "#397f5e",
         "tonalRamp": [
           "#183527",
-          "#275841",
-          "#377b5b",
-          "#479e75",
-          "#61b88f",
-          "#84c8a8",
-          "#a7d8c1",
-          "#cae7da"
+          "#295c44",
+          "#3a8260",
+          "#4ca97d",
+          "#6fbe99",
+          "#95d0b4",
+          "#bce1d0",
+          "#e3f2eb"
+        ]
+      },
+      "gloss-ochre": {
+        "role": "secondary",
+        "displayName": "Gloss Ochre",
+        "canonical": "#795a25",
+        "tonalRamp": [
+          "#3b2c12",
+          "#664c1f",
+          "#916b2c",
+          "#bb8b39",
+          "#cea55f",
+          "#dbbd8a",
+          "#e8d5b5",
+          "#f5ede0"
+        ]
+      },
+      "gloss-ochre-dark": {
+        "role": "secondary",
+        "displayName": "Gloss Ochre (night)",
+        "canonical": "#d3ac69",
+        "tonalRamp": [
+          "#3b2c11",
+          "#674c1e",
+          "#926c2b",
+          "#bd8c38",
+          "#d0a65d",
+          "#dcbe89",
+          "#e9d6b4",
+          "#f6eedf"
         ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Paper",
-        "canonical": "#e5e2d7",
+        "canonical": "#f6f4ee",
         "tonalRamp": [
-          "#2e2b1e",
-          "#4d4732",
-          "#6c6446",
-          "#8b815a",
-          "#a59a74",
-          "#b9b193",
-          "#cdc7b2",
-          "#e1ddd1"
+          "#322c1a",
+          "#574d2e",
+          "#7b6d41",
+          "#a08d55",
+          "#b7a776",
+          "#cabe9b",
+          "#ddd6c0",
+          "#f1eee4"
         ]
       },
       "paper-card": {
         "role": "neutral",
         "displayName": "Paper Card",
-        "canonical": "#ebe9e0",
+        "canonical": "#faf9f5",
         "tonalRamp": [
-          "#2e2b1e",
-          "#4d4832",
-          "#6c6646",
-          "#8b825a",
-          "#a59c74",
-          "#b9b293",
-          "#cdc8b2",
-          "#e1ded1"
+          "#332e1a",
+          "#58502c",
+          "#7e713f",
+          "#a39352",
+          "#b9ab74",
+          "#ccc299",
+          "#dfd8be",
+          "#f1efe4"
         ]
       },
       "paper-tinted": {
         "role": "neutral",
         "displayName": "Paper Tinted",
-        "canonical": "#d8d5ca",
+        "canonical": "#ebe8e0",
         "tonalRamp": [
-          "#2c2a20",
-          "#494536",
-          "#67614c",
-          "#847d61",
-          "#9e967b",
-          "#b3ae98",
-          "#c9c5b6",
-          "#dfdcd3"
+          "#2e2a1e",
+          "#514934",
+          "#73684a",
+          "#958660",
+          "#ada180",
+          "#c3baa2",
+          "#d9d3c4",
+          "#efede6"
         ]
       },
       "paper-warm": {
         "role": "neutral",
         "displayName": "Paper Warm",
-        "canonical": "#d9d4c4",
+        "canonical": "#eae4d7",
         "tonalRamp": [
-          "#2f2b1e",
-          "#4e4732",
-          "#6d6346",
-          "#8c805a",
-          "#a59973",
-          "#b9b092",
-          "#cdc6b1",
-          "#e1ddd0"
+          "#322b1a",
+          "#574a2e",
+          "#7c6941",
+          "#a18854",
+          "#b7a276",
+          "#cabb9b",
+          "#ded4bf",
+          "#f1ede4"
         ]
       },
       "ink": {
@@ -115,43 +145,58 @@
         "canonical": "#1a1f23",
         "tonalRamp": [
           "#21272c",
-          "#364149",
-          "#4c5b66",
-          "#627584",
-          "#7b8e9d",
-          "#99a7b3",
-          "#b6c0c9",
-          "#d3d9de"
+          "#39434c",
+          "#50606c",
+          "#687c8c",
+          "#8798a6",
+          "#a7b4be",
+          "#c7cfd6",
+          "#e8ebee"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#49505a",
+        "canonical": "#4e555f",
         "tonalRamp": [
           "#22262a",
-          "#393f46",
-          "#505863",
-          "#67717f",
-          "#808a98",
-          "#9ca4af",
-          "#b9bec6",
-          "#d5d8dd"
+          "#3c4149",
+          "#555d68",
+          "#6e7886",
+          "#8c95a1",
+          "#abb1ba",
+          "#caced3",
+          "#e9eaed"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
+        "canonical": "#d9d4c9",
+        "tonalRamp": [
+          "#2d2920",
+          "#4e4737",
+          "#6f654e",
+          "#908265",
+          "#a99d84",
+          "#c0b7a5",
+          "#d7d2c6",
+          "#eeece7"
+        ]
+      },
+      "input-rule": {
+        "role": "neutral",
+        "displayName": "Input Rule",
         "canonical": "#c7c1b3",
         "tonalRamp": [
           "#2c2920",
-          "#494436",
-          "#675f4c",
-          "#847a61",
-          "#9e937b",
-          "#b3ab98",
-          "#c9c3b6",
-          "#dfdbd3"
+          "#4c4638",
+          "#6d6450",
+          "#8d8268",
+          "#a69d87",
+          "#beb7a7",
+          "#d6d1c7",
+          "#eeece8"
         ]
       },
       "night": {
@@ -160,13 +205,13 @@
         "canonical": "#111317",
         "tonalRamp": [
           "#21242c",
-          "#363d49",
-          "#4c5567",
-          "#626d84",
-          "#7b879d",
-          "#98a1b3",
-          "#b6bcc9",
-          "#d3d7de"
+          "#383f4c",
+          "#505a6d",
+          "#68748d",
+          "#8791a6",
+          "#a7afbe",
+          "#c7ccd6",
+          "#e8eaee"
         ]
       },
       "night-card": {
@@ -174,14 +219,14 @@
         "displayName": "Night Card",
         "canonical": "#16181d",
         "tonalRamp": [
-          "#21242b",
-          "#373c48",
-          "#4d5466",
-          "#636c82",
-          "#7d869c",
-          "#9aa0b2",
-          "#b6bbc8",
-          "#d4d6de"
+          "#21242c",
+          "#393e4b",
+          "#51596b",
+          "#6a738b",
+          "#8890a5",
+          "#a8aebd",
+          "#c8ccd5",
+          "#e8e9ed"
         ]
       },
       "night-tinted": {
@@ -190,13 +235,13 @@
         "canonical": "#25272d",
         "tonalRamp": [
           "#23242a",
-          "#3a3d46",
-          "#515562",
-          "#686d7e",
-          "#818797",
-          "#9da1ae",
-          "#b9bcc5",
-          "#d5d7dc"
+          "#3c3f49",
+          "#555a68",
+          "#6e7486",
+          "#8c91a1",
+          "#abafba",
+          "#caccd3",
+          "#e9eaed"
         ]
       },
       "night-ink": {
@@ -205,13 +250,13 @@
         "canonical": "#fafafa",
         "tonalRamp": [
           "#262626",
-          "#404040",
-          "#595959",
-          "#737373",
-          "#8c8c8c",
-          "#a6a6a6",
-          "#bfbfbf",
-          "#d9d9d9"
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b3b3b3",
+          "#cfcfcf",
+          "#ebebeb"
         ]
       },
       "night-ink-muted": {
@@ -219,14 +264,14 @@
         "displayName": "Night Ink Muted",
         "canonical": "#abb0ba",
         "tonalRamp": [
-          "#22252a",
-          "#393e46",
-          "#505662",
-          "#676f7e",
-          "#818998",
-          "#9da3ae",
-          "#b9bdc5",
-          "#d5d8dc"
+          "#23252a",
+          "#3c4049",
+          "#555b68",
+          "#6e7686",
+          "#8c93a1",
+          "#abb0ba",
+          "#cacdd3",
+          "#e9eaed"
         ]
       },
       "night-hairline": {
@@ -235,107 +280,142 @@
         "canonical": "#292c32",
         "tonalRamp": [
           "#22252a",
-          "#393e46",
-          "#505662",
-          "#676f7e",
-          "#818898",
-          "#9da3af",
-          "#b9bdc6",
-          "#d5d7dd"
+          "#3c4049",
+          "#555b68",
+          "#6e7687",
+          "#8c93a1",
+          "#abb0ba",
+          "#cacdd3",
+          "#e9eaed"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#6a7181",
+        "tonalRamp": [
+          "#23252a",
+          "#3c4049",
+          "#555b68",
+          "#6e7686",
+          "#8c92a1",
+          "#abb0ba",
+          "#cacdd3",
+          "#e9eaed"
         ]
       },
       "signal-error": {
-        "role": "error",
-        "displayName": "Error",
-        "canonical": "#a61b1b",
+        "role": "signal",
+        "displayName": "Signal Error",
+        "canonical": "#a71b1b",
         "tonalRamp": [
           "#420b0b",
-          "#6e1212",
-          "#9a1919",
-          "#c52020",
-          "#df3a3a",
-          "#e66565",
-          "#ed9191",
-          "#f4bdbd"
+          "#721212",
+          "#a21a1a",
+          "#d32222",
+          "#e24b4b",
+          "#ea7b7b",
+          "#f2acac",
+          "#f9dcdc"
         ]
       },
       "signal-success": {
-        "role": "success",
-        "displayName": "Success",
+        "role": "signal",
+        "displayName": "Signal Success",
         "canonical": "#0d632d",
         "tonalRamp": [
           "#09441f",
-          "#0f7133",
-          "#159e48",
-          "#1bcb5c",
-          "#34e476",
-          "#61ea94",
-          "#8ef0b3",
-          "#bbf6d1"
+          "#0f7535",
+          "#16a74c",
+          "#1cd862",
+          "#46e782",
+          "#78eda3",
+          "#a9f4c5",
+          "#dbfae7"
         ]
       },
       "signal-warning": {
-        "role": "warning",
-        "displayName": "Warning",
+        "role": "signal",
+        "displayName": "Signal Warning",
         "canonical": "#7a4f05",
         "tonalRamp": [
           "#493003",
-          "#7a4f05",
-          "#ab6f07",
-          "#dc8f09",
-          "#f6a823",
-          "#f8bc54",
-          "#facf85",
-          "#fce2b6"
+          "#7f5205",
+          "#b57507",
+          "#eb980a",
+          "#f7b036",
+          "#f9c56c",
+          "#fbdaa2",
+          "#fdf0d8"
         ]
       },
       "signal-info": {
-        "role": "info",
-        "displayName": "Info",
+        "role": "signal",
+        "displayName": "Signal Info",
         "canonical": "#3c83f6",
         "tonalRamp": [
           "#031e49",
-          "#06327a",
-          "#0846ab",
-          "#0a5adb",
-          "#2474f5",
-          "#5493f7",
-          "#85b2f9",
-          "#b6d0fc"
+          "#06347f",
+          "#084ab4",
+          "#0b60ea",
+          "#3780f6",
+          "#6da2f8",
+          "#a2c4fb",
+          "#d8e6fd"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Lorenzo Hand at the largest step. Reserved: the home masthead now gives display scale to the EB Garamond statement instead."
+        "purpose": "The home greeting only, in Forest Ink, written in line by line."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "One per page: the handwritten page title, and the home greeting with the name in Forest Ink."
+        "purpose": "One per page: the handwritten page title in Forest Ink."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Handwritten section headings."
+        "purpose": "Handwritten section headings in a spread's text column."
       },
       "card-title": {
         "displayName": "Card Title",
-        "purpose": "Handwritten headings inside a row, card or footer colophon."
+        "purpose": "A row's handwritten title in a list."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "The small handwritten step under a card title."
+      },
+      "gloss": {
+        "displayName": "Gloss",
+        "purpose": "The margin note in the hand, Forest Ink, on a 1px ochre rule."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Source Serif 4: the paragraphs a spread opens on and the blurb under a page title."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Source Serif 4: a row's description under its title."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text and controls in Instrument Sans; essays at prose-lg, no drop cap. On a plate, statements and ledes are EB Garamond (`text-statement`, `text-lede`)."
+        "purpose": "Public Sans interface copy; essays are Source Serif 4 at prose-lg."
       },
       "label": {
-        "displayName": "Wall Label",
-        "purpose": "All metadata: kickers, dates, counts, captions, footer column headings and the header's destinations. Uppercase, tracked, tabular numerals."
+        "displayName": "Label",
+        "purpose": "Folios, dates, counts, field labels and footer column names; Gloss Ochre when it heads a gloss."
+      },
+      "note-ref": {
+        "displayName": "Note ref",
+        "purpose": "The superscript note number in the text that links to its gloss."
       }
     },
     "shadows": [
       {
         "name": "cta-ledge",
         "value": "0 1px 0 hsl(var(--primary) / 0.25)",
-        "purpose": "The primary CTA only; a 1px ledge under the one filled button. The only visible shadow in the system."
+        "purpose": "cta-primary only: a 1px ledge under the one filled button. Not decoration."
       }
     ],
     "motion": [
@@ -394,6 +474,10 @@
     ],
     "containers": [
       {
+        "name": "spread-text",
+        "value": "42rem"
+      },
+      {
         "name": "narrow",
         "value": "42rem"
       },
@@ -404,6 +488,10 @@
       {
         "name": "wide",
         "value": "72rem"
+      },
+      {
+        "name": "frame",
+        "value": "84rem"
       }
     ]
   },
@@ -414,7 +502,7 @@
       "refersTo": "button-primary",
       "description": "The one filled action per view: Forest Ink with a 1px ledge, the only shadow in the system.",
       "html": "<button class=\"ds-btn-primary\">Ask <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:600;background:hsl(var(--primary, 152 52% 20%));color:hsl(var(--primary-foreground, 0 0% 100%));border:1px solid hsl(var(--primary, 152 52% 20%) / .42);box-shadow:0 1px 0 hsl(var(--primary, 152 52% 20%) / .25);transition:filter .15s ease,transform .1s ease}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}.ds-btn-primary:disabled{background:hsl(var(--muted, 47 16% 82%));color:hsl(var(--muted-foreground, 215 10% 32%));border-color:hsl(var(--border, 42 15% 74%));box-shadow:none}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:600;background:hsl(var(--primary, 152 52% 20%));color:hsl(var(--primary-foreground, 0 0% 100%));border:1px solid hsl(var(--primary, 152 52% 20%) / .42);box-shadow:0 1px 0 hsl(var(--primary, 152 52% 20%) / .25);transition:filter .15s ease,transform .1s ease}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}.ds-btn-primary:disabled{background:hsl(var(--muted, 45 22% 90%));color:hsl(var(--muted-foreground, 215 10% 34%));border-color:hsl(var(--border, 42 18% 82%));box-shadow:none}"
     },
     {
       "name": "Default Button",
@@ -422,7 +510,7 @@
       "refersTo": "button-default",
       "description": "Paper Card with a hairline; tints toward Forest Ink on hover.",
       "html": "<button class=\"ds-btn-default\">View work</button>",
-      "css": ".ds-btn-default{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:500;background:hsl(var(--card, 47 21% 90%));color:hsl(var(--foreground, 210 15% 12%));border:1px solid hsl(var(--border, 42 15% 74%));transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease}.ds-btn-default:hover{background:hsl(var(--primary, 152 52% 20%) / .06);border-color:hsl(var(--primary, 152 52% 20%) / .45);color:hsl(var(--primary, 152 52% 20%))}.ds-btn-default:active{transform:translateY(1px)}.ds-btn-default:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
+      "css": ".ds-btn-default{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:500;background:hsl(var(--card, 45 33% 97%));color:hsl(var(--foreground, 210 15% 12%));border:1px solid hsl(var(--border, 42 18% 82%));transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease}.ds-btn-default:hover{background:hsl(var(--primary, 152 52% 20%) / .06);border-color:hsl(var(--primary, 152 52% 20%) / .45);color:hsl(var(--primary, 152 52% 20%))}.ds-btn-default:active{transform:translateY(1px)}.ds-btn-default:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
     },
     {
       "name": "Ghost Button",
@@ -430,15 +518,7 @@
       "refersTo": "button-ghost",
       "description": "Invisible until hovered, then a hairline paper surface.",
       "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:500;background:transparent;color:hsl(var(--foreground, 210 15% 12%));border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease}.ds-btn-ghost:hover{background:hsl(var(--card, 47 21% 90%));border-color:hsl(var(--border, 42 15% 74%))}.ds-btn-ghost:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
-    },
-    {
-      "name": "Wall Label",
-      "kind": "custom",
-      "refersTo": "wall-label",
-      "description": "The mono placard beside every piece of work: kicker, date, count, caption, and the destinations on the signage row.",
-      "html": "<span class=\"ds-wall-label\">Systems · Essays · Los Angeles</span>",
-      "css": ".ds-wall-label{display:block;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:8px 16px;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;white-space:nowrap;border-radius:14px;cursor:pointer;font-weight:500;background:transparent;color:hsl(var(--foreground, 210 15% 12%));border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease}.ds-btn-ghost:hover{background:hsl(var(--card, 45 33% 97%));border-color:hsl(var(--border, 42 18% 82%))}.ds-btn-ghost:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
     },
     {
       "name": "Underline Input",
@@ -446,7 +526,7 @@
       "refersTo": "input-underline",
       "description": "The masthead ask field: a 1px Ink Rule on the page with a square primary Ask block inside it. Focus thickens the rule to Forest Ink, no ring.",
       "html": "<form class=\"ds-ask\"><input class=\"ds-ask-input\" type=\"text\" placeholder=\"It's read everything I've written…\" /><button class=\"ds-ask-btn\" type=\"submit\">Ask <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></form>",
-      "css": ".ds-ask{position:relative;max-width:42rem}.ds-ask-input{height:56px;width:100%;box-sizing:border-box;padding:0 112px 0 0;border:0;border-bottom:1px solid hsl(var(--rule, 210 15% 12%));border-radius:0;background:transparent;font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:1.125rem;color:hsl(var(--foreground, 210 15% 12%));outline:none}.ds-ask-input::placeholder{color:hsl(var(--muted-foreground, 215 10% 32%))}.ds-ask-input:focus{border-bottom:2px solid hsl(var(--primary, 152 52% 20%))}.ds-ask-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px;border-radius:0;background:hsl(var(--primary, 152 52% 20%));color:hsl(var(--primary-foreground, 0 0% 100%));border:1px solid hsl(var(--primary, 152 52% 20%) / .42);box-shadow:0 1px 0 hsl(var(--primary, 152 52% 20%) / .25);font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;font-weight:600;cursor:pointer}.ds-ask-btn:hover{filter:brightness(1.05)}.ds-ask-btn:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
+      "css": ".ds-ask{position:relative;max-width:42rem}.ds-ask-input{height:56px;width:100%;box-sizing:border-box;padding:0 112px 0 0;border:0;border-bottom:1px solid hsl(var(--rule, 210 15% 12%));border-radius:0;background:transparent;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:1.125rem;color:hsl(var(--foreground, 210 15% 12%));outline:none}.ds-ask-input::placeholder{color:hsl(var(--muted-foreground, 215 10% 34%))}.ds-ask-input:focus{border-bottom:2px solid hsl(var(--primary, 152 52% 20%))}.ds-ask-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px;border-radius:0;background:hsl(var(--primary, 152 52% 20%));color:hsl(var(--primary-foreground, 0 0% 100%));border:1px solid hsl(var(--primary, 152 52% 20%) / .42);box-shadow:0 1px 0 hsl(var(--primary, 152 52% 20%) / .25);font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;font-weight:600;cursor:pointer}.ds-ask-btn:hover{filter:brightness(1.05)}.ds-ask-btn:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
     },
     {
       "name": "Field Input",
@@ -454,140 +534,125 @@
       "refersTo": "input-field",
       "description": "The boxed form field: Paper Card, hairline, 8px corners.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-field-input\" type=\"email\" placeholder=\"you@example.com\" /></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;max-width:20rem;font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif)}.ds-field-label{font-size:.875rem;font-weight:500;color:hsl(var(--foreground, 210 15% 12%))}.ds-field-input{height:40px;padding:8px 12px;box-sizing:border-box;border-radius:8px;background:hsl(var(--card, 47 21% 90%));border:1px solid hsl(var(--border, 42 15% 74%));color:hsl(var(--foreground, 210 15% 12%));font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;transition:border-color .15s ease}.ds-field-input::placeholder{color:hsl(var(--muted-foreground, 215 10% 32%))}.ds-field-input:focus{border-color:hsl(var(--primary, 152 52% 20%) / .5);outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
-    },
-    {
-      "name": "Outline Chip",
-      "kind": "chip",
-      "refersTo": "badge-outline",
-      "description": "The house chip: round, hairline, Paper Card. Not used on a plate, where nothing is rounded.",
-      "html": "<span class=\"ds-chip\">Retrieval</span> <span class=\"ds-chip\">Political economy</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:hsl(var(--card, 47 21% 90%));border:1px solid hsl(var(--border, 42 15% 74%));color:hsl(var(--foreground, 210 15% 12%));font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);font-size:.75rem;font-weight:600;transition:color .15s ease,border-color .15s ease}.ds-chip:hover{color:hsl(var(--primary, 152 52% 20%))}"
-    },
-    {
-      "name": "Index Row",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "How lists are built off the plates: a wall label, a handwritten title, a clamped description, divided by sand hairlines. Preferred over cards.",
-      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-label\">2026-08-30 · Essay</span><span class=\"ds-row-title\">Attention is not a resource</span><span class=\"ds-row-desc\">What changes when you stop treating attention as something to be spent and start treating it as something that is taken.</span></a>",
-      "css": ".ds-row{display:block;max-width:42rem;padding:20px 0;border-bottom:1px solid hsl(var(--border, 42 15% 74%));text-decoration:none;color:hsl(var(--foreground, 210 15% 12%));font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif)}.ds-row-label{display:block;margin-bottom:8px;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1}.ds-row-title{display:block;font-family:var(--font-display, 'Lorenzo Hand', Fraunces, ui-sans-serif, system-ui, sans-serif);font-size:1.25rem;font-weight:620;line-height:1.2;letter-spacing:-.02em;transition:color .15s ease}.ds-row:hover .ds-row-title{color:hsl(var(--primary, 152 52% 20%))}.ds-row-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:.875rem;line-height:1.6;color:hsl(var(--muted-foreground, 215 10% 32%))}"
-    },
-    {
-      "name": "Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Paper Card with a hairline (`neu-card`, 12px); hover warms the border and tints the paper, nothing lifts.",
-      "html": "<div class=\"ds-card\"><span class=\"ds-card-label\">Project · 2026</span><h3 class=\"ds-card-title\">Cocoon</h3><p class=\"ds-card-body\">Seven host permissions, zero network calls.</p></div>",
-      "css": ".ds-card{padding:24px;border-radius:12px;background:hsl(var(--card, 47 21% 90%));border:1px solid hsl(var(--border, 42 15% 74%));color:hsl(var(--foreground, 210 15% 12%));font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);max-width:22rem;transition:border-color .2s ease,background-color .2s ease}.ds-card:hover{border-color:hsl(var(--primary, 152 52% 20%) / .45);background:hsl(var(--primary, 152 52% 20%) / .05)}.ds-card-label{display:block;margin-bottom:10px;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1}.ds-card-title{margin:0;font-family:var(--font-display, 'Lorenzo Hand', Fraunces, ui-sans-serif, system-ui, sans-serif);font-size:1.25rem;font-weight:620;line-height:1.2;letter-spacing:-.02em}.ds-card-body{margin:8px 0 0;font-size:.875rem;line-height:1.6;color:hsl(var(--muted-foreground, 215 10% 32%))}"
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;max-width:20rem;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif)}.ds-field-label{font-size:.875rem;font-weight:500;color:hsl(var(--foreground, 210 15% 12%))}.ds-field-input{height:40px;padding:8px 12px;box-sizing:border-box;border-radius:8px;background:hsl(var(--card, 45 33% 97%));border:1px solid hsl(var(--border, 42 18% 82%));color:hsl(var(--foreground, 210 15% 12%));font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;transition:border-color .15s ease}.ds-field-input::placeholder{color:hsl(var(--muted-foreground, 215 10% 34%))}.ds-field-input:focus{border-color:hsl(var(--primary, 152 52% 20%) / .5);outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "A flat full-bleed signage row: opaque Paper, 80px, closed by an Ink Rule. No shadow, no blur, no pill. Destinations are wall labels that grow a 2px Forest Ink underline from the left over 200ms; the active one keeps it.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Lorenzo Scaturchio</span><div class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Writing</a><a class=\"ds-nav-link\" href=\"#\">Garden</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">About</a></div></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:79px;padding:0 clamp(14px,1.5vw,24px);background:hsl(var(--background, 47 21% 87%));border-bottom:1px solid hsl(var(--rule, 210 15% 12%))}.ds-nav-brand{font-family:var(--font-display, 'Lorenzo Hand', Fraunces, ui-sans-serif, system-ui, sans-serif);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:hsl(var(--foreground, 210 15% 12%))}.ds-nav-links{display:flex;align-items:center;gap:4px}.ds-nav-link{position:relative;padding:8px 12px;white-space:nowrap;text-decoration:none;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1;transition:color .2s ease}.ds-nav-link::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:2px;background:hsl(var(--primary, 152 52% 20%));transform:scaleX(0);transform-origin:left;transition:transform .2s ease}.ds-nav-link:hover,.ds-nav-link--active{color:hsl(var(--foreground, 210 15% 12%))}.ds-nav-link:hover::after,.ds-nav-link--active::after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:2px solid hsl(var(--primary, 152 52% 20%));outline-offset:2px}"
-    },
-    {
-      "name": "Plate",
-      "kind": "custom",
-      "refersTo": "plate-grid",
-      "description": "A full-bleed row of cells (`plate-grid` + `plate-cell`). The 1px Ink Rules are the grid's own gap over an ink ground, so they follow the columns and never double. Three voices inside: handwriting for the title, EB Garamond for the statement and lede, mono for the label. Flat and square.",
-      "html": "<section class=\"ds-plate\"><div class=\"ds-plate-cell\"><span class=\"ds-plate-label\">Systems · Essays · Los Angeles</span><h2 class=\"ds-plate-title\">Hey, I'm <span>Lorenzo Scaturchio</span></h2><p class=\"ds-plate-statement\">I build retrieval systems and write about what they change.</p><p class=\"ds-plate-lede\">Everything here is a record: an essay, a project, a date.</p></div><div class=\"ds-plate-cell\"><span class=\"ds-plate-label\">Plate 01 · Portrait</span></div></section>",
-      "css": ".ds-plate{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1px;background:hsl(var(--rule, 210 15% 12%));border-bottom:1px solid hsl(var(--rule, 210 15% 12%))}.ds-plate>*{min-width:0;background:hsl(var(--background, 47 21% 87%))}.ds-plate-cell{padding:clamp(14px,1.5vw,24px);color:hsl(var(--foreground, 210 15% 12%))}.ds-plate-label{display:block;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1}.ds-plate-title{margin:16px 0 0;font-family:var(--font-display, 'Lorenzo Hand', Fraunces, ui-sans-serif, system-ui, sans-serif);font-size:clamp(1.9rem,3.6vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-.03em}.ds-plate-title span{color:hsl(var(--primary, 152 52% 20%))}.ds-plate-statement{margin:16px 0 0;max-width:26em;font-family:var(--font-serif, 'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif);font-size:clamp(1.7rem,3.3vw,3.25rem);font-weight:400;line-height:1.12;letter-spacing:-.012em;text-wrap:pretty}.ds-plate-lede{margin:16px 0 0;max-width:36rem;font-family:var(--font-serif, 'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif);font-size:1.2rem;font-weight:400;line-height:1.45}@media (max-width:767px){.ds-plate{grid-template-columns:minmax(0,1fr)}}"
+      "description": "Fixed 80px full-bleed header on opaque Paper, closed by a 1px Hairline. The handwritten name at left; destinations as uppercase tracked labels, the active one underlined 2px in Forest Ink.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Lorenzo Scaturchio</span><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Writing</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">About</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;height:80px;padding-inline:clamp(14px,1.5vw,24px);background:hsl(var(--background,45 31% 95%));border-bottom:1px solid hsl(var(--border,42 18% 82%))}.ds-nav-brand{font-family:var(--font-display,'Lorenzo Hand',serif);font-size:1.25rem;color:hsl(var(--foreground,210 15% 12%));margin-right:auto}.ds-nav-link{font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--muted-foreground,215 10% 34%));text-decoration:none;padding-block:6px;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}.ds-nav-link:hover{color:hsl(var(--primary,152 52% 20%))}.ds-nav-link[aria-current=page]{color:hsl(var(--foreground,210 15% 12%));border-bottom-color:hsl(var(--primary,152 52% 20%))}.ds-nav-link:focus-visible{outline:2px solid hsl(var(--primary,152 52% 20%));outline-offset:2px}"
     },
     {
       "name": "Footer",
       "kind": "nav",
       "refersTo": "plate-grid",
-      "description": "A full-bleed plate under an Ink Rule: the colophon cell, then one cell per site-map column (two-up on a phone). Column headings are wall labels; links are body sans with the ink underline, turning Forest Ink on hover.",
-      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-cell ds-footer-colophon\"><h2 class=\"ds-footer-name\">Lorenzo Scaturchio</h2><p class=\"ds-footer-note\">Essays, systems and records, kept in Los Angeles.</p></div><nav class=\"ds-footer-cell\"><h3 class=\"ds-footer-head\">Writing</h3><a class=\"ds-footer-link\" href=\"#\">Essays</a><a class=\"ds-footer-link\" href=\"#\">Garden</a></nav><nav class=\"ds-footer-cell\"><h3 class=\"ds-footer-head\">Work</h3><a class=\"ds-footer-link\" href=\"#\">Projects</a><a class=\"ds-footer-link\" href=\"#\">Lab</a></nav></footer>",
-      "css": ".ds-footer{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:1px;background:hsl(var(--rule, 210 15% 12%));border-top:1px solid hsl(var(--rule, 210 15% 12%));border-bottom:1px solid hsl(var(--rule, 210 15% 12%))}.ds-footer>*{min-width:0;background:hsl(var(--background, 47 21% 87%))}.ds-footer-cell{padding:32px clamp(14px,1.5vw,24px);font-family:var(--font-body, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif);color:hsl(var(--foreground, 210 15% 12%))}.ds-footer-name{margin:0;font-family:var(--font-display, 'Lorenzo Hand', Fraunces, ui-sans-serif, system-ui, sans-serif);font-size:1.25rem;font-weight:620;line-height:1.2;letter-spacing:-.02em}.ds-footer-note{margin:20px 0 0;max-width:24rem;font-size:.875rem;line-height:1.625;color:hsl(var(--muted-foreground, 215 10% 32%))}.ds-footer-head{margin:0 0 12px;font-family:var(--font-mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground, 215 10% 32%));font-feature-settings:'tnum' 1}.ds-footer-link{display:flex;align-items:center;min-height:44px;width:fit-content;font-size:.875rem;color:hsl(var(--foreground, 210 15% 12%));text-decoration:none;transition:color .2s ease}.ds-footer-link:hover{color:hsl(var(--primary, 152 52% 20%));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}@media (max-width:767px){.ds-footer{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-footer-colophon{grid-column:span 2}}"
+      "description": "The 84rem frame under a 2px Forest Ink rule: the colophon, then four site-map columns. Column names in the label voice; links in body sans with the ink underline.",
+      "html": "<footer class=\"ds-footer\"><div><p class=\"ds-footer-name\">Lorenzo Scaturchio</p></div><div><span class=\"ds-footer-h\">Writing</span><a class=\"ds-footer-link\" href=\"#\">Essays</a><a class=\"ds-footer-link\" href=\"#\">Topics</a></div><div><span class=\"ds-footer-h\">Work</span><a class=\"ds-footer-link\" href=\"#\">Projects</a></div></footer>",
+      "css": ".ds-footer{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);border-top:2px solid hsl(var(--primary,152 52% 20%));padding-top:32px;background:hsl(var(--background,45 31% 95%))}.ds-footer-name{font-family:var(--font-display,'Lorenzo Hand',serif);font-size:1.25rem;color:hsl(var(--primary,152 52% 20%));margin:0}.ds-footer-h{display:block;margin-bottom:12px;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--muted-foreground,215 10% 34%))}.ds-footer-link{display:block;padding-block:4px;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.875rem;color:hsl(var(--foreground,210 15% 12%));text-decoration:none;transition:color .2s ease}.ds-footer-link:hover{color:hsl(var(--primary,152 52% 20%));text-decoration:underline;text-underline-offset:4px}.ds-footer-link:focus-visible{outline:2px solid hsl(var(--primary,152 52% 20%));outline-offset:2px}"
+    },
+    {
+      "name": "Spread",
+      "kind": "custom",
+      "refersTo": "folio",
+      "description": "Folio, text and margin, each opened by one 2px top rule.",
+      "html": "<section class=\"ds-spread\"><div class=\"ds-folio\">Home<br>Los Angeles</div><div class=\"ds-text\"><h2 class=\"ds-title\">Essays, technology first.</h2><p class=\"ds-statement\">I build AI and web tools that show their sources<sup><a class=\"ds-note-ref\" href=\"#g1\">1</a></sup>.</p></div><aside class=\"ds-margin\"><p class=\"ds-gloss\" id=\"g1\"><span class=\"ds-gloss-label\">1 · Building</span>blog-ai</p></aside></section>",
+      "css": ".ds-spread{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,42rem) minmax(15rem,1fr);column-gap:clamp(1.5rem,3vw,3rem);padding-block:clamp(2.5rem,5vw,4.5rem);background:hsl(var(--background,45 31% 95%));color:hsl(var(--foreground,210 15% 12%))}.ds-folio{border-top:2px solid hsl(var(--primary,152 52% 20%));padding-top:.875rem;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--muted-foreground,215 10% 34%))}.ds-text{border-top:2px solid hsl(var(--foreground,210 15% 12%));padding-top:1.25rem}.ds-margin{border-top:2px solid hsl(var(--primary,152 52% 20%));padding-top:1.25rem}.ds-title{font-family:var(--font-display,'Lorenzo Hand',serif);font-size:clamp(1.55rem,2.4vw,2.25rem);line-height:1.18;color:hsl(var(--primary,152 52% 20%));margin:0}.ds-statement{font-family:var(--font-serif,'Source Serif 4',Georgia,serif);font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.55;max-width:34em}.ds-note-ref{font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.62em;font-weight:700;color:hsl(var(--primary,152 52% 20%));text-decoration:none;margin-left:.08em}.ds-note-ref:focus-visible{outline:2px solid hsl(var(--primary,152 52% 20%));outline-offset:2px}"
+    },
+    {
+      "name": "Gloss",
+      "kind": "custom",
+      "refersTo": "gloss",
+      "description": "A margin note in the hand on a 1px ochre rule, under an ochre label.",
+      "html": "<a class=\"ds-gloss\" href=\"#\"><span class=\"ds-gloss-label\">Latest essay</span>Every Working System Was Once a Small One</a>",
+      "css": ".ds-gloss{display:block;border-left:1px solid hsl(var(--gloss,38 53% 31%));padding-left:.875rem;font-family:var(--font-display,'Lorenzo Hand',serif);font-size:1.45rem;line-height:1.15;color:hsl(var(--primary,152 52% 20%));text-decoration:none;text-decoration-color:hsl(var(--gloss,38 53% 31%));text-underline-offset:4px;transition:color .2s ease}.ds-gloss:hover{color:hsl(var(--foreground,210 15% 12%));text-decoration-line:underline}.ds-gloss:focus-visible{outline:2px solid hsl(var(--primary,152 52% 20%));outline-offset:2px}.ds-gloss-label{display:block;margin-bottom:.25rem;font-family:var(--font-body, 'Public Sans', ui-sans-serif, system-ui, sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:hsl(var(--gloss,38 53% 31%))}"
     }
   ],
   "narrative": {
-    "northStar": "The Museum Catalogue",
-    "overview": "\n**Creative North Star: \"The Museum Catalogue\"** (the field notebook, set as full-bleed ruled plates)\n\nThe site is a working notebook kept on warm paper. Everything in it is a record: an essay, a film watched on a date, a book with a rating, a job with a sourced number. The page itself is the paper, a pale warm grey with a near-invisible grain; titles are in my own handwriting and statements in an old-style serif; the accent is a single green ink used the way one pen is used, for the marks that matter. Beside every entry sits a small monospace label, the way a specimen is catalogued: kicker, date, count, place. Structure comes from hairline rules and from tinted patches of the same paper, never from boxes floating above it. On the surfaces set as plates (the header, the footer and the home page, as of phase 1) content runs the full width of the viewport and is divided into cells by 1px rules in the ink colour that run edge to edge, like an engraved plate; see Plates at the end of this document.\n\nThe mood is quiet and unhurried. Nothing competes for attention; whitespace and rules do the organising, and the reader is trusted to move through it at their own pace. It is warm and papery: the ground, the grain, and the sand-toned borders all read as paper rather than screen. It is precise and catalogued: tabular numerals, uppercase mono labels, and dates give the site the feel of a place that keeps records honestly. And it is literary: the handwriting carries the personality and EB Garamond the statements, so the type is the only decoration the system needs.\n\nThe system deliberately is not three things. It is not neumorphic: the soft double-shadow blooms that once covered the site were its single biggest \"AI template\" signal and were removed in favour of ink-on-paper. It is not SaaS landing-page chrome: no gradient blobs, no glassy card grids, no badge-pill features in three columns. And it is not the dark-mode-first developer aesthetic: mono is a label beside the work, never the voice of the work, and dark mode is a night-reading variant of the same notebook, not a terminal.",
+    "northStar": "The Glossed Page",
+    "overview": "**Creative North Star: \"The Glossed Page\"** (an annotated edition: the text, and beside it the margin where the receipts are)\n\nThe site is set as an annotated edition. Every page is a run of spreads, and every spread has three columns: a narrow folio that says where you are, one calm text column that says what I think, and a wide margin where the evidence lives, in my own handwriting: the portrait, the latest project, the newest essay, the book on the desk, the thread an essay belongs to. A superscript note number in the text points at its gloss in the margin, so a claim and its source sit on the same line of sight. The page is warm off-white paper with a near-invisible grain; the reading voice is a book serif; the hand is a forest-green ink; and the margin notes hang on a thin ochre rule, the colour of a pencil line in an old book.\n\nThe mood is scholarly but personal: calm, unhurried, literate. Structure comes from columns, margins and one 2px rule across the top of each column, never from boxes. The folio rule and the margin rule are Forest Ink, the text column's rule is Ink, so the eye reads three columns before it reads a word. Nothing floats, nothing lifts, nothing is carded; whitespace and the column rules do all the organising.\n\nThe system is set against three things it replaced or refused. It is not the ruled museum catalogue that preceded it: no edge-to-edge ink grid, no plates, no cells. It is not a generic card-grid blog. And it is not SaaS landing-page chrome: no gradient blobs, no glassy card grids, no badge-pill features in three columns. Dark mode is the same edition read at night, not a terminal.",
     "keyCharacteristics": [
-      "One paper ground, a pale warm grey (#e5e2d7) with a fixed 3.5% noise grain; dark mode is a night variant of the same page.",
-      "One ink accent, Forest Ink, spent sparingly: links, text selection, the single primary CTA.",
-      "Hairline rules and tint shifts structure the page; there are no floating cards and no decorative shadows.",
-      "Three type voices on the plates: my own handwriting (Lorenzo Hand) speaks, EB Garamond states and reads, IBM Plex Mono catalogues. Instrument Sans is still the body and control face everywhere else.",
-      "The hand writes; everything else settles. Headings in my handwriting are inked in from the left; beyond that, motion is 150–300ms on hover and focus and one 300ms drawer. Nothing waits on a script to become readable, and all of it is off under reduced motion."
+      "One paper ground, warm off-white (#f6f4ee) under a fixed 3.5% noise grain; night is the same page at hue 220.",
+      "Three columns per spread (folio, text, margin), each opened by one 2px top rule; no boxes.",
+      "The hand is the brand: page titles, section titles and every margin gloss are in Lorenzo Hand, in Forest Ink.",
+      "A book serif (Source Serif 4) for statements, ledes and essays; Public Sans for the interface and the tracked folio labels.",
+      "Glosses hang on a 1px ochre rule (#795a25) and are pointed at by superscript note numbers in the text.",
+      "Flat: no decorative shadow anywhere; hover is colour, not lift."
     ],
     "rules": [
       {
-        "name": "The One Pen Rule",
-        "body": "Forest Ink is the only chromatic accent on any surface, and it marks action or emphasis, never area. If a screen has green in more than a few places, it has too many.",
+        "name": "The Two Inks Rule",
+        "body": "Forest Ink is the voice and the action; Gloss Ochre is the apparatus. Green says something or goes somewhere; ochre only says \"this is a note\". No third chromatic colour enters a page.",
         "section": "colors"
       },
       {
-        "name": "The Sand Hairline Rule",
-        "body": "Dividers are 1px of Hairline, sand-toned, never neutral grey and never thicker; on a plate they are 1px of Ink Rule instead, and never both on one surface. Depth of structure is expressed by more rules and more space, not by darker lines.",
+        "name": "The Column Rule",
+        "body": "A column is opened by one 2px rule across its top: Forest Ink over the folio and the margin, Ink over the text. That is the only heavy line on the page. Everything else is a 1px Hairline or nothing.",
         "section": "colors"
       },
       {
-        "name": "The Tinted Paper Rule",
-        "body": "A \"contained\" surface is the same paper at a different tint (Paper Card lighter, Paper Tinted darker), bordered by a hairline. It is never a white box on a grey page.",
+        "name": "The Same Edition at Night Rule",
+        "body": "Night uses tokens only, so every spread works unchanged; both inks lift (green to #42a979, ochre to #d3ac69) and the page cools to hue 220.",
         "section": "colors"
-      },
-      {
-        "name": "The Wall Label Rule",
-        "body": "Every piece of metadata (a date, a count, a place, a category) is set as a Label: mono, small, uppercase, tracked, muted. Metadata never borrows the body or heading voice.",
-        "section": "typography"
       },
       {
         "name": "The Hand Speaks Rule",
-        "body": "The handwriting appears wherever the site is speaking: every heading and the masthead. It is the brand's signature, so it is not rationed. Never in body copy, UI controls or labels.",
+        "body": "The handwriting appears wherever the site speaks in its own voice: titles and glosses. Never body copy, controls or labels.",
         "section": "typography"
       },
       {
-        "name": "The Fluid Heading Rule",
-        "body": "Headings scale with `clamp()`, not breakpoints; weights step down the hierarchy (720 → 700 → 650 → 620 → 560) and tracking loosens as size falls.",
+        "name": "The Serif Reads Rule",
+        "body": "Anything a reader is meant to read as prose (a statement, a lede, an essay) is Source Serif 4. Public Sans is for the interface around the reading, not the reading.",
         "section": "typography"
       },
       {
-        "name": "The Flat Paper Rule",
-        "body": "No shadow on any content surface, at rest or on hover. A hovered surface changes tint and border colour; it does not rise.",
-        "section": "elevation"
+        "name": "The Note Number Rule",
+        "body": "A superscript in the text exists only if its gloss exists. Note numbers are derived from the glosses actually rendered, so a missing source never leaves a number pointing at nothing.",
+        "section": "typography"
       },
       {
-        "name": "The Two Sheets Rule",
-        "body": "The only elevated object is the primary CTA's 1px ledge (the fixed navigation was the second sheet and is now flat). Nothing else may add a shadow without changing this file first.",
-        "section": "elevation"
+        "name": "The Margin Is the Receipt Rule",
+        "body": "The margin column holds evidence and asides for the text beside it: a portrait, a source, the essay's stage, the thread it belongs to, what I am building or reading. It is not a sidebar of navigation or promotion.",
+        "section": "layout"
       },
       {
         "name": "The Measure Rule",
-        "body": "Running text caps at 65–75 characters per line, **measured, not assumed**. The rule is written down because a review measured the `/blog` section descriptions and the `/lab` lede at ~96 characters. Wall labels, metadata rows and single-line captions are not running text and are exempt.",
+        "body": "Running text caps at 65–75 characters per line, measured with the DOM rather than inferred from the unit. The essay column is `max-w-xl` (576px), measured at p50 66–69 / p90 71–73 / max 76 characters across two essays. `ch` units overshoot in a proportional face; check a measure with per-character `Range` rects. Labels and captions are exempt.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "No shadow on any content surface, at rest or on hover. The `neu-*` utilities are flat (background, hairline, tint) and their names are debt to be renamed, not vocabulary to extend.",
         "section": "elevation"
       },
       {
         "name": "The Scrim Rule",
-        "body": "A modal separates with a scrim, not a shadow. `.overlay-scrim` — `hsl(var(--scrim) / var(--scrim-alpha))`, covering the viewport, with an optional small blur — is the third sanctioned separation mechanism alongside the two sheets, and the only one available to an overlay, since the Two Sheets Rule has already spent both of its shadows.",
+        "body": "An overlay separates with `.overlay-scrim`, never with a shadow or with the page colour laid over the page. A scrim is not elevation: nothing rises, nothing casts.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** introduce every section, row and figure with a wall label (mono, 0.72rem, 0.16em, uppercase, Ink Muted) before its title.",
-      "**Do** divide with 1px sand hairlines and 64–96px of vertical space; let whitespace and rules do the structuring.",
-      "**Do** spend Forest Ink on action and emphasis only: links, hover, one primary button per view.",
-      "**Do** build lists as stacked hairline-divided rows (label, title, clamped description), and use asymmetric editorial grids (`2fr / 1fr`, `1fr / 2fr`, `280–360px / 1fr`) when two columns are needed.",
-      "**Do** keep numerals tabular in labels and oldstyle in display, and set every date and count in mono.",
-      "**Do** design dark mode as the same notebook at night: cool hue-220 page, the same green lifted to #42a979, hairlines at 18% lightness.",
-      "**Do** give an empty section an honest empty state in the same voice and typography as a full one.",
-      "**Do** collapse to one column below md, flex-wrap every row of labels, and avoid fixed text widths so right-to-left and long translated strings survive."
+      "**Do** build every page section as a `Spread`: folio, text, and a margin when there is evidence to put in it.",
+      "**Do** open each column with its one 2px top rule (Forest Ink over folio and margin, Ink over text) and use 1px Hairline for everything else.",
+      "**Do** put sources, status and asides in the margin as `Gloss` notes, and point at them from the text with `NoteRef` only when the gloss is rendered.",
+      "**Do** set titles and glosses in Lorenzo Hand in Forest Ink, prose in Source Serif 4 (`text-statement`, `text-lede`, essays), and the interface in Public Sans.",
+      "**Do** set dates, counts, folios and column names in the label voice (Public Sans 600, 0.72rem, 0.14em, uppercase, tabular).",
+      "**Do** build lists as stacked rows: label line, hand title, serif lede.",
+      "**Do** keep night the same edition: tokens only, inks lifted, page at hue 220.",
+      "**Do** collapse to one column below `md`, flex-wrap label rows, and avoid fixed text widths."
     ],
     "donts": [
-      "**Don't** add shadows to content surfaces at rest or on hover; the CTA ledge is the only elevated object.",
-      "**Don't** reintroduce neumorphic double shadows, inset \"pressed\" shadows or glassy card grids; the `--neu-shadow-*` tokens are legacy and must not spread.",
-      "**Don't** build SaaS landing-page furniture: gradient blobs, three-column feature tiles, pill badges as decoration, glowing buttons.",
-      "**Don't** use monospace as a voice. It is the label beside the work, never headings or body copy; the site is not a terminal.",
-      "**Don't** set the handwriting in body text, controls or labels, and don't set body copy in anything but Instrument Sans, or EB Garamond on a plate.",
-      "**Don't** use neutral grey for rules or muted surfaces; every neutral is warm-grey paper (hue 42–47) in light mode and cool night (hue 220) in dark.",
-      "**Don't** introduce a second accent colour; Moss exists for secondary fills and the four signal colours are for status only.",
-      "**Don't** round the portrait plate or box the underline input; squareness marks the work, roundness marks the interface. Nothing on a plate is rounded.",
-      "**Don't** define `--spacing-xs..4xl` tokens in `@theme`; in Tailwind v4 they shadow the `max-w-*` container scale and collapse layouts.",
-      "**Don't** ship a skeleton, shimmer or pulsing placeholder; a `loading.tsx` parks the real content behind a script, so the fallback is what a reader without JavaScript keeps."
+      "**Don't** box content: no cards, tiles, plates or ruled cell grids; structure is columns, rules and space.",
+      "**Don't** add shadows to content at rest or on hover, or reintroduce neumorphic, inset or glassy card surfaces.",
+      "**Don't** stack a small uppercase label above a heading as an eyebrow; the folio column names the section, and below `md` it is dropped.",
+      "**Don't** use Gloss Ochre for anything but margin-note apparatus, or add a third accent; the signal colours are for status only.",
+      "**Don't** set the handwriting in body copy, controls or labels, or set prose in Public Sans.",
+      "**Don't** fill the margin with navigation, promotion or decoration; it holds receipts.",
+      "**Don't** use neutral grey for rules or surfaces; neutrals are warm paper (hue 42–45) by day and cool night (hue 220).",
+      "**Don't** round the portrait, covers, the underline field or its Ask button.",
+      "**Don't** define `--spacing-xs..4xl` tokens in `@theme`; in Tailwind v4 they shadow the `max-w-*` container scale.",
+      "**Don't** ship a skeleton, shimmer or pulsing placeholder."
     ]
   }
 }
