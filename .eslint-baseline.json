@@ -1,0 +1,16 @@
+{
+  "@typescript-eslint/consistent-type-assertions": 8,
+  "@typescript-eslint/no-non-null-assertion": 47,
+  "@typescript-eslint/no-unnecessary-condition": 47,
+  "@typescript-eslint/no-unnecessary-type-assertion": 15,
+  "anti-slop/no-restating-comment": 12,
+  "complexity": 21,
+  "max-depth": 6,
+  "max-lines": 1,
+  "max-lines-per-function": 37,
+  "max-params": 2,
+  "no-constant-binary-expression": 2,
+  "no-restricted-syntax": 42,
+  "no-useless-assignment": 2,
+  "no-useless-return": 5
+}

@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
+import antiSlop from './eslint.anti-slop.mjs';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -39,6 +40,7 @@ const eslintConfig = defineConfig([
       'prefer-const': 'warn',
     },
   },
+  ...antiSlop,
 ]);
 
 export default eslintConfig;
