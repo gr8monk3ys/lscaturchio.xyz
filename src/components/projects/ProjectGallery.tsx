@@ -139,7 +139,7 @@ export function ProjectGallery({ projects }: { projects: Product[] }): React.Rea
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
           <AnimatePresence mode="popLayout" initial={false}>
             {list.map((project, index) => {
               const isActive = project.slug === activeSlug
@@ -210,12 +210,12 @@ function ProjectGalleryCard({
       onMouseEnter={onActivate}
       onFocus={onActivate}
       className={cn(
-        'group block overflow-hidden border transition-colors',
-        isActive ? 'border-primary' : 'border-border hover:border-primary/45'
+        'group block border-t-2 pt-4 transition-colors',
+        isActive ? 'border-primary' : 'border-foreground hover:border-primary'
       )}
       aria-current={isActive ? 'true' : undefined}
     >
-      <div className="relative aspect-16/10 overflow-hidden">
+      <div className="relative aspect-16/10 overflow-hidden bg-muted">
         <m.div
           layoutId={shared ? `project-cover-${project.slug}` : undefined}
           className="absolute inset-0"
@@ -236,7 +236,7 @@ function ProjectGalleryCard({
             goes too. */}
       </div>
 
-      <div className="p-4">
+      <div className="pt-4">
         {/* The claim leads; the product name is a wall label under it. "Cocoon"
             tells a visitor nothing, "Lower the sensory load of the web" tells
             them whether to click. */}
@@ -275,7 +275,7 @@ function ProjectGalleryCard({
           ))}
         </p>
 
-        <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
+        <p className="text-lede mt-3 line-clamp-3 text-muted-foreground">{project.description}</p>
       </div>
     </Link>
   )

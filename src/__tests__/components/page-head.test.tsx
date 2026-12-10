@@ -43,8 +43,8 @@ describe('PageHead', () => {
         <a href="/contact">Book a call</a>
       </PageHead>
     );
-    const head = container.querySelector('header');
-    const nodes = Array.from(head?.children ?? []);
+    // Document order inside the head: the title column holds both.
+    const nodes = Array.from(container.querySelectorAll('header a, header hr'));
     const link = nodes.findIndex((n) => n.tagName === 'A');
     const rule = nodes.findIndex((n) => n.tagName === 'HR');
     expect(link).toBeGreaterThan(-1);

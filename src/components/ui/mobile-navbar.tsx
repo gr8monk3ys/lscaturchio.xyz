@@ -78,7 +78,7 @@ function MobileNavbarContent({ pathname }: { pathname: string }) {
           is full-screen and paints its own header area. */}
       <div
         className={[
-          "fixed inset-x-0 top-0 z-menu-bar flex h-16 items-center justify-between gap-3 border-b border-rule bg-background px-4 md:hidden",
+          "fixed inset-x-0 top-0 z-menu-bar flex h-16 items-center justify-between gap-3 border-b border-border bg-background px-4 md:hidden",
           isMenuOpen ? "border-transparent bg-transparent" : "",
         ].join(" ")}
       >

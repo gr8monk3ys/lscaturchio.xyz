@@ -58,7 +58,7 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
 
   return (
     <div
-      className="overflow-hidden border border-border"
+      className="overflow-hidden border-t-2 border-primary pt-4"
     >
       <div className={cn('relative', compact ? 'aspect-video' : 'aspect-16/10')}>
         <Image
@@ -154,7 +154,7 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
           <div className="flex flex-wrap gap-2">
             <Link
               href={project.slug ? `/projects/${project.slug}` : '/projects'}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+              className="inline-flex flex-1 items-center justify-center gap-2 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               View case study
               <ArrowRight className="h-4 w-4" />
@@ -164,7 +164,7 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors"
               >
                 <ExternalLink className="h-4 w-4" />
                 Demo
@@ -175,7 +175,7 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
                 href={project.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors"
               >
                 <IconBrandGithub className="h-4 w-4" aria-hidden="true" />
                 Source

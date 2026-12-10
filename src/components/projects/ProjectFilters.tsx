@@ -51,7 +51,7 @@ export function ProjectFilters({
       {/* A named group. The six buttons now say which of them is pressed,
           but the set itself had no name, so a screen-reader user met six
           toggles with no indication of what they filtered. */}
-      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-x-5 gap-y-2">
         {categories.map((category) => {
           const count = categoryCounts[category.value] || 0;
           const isActive = currentCategory === category.value;
@@ -74,10 +74,8 @@ export function ProjectFilters({
               aria-pressed={isActive}
               onClick={() => onCategoryChange(category.value)}
               className={cn(
-                "label-mono flex items-center gap-1.5 border px-3.5 py-2 transition-colors",
-                isActive
-                  ? "border-primary text-primary"
-                  : "border-border text-muted-foreground hover:text-foreground"
+                "label-mono label-link flex min-h-11 items-center gap-1.5 underline-offset-4 transition-colors hover:underline",
+                isActive ? "text-primary underline" : "text-muted-foreground hover:text-foreground"
               )}
             >
               {category.label}

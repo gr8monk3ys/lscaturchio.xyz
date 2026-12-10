@@ -35,13 +35,13 @@ interface PageHeadProps {
 }
 
 /**
- * Page-level sibling of `SectionHeader`: the gallery masthead that opens a
- * route — wall-label kicker, the page's one Fraunces h1, a muted blurb, and
- * the hairline rule that closes the placard.
+ * The head of a route, set as the opening of a glossed page: the kicker is the
+ * folio in the left column, and the title and blurb open the text column.
+ * Below `md` the folio is dropped rather than stacked above the title, where
+ * it would read as an eyebrow.
  *
- * The interface is content, not classes. The type scale, the 4/8 rhythm and
- * the rule belong to the module so seventeen routes cannot drift apart again
- * (they already had: four spellings of the same title class).
+ * The interface is content, not classes. The type scale and rhythm belong to
+ * the module so the routes that use it cannot drift apart.
  */
 export function PageHead({
   kicker,
@@ -53,22 +53,30 @@ export function PageHead({
   className,
 }: PageHeadProps) {
   return (
-    <header className={cn(className)}>
-      <span className="label-mono block">{kicker}</span>
-      {/* Spacing only. `Heading` supplies `text-page-title` for an h1, and any
-          size class named here would replace it: the two live in one
-          tailwind-merge group, so the caller's would win and take the
-          clamp() with it. */}
-      <Heading className="mt-4">{title}</Heading>
-      {blurb && (
-        <Paragraph className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          {blurb}
-        </Paragraph>
+    <header
+      className={cn(
+        "grid grid-cols-1 gap-x-[clamp(1.5rem,3vw,3rem)] md:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,8rem)_minmax(0,1fr)]",
+        className
       )}
-      {children}
-      {rule && (
-        <hr className={cn("gallery-rule mt-8", ruleWidth === "measure" && "max-w-2xl")} />
-      )}
+    >
+      <span className="label-mono hidden border-t-2 border-primary pt-3.5 md:block">
+        {kicker}
+      </span>
+      <div className="min-w-0 border-t-2 border-foreground pt-5">
+        {/* Spacing only. `Heading` supplies `text-page-title` for an h1, and
+            any size class named here would replace it: the two live in one
+            tailwind-merge group. */}
+        <Heading className="text-primary">{title}</Heading>
+        {blurb && (
+          <Paragraph className="text-statement mt-4 max-w-2xl text-muted-foreground">
+            {blurb}
+          </Paragraph>
+        )}
+        {children}
+        {rule && (
+          <hr className={cn("gallery-rule mt-8", ruleWidth === "measure" && "max-w-2xl")} />
+        )}
+      </div>
     </header>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { PlateHead } from "@/components/home/plate-head";
+import { Gloss, Spread } from "@/components/ui/spread";
 import { LedgerRows } from "@/components/ui/ledger-section";
 import { rankThemesForTags } from "@/lib/blog-themes";
 import { spellCount, pluralize } from "@/lib/spell-count";
@@ -137,91 +137,70 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
   ];
 
   return (
-    <section className="plate-grid w-full border-b border-rule lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div className="plate-cell py-10 md:py-14">
-        {/* No description prop. "A quick path to get the most out of this
-            site" was the third restatement of the same nothing, after the
-            eyebrow and the title. */}
-        <PlateHead index="04" eyebrow="Start here" title="New here? Start with these" />
-      </div>
+    <Spread
+      folio="Start here"
+      marginLabel="Most read"
+      margin={
+        popularPosts.length > 0 ? (
+          <ol className="space-y-4">
+            {popularPosts.map((post, index) => (
+              <li key={post.slug}>
+                <Gloss label={`Most read · ${index + 1}`} href={`/blog/${post.slug}`}>
+                  {post.title}
+                </Gloss>
+              </li>
+            ))}
+          </ol>
+        ) : undefined
+      }
+    >
+      <h2 className="text-section-title">New here? Start with these.</h2>
 
-      <div>
-        <LedgerRows items={steps} numbered className="divide-y divide-rule">
-          {(step, entryNumber) => (
-            <li key={step.href}>
-              <Link
-                href={step.href}
-                prefetch={false}
-                className="plate-cell group grid items-baseline gap-x-6 gap-y-1 py-6 sm:grid-cols-[2.5rem_10rem_1fr]"
-              >
-                <span className="label-mono tabular-nums" aria-hidden>
-                  {entryNumber}
+      {/* Numbered, because the order is the advice. */}
+      <LedgerRows items={steps} numbered className="mt-8 space-y-8">
+        {(step, entryNumber) => (
+          <li key={step.href}>
+            <Link
+              href={step.href}
+              prefetch={false}
+              className="group grid items-baseline gap-x-5 gap-y-1 sm:grid-cols-[2rem_1fr]"
+            >
+              <span className="text-card-title text-primary tabular-nums" aria-hidden>
+                {entryNumber}
+              </span>
+              <span className="min-w-0">
+                <span className="label-mono block">{step.label}</span>
+                <span className="mt-1 block text-card-title decoration-primary decoration-1 underline-offset-4 group-hover:underline">
+                  {step.title}
                 </span>
-                <span className="label-mono">{step.label}</span>
-                <span className="min-w-0">
-                  <span className="block text-card-title transition-colors group-hover:text-primary">
-                    {step.title}
-                  </span>
-                  <span className="text-lede mt-1 block max-w-xl text-foreground">
-                    {step.blurb}
-                  </span>
+                <span className="text-lede mt-1 block text-muted-foreground">{step.blurb}</span>
 
-                  {typeof step.progress === "number" && (
-                    <span className="mt-3 block max-w-xs">
-                      <span
-                        className="block h-0.5 w-full bg-rule/25"
-                        role="img"
-                        aria-label={`Reading progress ${step.progress} percent`}
-                      >
-                        <span
-                          className="block h-0.5 bg-primary"
-                          style={{ width: `${step.progress}%` }}
-                        />
-                      </span>
-                      <span className="label-mono mt-1.5 block tabular-nums">
-                        {step.progress}% read
-                      </span>
-                    </span>
-                  )}
-
-                  <span className="label-mono mt-3 inline-block text-foreground underline-offset-4 transition-colors group-hover:text-primary group-hover:underline">
-                    {step.cta} <span aria-hidden="true">→</span>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          )}
-        </LedgerRows>
-
-        {popularPosts.length > 0 && (
-          <div className="border-t border-rule">
-            <span className="label-mono plate-cell block pb-0">Most read</span>
-            <LedgerRows items={popularPosts} numbered className="divide-y divide-rule">
-              {(post, entryNumber) => (
-                <li key={post.slug}>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    prefetch={false}
-                    className="plate-cell group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-6 py-3"
-                  >
-                    <span className="label-mono tabular-nums" aria-hidden>
-                      {entryNumber}
-                    </span>
-                    {/* A truncated essay title with no `title` attribute is
-                        unrecoverable by hover or by screen reader. */}
+                {typeof step.progress === "number" && (
+                  <span className="mt-3 block max-w-xs">
                     <span
-                      title={post.title}
-                      className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-primary"
+                      className="block h-0.5 w-full bg-rule/25"
+                      role="img"
+                      aria-label={`Reading progress ${step.progress} percent`}
                     >
-                      {post.title}
+                      <span
+                        className="block h-0.5 bg-primary"
+                        style={{ width: `${step.progress}%` }}
+                      />
                     </span>
-                  </Link>
-                </li>
-              )}
-            </LedgerRows>
-          </div>
+                    <span className="label-mono mt-1.5 block tabular-nums">
+                      {step.progress}% read
+                    </span>
+                  </span>
+                )}
+
+                <span className="label-mono mt-3 inline-block text-foreground underline-offset-4 transition-colors group-hover:text-primary group-hover:underline">
+                  {step.cta} <span aria-hidden="true">→</span>
+                </span>
+              </span>
+            </Link>
+          </li>
         )}
-      </div>
-    </section>
+      </LedgerRows>
+    </Spread>
   );
 }

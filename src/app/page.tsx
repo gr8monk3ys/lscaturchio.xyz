@@ -1,9 +1,9 @@
-import { Hero } from "@/components/home/Hero";
+import { Hero, heroNotes } from "@/components/home/Hero";
+import { CurrentlyGlosses } from "@/components/home/currently-strip";
 import { NewHereSection } from "@/components/home/new-here-section";
 import { ScrollCaseStudies } from "@/components/home/scroll-case-studies";
 import { WhatIThink } from "@/components/home/what-i-think";
 import { WhoIAm } from "@/components/home/who-i-am";
-import { CurrentlyStrip } from "@/components/home/currently-strip";
 import { FAQStructuredData, BreadcrumbStructuredData } from "@/components/ui/structured-data";
 import { getAllBlogs } from "@/lib/getAllBlogs";
 import { getGithubPortfolioRepos } from "@/lib/github-repos";
@@ -79,8 +79,10 @@ export default async function Home() {
     ? { title: githubRepos[0].title, href: githubRepos[0].href }
     : null;
 
+  const notes = heroNotes(Boolean(latestRepo), Boolean(latestPost));
+
   return (
-    <div className="relative isolate flex min-h-screen flex-col">
+    <div className="relative isolate mx-auto flex min-h-screen w-full max-w-[84rem] flex-col px-[clamp(1.25rem,4vw,4.5rem)]">
       <BreadcrumbStructuredData
         items={[
           {
@@ -102,11 +104,11 @@ export default async function Home() {
         ]}
       />
 
-      {/* Hero: thesis + ask-my-site-anything */}
-      <Hero />
-
-      {/* Live "what I'm up to" strip — the garden's pulse */}
-      <CurrentlyStrip latestPost={latestPost} latestRepo={latestRepo} />
+      {/* Hero: thesis, ask-my-site-anything, and what I'm up to in the margin */}
+      <Hero
+        notes={notes}
+        currently={<CurrentlyGlosses latestPost={latestPost} latestRepo={latestRepo} {...notes} />}
+      />
 
       {/* What the work does for the people using it, before the essays */}
       <ScrollCaseStudies />

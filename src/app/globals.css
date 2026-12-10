@@ -25,7 +25,7 @@
     'Segoe UI Emoji';
   --font-mono:
     var(--site-font-mono), ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
-  /* The catalogue serif (EB Garamond): statements and ledes on the plates. */
+  /* The reading serif (Source Serif 4): essays, statements and ledes. */
   --font-serif: var(--site-font-serif), ui-serif, Georgia, 'Times New Roman', serif;
 
   /* NOTE: do not define --spacing-xs/sm/md/lg/xl/2xl/... tokens here. In
@@ -68,6 +68,7 @@
 
   --color-border: hsl(var(--border));
   --color-rule: hsl(var(--rule));
+  --color-gloss: hsl(var(--gloss));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
@@ -162,10 +163,13 @@
 /* Wall label: the small mono caption beside the work — kickers,
  * dates, tags, catalogue numbers. */
 @utility label-mono {
-  font-family: var(--font-mono);
+  /* The folio voice. The name predates the glossed page, when labels were set
+   * in Plex Mono; they are now the tracked interface sans, and mono is kept for
+   * code. */
+  font-family: var(--font-body);
   font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));
   font-feature-settings: 'tnum' 1;
@@ -217,50 +221,116 @@
 }
 
 /* ============================================================
- * PLATES
- * The catalogue is set as full-bleed ruled plates: rows of cells that run
- * the width of the viewport, divided by 1px rules in the ink colour
- * (`--rule`, not `--border`, which stays the softer line of every surface
- * not yet set this way).
+ * THE GLOSSED PAGE
+ * Every page is set as an annotated edition: a folio column (where you are),
+ * the text column (what you read), and a wide margin (sources, asides, the
+ * portrait). Structure comes from columns and one top rule per column, never
+ * from boxes.
  * ============================================================ */
 
-/* A row of cells. The rules between them are the grid's own gap showing the
- * ink beneath, so they follow whatever columns the row declares at each
- * breakpoint and never double. `min-width: 0` because a grid item's default
- * floor is its min-content width, which is how a `truncate` child once pushed
- * 48 elements past a 390px viewport. */
-@utility plate-grid {
+/* One spread: folio | text | margin. Below `lg` the margin follows the text;
+ * below `md` the folio is dropped, since the heading already names the
+ * section and a label above it would be a kicker. */
+@utility spread {
   display: grid;
-  gap: 1px;
-  background: hsl(var(--rule));
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 2rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
 
-  /* `:where()`, so a cell that is itself a `plate-grid` keeps its own ink
-   * ground instead of having it painted over by its parent. */
-  :where(& > *) {
-    min-width: 0;
-    background: hsl(var(--background));
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 42rem) minmax(15rem, 1fr);
   }
 }
 
-@utility plate-cell {
-  padding: clamp(14px, 1.5vw, 24px);
+/* A spread with no margin column keeps two tracks at every width, so no
+ * declared track is ever left empty. */
+@utility spread-bare {
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 42rem);
+  }
 }
 
-/* The serif voice, in its two sizes: the statement a plate opens on, and the
+@utility spread-folio {
+  display: none;
+  border-top: 2px solid hsl(var(--primary));
+  padding-top: 0.875rem;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
+@utility spread-text {
+  min-width: 0;
+  border-top: 2px solid hsl(var(--foreground));
+  padding-top: 1.25rem;
+}
+
+/* Between `md` and `lg` the margin sits under the text, in the text track. */
+@utility spread-margin {
+  min-width: 0;
+  border-top: 2px solid hsl(var(--primary));
+  padding-top: 1.25rem;
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    grid-column: 2;
+  }
+}
+
+/* A margin note: a small folio label over a line in the author's hand, hung
+ * on a 1px rule in the gloss ochre. */
+@utility gloss {
+  display: block;
+  border-left: 1px solid hsl(var(--gloss));
+  padding-left: 0.875rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: hsl(var(--primary));
+  overflow-wrap: anywhere;
+}
+
+@utility gloss-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: hsl(var(--gloss));
+  font-feature-settings: 'tnum' 1;
+}
+
+/* The superscript that points from the text to its gloss. */
+@utility note-ref {
+  font-family: var(--font-body);
+  font-size: 0.62em;
+  font-weight: 700;
+  color: hsl(var(--primary));
+  margin-left: 0.08em;
+  text-decoration: none;
+}
+
+/* The serif voice, in its two sizes: the statement a page opens on, and the
  * lede or blurb that reads beneath a title. */
 @utility text-statement {
   font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3.3vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  line-height: 1.55;
   font-weight: 400;
   text-wrap: pretty;
 }
 
 @utility text-lede {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  line-height: 1.45;
+  font-size: 1.125rem;
+  line-height: 1.6;
   font-weight: 400;
 }
 
@@ -541,11 +611,13 @@
 
 @layer base {
   :root {
-    --background: 47 21% 87%;
+    --background: 45 31% 95%;
     --foreground: 210 15% 12%;
-    /* The ink rule between plates: the text ink by day, a clear mid-grey
-       line at night (3.8:1 on the night page). */
+    /* A hairline in the ink colour, kept for the few dividers that need it. */
     --rule: 210 15% 12%;
+    /* Gloss ochre: the rule and label of a margin note. 31%, so a 12px label
+       holds 4.5:1 on the page. */
+    --gloss: 38 53% 31%;
     /* Scrim: ink, in both themes, and never `--foreground`.
        A scrim exists to push the page back behind a modal, which means it has
        to be darker than the page in light mode AND in dark mode.
@@ -558,19 +630,18 @@
        10% panel is small, so 55% does the separating that 25% cannot. */
     --scrim: 0 0% 4%;
     --scrim-alpha: 0.25;
-    --card: 47 21% 90%;
+    --card: 45 33% 97%;
     --card-foreground: 210 15% 12%;
-    --popover: 47 21% 90%;
+    --popover: 45 33% 97%;
     --popover-foreground: 210 15% 12%;
     --primary: 152 52% 20%;
     --primary-foreground: 0 0% 100%;
     --secondary: 152 38% 36%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 47 16% 82%;
-    /* 32%, not 42%. On the museum paper 42% measures 4.26:1; 32% is 6.24:1
-       on the page and 5.54:1 on --muted. */
-    --muted-foreground: 215 10% 32%;
-    --accent: 44 22% 81%;
+    --muted: 45 22% 90%;
+    /* 34%: 6.9:1 on the page and 6.1:1 on --muted. */
+    --muted-foreground: 215 10% 34%;
+    --accent: 42 30% 88%;
     --accent-foreground: 215 15% 16%;
     /* 38%, not shadcn's 60.2%. At 60.2% this is #ef4444, which measures
        3.58:1 on Paper — under the 4.5:1 body-text floor, and the site renders
@@ -578,7 +649,7 @@
        7.10:1, in the same band as --primary's 9.15:1. */
     --destructive: 0 72% 38%;
     --destructive-foreground: 0 0% 98%;
-    --border: 42 15% 74%;
+    --border: 42 18% 82%;
     --input: 42 15% 74%;
     --ring: 152 52% 20%;
     --radius: 0.75rem;
@@ -619,6 +690,7 @@
     --background: 220 15% 8%;
     --foreground: 0 0% 98%;
     --rule: 220 10% 46%;
+    --gloss: 38 55% 62%;
     --scrim-alpha: 0.55;
     --card: 220 15% 10%;
     --card-foreground: 0 0% 98%;

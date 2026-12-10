@@ -15,11 +15,11 @@ import { useEffect } from 'react'
  */
 const paletteCss = `
   :root {
-    --ge-paper: #e5e2d7;
+    --ge-paper: #f6f4ee;
     --ge-card: #ebe9e0;
     --ge-ink: #1a1f23;
-    --ge-ink-muted: #49505a;
-    --ge-hairline: #c7c1b3;
+    --ge-ink-muted: #4e555f;
+    --ge-hairline: #d9d4c9;
     --ge-forest: #184e35;
     --ge-forest-contrast: #ffffff;
     color-scheme: light;

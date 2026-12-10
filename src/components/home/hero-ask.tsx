@@ -41,7 +41,7 @@ export function HeroAsk() {
   };
 
   return (
-    <div className="plate-cell border-t border-rule">
+    <div className="mt-10">
       <div className="flex flex-col gap-4">
         <span className="label-mono">Ask the site anything</span>
 

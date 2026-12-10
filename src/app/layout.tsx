@@ -6,7 +6,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { Metadata } from 'next'
 import Script from "next/script";
 import { ogCardUrl } from "@/lib/seo";
-import { Instrument_Sans, Fraunces, IBM_Plex_Mono, EB_Garamond } from "next/font/google";
+import { Public_Sans, Fraunces, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site-url";
 import { ADSENSE_PUBLISHER_ID } from "@/lib/adsense";
@@ -43,24 +43,24 @@ const handFont = localFont({
   declarations: [{ prop: "size-adjust", value: "125%" }],
 });
 
-const bodyFont = Instrument_Sans({
+// The interface voice: navigation, folios, controls and small labels.
+const bodyFont = Public_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--site-font-body",
 });
 
-// The catalogue serif: statements and ledes on the full-bleed plates. Not
-// preloaded: a root-layout preload is paid on every route and only the home
-// page sets text in it. The statement there is the phone LCP, and with `swap`
-// it paints at once in the fallback serif.
-const serifFont = EB_Garamond({
+// The reading serif: essays, statements and ledes. Not preloaded: a
+// root-layout preload is paid on every route, and with `swap` the text paints
+// at once in the fallback serif.
+const serifFont = Source_Serif_4({
   subsets: ["latin"],
   display: "swap",
   preload: false,
   variable: "--site-font-serif",
 });
 
-// Wall-label monospace — metadata, kickers, catalogue numbers.
+// Monospace for code only; folio and metadata labels are set in the body sans.
 const monoFont = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
