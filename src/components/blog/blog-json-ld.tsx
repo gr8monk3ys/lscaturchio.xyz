@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site-url";
+import { PERSON_ID } from "@/lib/structured-data";
 
 interface BlogJsonLdProps {
   title: string;
@@ -29,6 +30,7 @@ export function BlogJsonLd({
     ...(updated && { dateModified: updated }),
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: "Lorenzo Scaturchio",
     },
     publisher: {

@@ -4,7 +4,6 @@ import { Navbar } from "@/components/ui/navbar";
 import { Suspense } from 'react'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Metadata } from 'next'
-import Script from "next/script";
 import { ogCardUrl } from "@/lib/seo";
 import { Public_Sans, Fraunces, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
@@ -18,6 +17,8 @@ import { ConsoleGreeting } from "@/components/layout/console-greeting";
 import { MobileNavbarGate } from "@/components/layout/mobile-navbar-gate";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { VercelInsights } from "@/components/layout/vercel-insights";
+import { JsonLdScript } from "@/components/ui/structured-data";
+import { siteJsonLd } from "@/lib/structured-data";
 const WEBMENTION_DOMAIN = new URL(SITE_URL).hostname.replace(/^www\./, "");
 const ENABLE_VERCEL_ANALYTICS = process.env.VERCEL === "1";
 
@@ -142,39 +143,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Lorenzo Scaturchio",
-        description:
-          "Personal site for Lorenzo Scaturchio: RAG systems, machine learning, web development, and writing.",
-        inLanguage: "en",
-      },
-      {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: "Lorenzo Scaturchio",
-        url: SITE_URL,
-        image: `${SITE_URL}/images/portrait.webp`,
-        jobTitle: IDENTITY.role,
-        sameAs: [
-          "https://social.lscaturchio.xyz/@gr8monk3ys",
-          "https://github.com/gr8monk3ys",
-          "https://linkedin.com/in/lorenzo-scaturchio",
-          "https://www.instagram.com/lorenzo.scaturchio",
-          "https://letterboxd.com/gr8monk3ys/",
-          "https://www.goodreads.com/user/show/168274083-lorenzo",
-          "https://leetcode.com/u/gr8monk3ys/",
-          "https://substack.com/@gr8monk3ys",
-        ],
-      },
-    ],
-  };
-
   return (
     /* `lang="en" dir="ltr"`, hardcoded, because that is what this document
        contains — in every locale.
@@ -239,10 +207,9 @@ export default async function RootLayout({
         {/* Performance Hints */}
         <link rel="preconnect" href="https://vitals.vercel-insights.com" />
 
-        {/* Global JSON-LD structured data (site-wide) */}
-        <Script id="global-structured-data" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify(jsonLd)}
-        </Script>
+        {/* Site-wide JSON-LD: WebSite, Person, VivanceData. A plain script,
+            not next/script, so it is in the HTML for crawlers without JS. */}
+        <JsonLdScript id="global-structured-data" data={siteJsonLd()} />
       </head>
       <body>
         {/* Skip to content link. Positioned off-screen by transform rather than

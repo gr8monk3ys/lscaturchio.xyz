@@ -32,6 +32,11 @@ describe('BlogJsonLd', () => {
     expect(schema.keywords).toBe('economics, environment');
   });
 
+  it('credits the author as the site-wide Person entity', () => {
+    const schema = renderSchema();
+    expect(schema.author?.['@id']).toBe('https://lscaturchio.xyz/#person');
+  });
+
   it('omits dateModified unless an updated date is given', () => {
     const schema = renderSchema();
     expect(schema).not.toHaveProperty('dateModified');

@@ -4,7 +4,8 @@ import { NewHereSection } from "@/components/home/new-here-section";
 import { ScrollCaseStudies } from "@/components/home/scroll-case-studies";
 import { WhatIThink } from "@/components/home/what-i-think";
 import { WhoIAm } from "@/components/home/who-i-am";
-import { FAQStructuredData, BreadcrumbStructuredData } from "@/components/ui/structured-data";
+import { BreadcrumbStructuredData, JsonLdScript } from "@/components/ui/structured-data";
+import { projectsJsonLd } from "@/lib/structured-data";
 import { getAllBlogs } from "@/lib/getAllBlogs";
 import { getGithubPortfolioRepos } from "@/lib/github-repos";
 import { getPopularPosts } from "@/lib/popular-posts";
@@ -91,18 +92,7 @@ export default async function Home() {
           }
         ]}
       />
-      <FAQStructuredData
-        questions={[
-          {
-            question: "What services does Lorenzo Scaturchio offer?",
-            answer: "AI engineering: retrieval and search systems with citations and evals, agent workflows and automation, and architecture reviews for LLM applications. Engagements start with a scoped first sprint."
-          },
-          {
-            question: "How can I contact Lorenzo Scaturchio?",
-            answer: "Use the contact form on the site, or schedule a call from the Work with me page."
-          }
-        ]}
-      />
+      <JsonLdScript id="projects-schema" data={projectsJsonLd()} />
 
       {/* Hero: thesis, ask-my-site-anything, and what I'm up to in the margin */}
       <Hero
