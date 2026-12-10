@@ -9,6 +9,6 @@ describe('primaryNavigation', () => {
   it('no longer shouts Work With Me', () => {
     const names = primaryNavigation.map((i) => i.name);
     expect(names).not.toContain('Work With Me');
-    expect(names).toContain('Hire me');
+    expect(names).toContain('Experience');
   });
 });
