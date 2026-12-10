@@ -17,7 +17,7 @@ describe("isExternalHref", () => {
     ["?filter=seedling", false],
     ["https://calendly.com/gr8monk3ys/30min", true],
     ["http://example.com", true],
-    ["mailto:lorenzosca7@protonmail.ch", true],
+    ["mailto:lorenzosca7@gmail.com", true],
     ["tel:+15555555555", true],
     // Leaves the site, and starts with a slash — so slash-means-internal has
     // to be checked after this, not before.
@@ -48,7 +48,7 @@ describe("LinkArrow", () => {
   });
 
   it("treats mailto as leaving, because it hands off to another application", () => {
-    expect(glyphOf("mailto:lorenzosca7@protonmail.ch")).toContain("lucide-arrow-up-right");
+    expect(glyphOf("mailto:lorenzosca7@gmail.com")).toContain("lucide-arrow-up-right");
   });
 
   it("is decorative — the link text carries the accessible name", () => {

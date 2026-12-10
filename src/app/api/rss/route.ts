@@ -28,7 +28,7 @@ const handleGet = async () => {
     },
     author: {
       name: "Lorenzo Scaturchio",
-      email: "lorenzosca7@protonmail.ch",
+      email: "lorenzosca7@gmail.com",
       link: siteURL,
     },
   });
@@ -60,7 +60,7 @@ const handleGet = async () => {
       author: [
         {
           name: "Lorenzo Scaturchio",
-          email: "lorenzosca7@protonmail.ch",
+          email: "lorenzosca7@gmail.com",
           link: siteURL,
         },
       ],
