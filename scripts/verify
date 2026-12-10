@@ -6,6 +6,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 bun install --frozen-lockfile
-bun run verify:lint   # ESLint, knip, dependency boundaries, retrieval-corpus drift
+bun run verify:lint   # ESLint, knip, dependency boundaries, retrieval-corpus drift, agent ratchet
 bun run typecheck
 bun run verify:test   # Vitest with coverage thresholds
