@@ -6,7 +6,7 @@ const STOPWORDS = new Set(
     ' ',
   ),
 );
-const DIRECTIVE = /^\s*(?:eslint|ts-|@|istanbul|c8|v8|prettier|biome|webpack|#|\/|!|TODO|FIXME|HACK|XXX|SAFETY)/i;
+const DIRECTIVE = /^\s*(?:eslint|ts-|@|istanbul|c8|v8|prettier|biome|webpack|#|\/|!|SAFETY)/i;
 
 const words = (text) =>
   text
