@@ -24,6 +24,14 @@ describe('Navbar', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
+  it('links VivanceData out to its own site, as a separate venture', () => {
+    render(<Navbar />);
+    const link = screen.getByRole('link', { name: /VivanceData/ });
+    expect(link).toHaveAttribute('href', 'https://www.vivancedata.com');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   it('keeps the primary nav landmark', () => {
     render(<Navbar />);
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();

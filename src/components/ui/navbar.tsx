@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { primaryNavigation } from "@/constants/navlinks";
+import { primaryNavigation, ventureLink } from "@/constants/navlinks";
 
 import { ActiveNavLink } from "./active-nav-link";
 import { NavbarControls } from "./navbar-controls";
@@ -62,6 +62,17 @@ export function Navbar() {
                     </ActiveNavLink>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={ventureLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${navLinkBaseClass} text-muted-foreground hover:text-foreground after:scale-x-0 hover:after:scale-x-100`}
+                  >
+                    {ventureLink.name}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </li>
               </ul>
             </nav>
 

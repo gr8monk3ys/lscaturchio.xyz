@@ -168,6 +168,16 @@ export const secondaryNavigationCategories: NavCategory[] = navigationCategories
   }))
   .filter((category) => category.items.length > 0);
 
+/**
+ * VivanceData is a separate venture with its own site, so it leaves this one
+ * rather than sitting among the pages here.
+ */
+export const ventureLink: NavItem = {
+  name: 'VivanceData',
+  href: 'https://www.vivancedata.com',
+  description: 'My AI consulting business',
+};
+
 // Contact link (always visible)
 export const contactLink: NavItem = item('/contact');
 

@@ -10,6 +10,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import {
   contactLink,
   primaryNavigation,
+  ventureLink,
   secondaryNavigationCategories,
 } from "@/constants/navlinks";
 import { isPathActive } from "@/lib/navigation-path";
@@ -214,6 +215,23 @@ function MobileNavbarContent({ pathname }: { pathname: string }) {
                   </Link>
                 );
               })}
+              <a
+                href={ventureLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 text-foreground transition-colors hover:border-primary/30 hover:text-primary"
+              >
+                <div className="min-w-0">
+                  <div className="text-lg font-semibold">
+                    {ventureLink.name}
+                    <span aria-hidden="true"> ↗</span>
+                  </div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    {ventureLink.description}
+                  </div>
+                </div>
+              </a>
             </div>
 
             <div className="pt-4">
