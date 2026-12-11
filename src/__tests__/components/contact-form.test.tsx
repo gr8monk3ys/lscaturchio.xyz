@@ -307,7 +307,7 @@ describe("ContactForm", () => {
     });
     expect(screen.queryByText(/^Too many requests/)).not.toBeInTheDocument();
     // Names no field, so the direct address is offered.
-    expect(screen.getByRole("link", { name: "lorenzosca7@protonmail.ch" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "lorenzosca7@gmail.com" })).toBeInTheDocument();
   });
 
   it("relays a BotID refusal, and offers the direct address", async () => {
@@ -324,7 +324,7 @@ describe("ContactForm", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/flagged as automated/i);
     });
-    expect(screen.getByRole("link", { name: "lorenzosca7@protonmail.ch" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "lorenzosca7@gmail.com" })).toBeInTheDocument();
   });
 
   it("moves focus to the field the failure names", async () => {

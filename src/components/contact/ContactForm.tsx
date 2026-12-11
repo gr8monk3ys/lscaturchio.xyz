@@ -427,8 +427,8 @@ export function ContactForm() {
                 {submitStatus === "error" && !failure?.field && (
                   <>
                     {failure?.message} You can also email me directly at{" "}
-                    <Link href="mailto:lorenzosca7@protonmail.ch" className="underline">
-                      lorenzosca7@protonmail.ch
+                    <Link href="mailto:lorenzosca7@gmail.com" className="underline">
+                      lorenzosca7@gmail.com
                     </Link>
                     .
                   </>

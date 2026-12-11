@@ -41,10 +41,10 @@ function Footer() {
           </p>
           <p className="text-sm">
             <a
-              href="mailto:lorenzosca7@protonmail.ch"
+              href="mailto:lorenzosca7@gmail.com"
               className="inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary"
             >
-              lorenzosca7@protonmail.ch
+              lorenzosca7@gmail.com
             </a>
           </p>
           <div className="flex flex-wrap gap-3">
