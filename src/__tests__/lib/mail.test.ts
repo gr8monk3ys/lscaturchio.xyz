@@ -72,7 +72,7 @@ describe('deliverMail', () => {
 
     expect(outbox.sent[0]).toMatchObject({
       from: 'contact@lscaturchio.xyz',
-      to: 'lorenzosca7@protonmail.ch',
+      to: 'lorenzosca7@gmail.com',
     });
   });
 
