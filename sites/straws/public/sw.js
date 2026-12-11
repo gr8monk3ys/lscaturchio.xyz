@@ -41,6 +41,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin) return;
+  // The demo video streams in byte ranges; the Cache API cannot store a 206.
+  if (request.headers.has("range")) return;
 
   const networkFirst =
     request.mode === "navigate" ||

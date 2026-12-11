@@ -132,6 +132,20 @@ check("Fraunces exposes a working optical-size axis", await page.evaluate(() => 
 }));
 await page.screenshot({ path: path.join(SHOTS, "shot-1-facedown-light.png") });
 
+// ---- the voiced demo, below the table -----------------------------------
+const demo = page.locator('video[aria-label="Grasping Straws demo video"]');
+check("front page has the demo video, with controls", (await demo.count()) === 1 && (await demo.getAttribute("controls")) !== null);
+check("the demo starts below the first screen", await demo.evaluate((el) => el.getBoundingClientRect().top >= innerHeight));
+const demoRes = await page.request.get(BASE + "/videos/grasping-straws-demo.mp4");
+check("the demo file is served as video/mp4", demoRes.ok() && /video\/mp4/.test(demoRes.headers()["content-type"] ?? ""));
+const hashBeforeDemo = await page.evaluate(() => location.hash);
+await demo.focus();
+await page.keyboard.press("Space");
+await page.waitForTimeout(200);
+check("space on the demo does not deal a card", (await page.evaluate(() => location.hash)) === hashBeforeDemo);
+await demo.evaluate((el) => { el.pause(); el.blur(); });
+await page.evaluate(() => window.scrollTo(0, 0));
+
 // ---- object structure: the flip must be real, not a content swap --------
 check("both face slots exist in the DOM", (await page.locator(".face").count()) === 2);
 check(

@@ -320,6 +320,7 @@ html {
 .card-page-frame,
 .about h2,
 .about h3,
+.demo h2,
 .deck-num {
   font-family: var(--font-mono);
   font-weight: 500;
@@ -366,6 +367,35 @@ html {
   justify-content: center;
   gap: 0.5rem;
   padding: clamp(1.5rem, 4vw, 2.75rem) 1rem;
+}
+
+/* The voiced demo sits below the fold of the front page: the masthead and
+   the table still fill the first screen, as they do on every draw page,
+   and the film is there for whoever scrolls. */
+.first-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo {
+  width: min(100% - 2rem, 40rem);
+  margin: 0 auto clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.demo h2 {
+  margin-bottom: 0.75rem;
+  font-size: var(--t-mono-sm);
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
 }
 
 /* The deck owns layout and everything that must NOT turn with the card.

@@ -9,6 +9,19 @@ const description =
 ---
 
 <Base title={DECK_NAME} description={description}>
-  <Chrome counter />
-  <DrawTable edition="paper" />
+  {/* The table keeps the whole first screen; the demo waits below it. */}
+  <div class="first-screen">
+    <Chrome counter />
+    <DrawTable edition="paper" />
+  </div>
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">See it in 33 seconds</h2>
+    <video
+      src="/videos/grasping-straws-demo.mp4"
+      controls
+      playsinline
+      preload="metadata"
+      aria-label="Grasping Straws demo video"
+    ></video>
+  </section>
 </Base>

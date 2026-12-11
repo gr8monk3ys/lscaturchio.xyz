@@ -700,8 +700,8 @@ async function init(): Promise<void> {
     // it does not stop a document-level key handler.
     if (spreadEl.open) return;
     const t = e.target;
-    // Let links and the card button itself keep their native behavior.
-    if (t instanceof Element && (t === cardBtn || t.closest("a, button"))) return;
+    // Let links, the card button and the demo player keep their native behavior.
+    if (t instanceof Element && (t === cardBtn || t.closest("a, button, video"))) return;
     e.preventDefault();
     draw();
   });
