@@ -18,6 +18,21 @@ export function WhoIAm() {
         Southern California. Absurdism, film as a way of thinking, and music made
         at home. I climb, run, and surf badly enough to keep enjoying it.
       </p>
+      {/* preload="metadata", not "none": there is no poster, so the first
+          frame is what stands in for one. Captions are burned in. */}
+      <figure className="mt-8 max-w-[34em]">
+        <video
+          src="/videos/lscaturchio-xyz-demo.mp4"
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Lorenzo’s tour of this site, in his voice"
+          className="aspect-video w-full rounded-2xl border border-border/50 bg-accent/40"
+        />
+        <figcaption className="label-mono mt-3 text-muted-foreground">
+          The site in forty seconds, in my voice
+        </figcaption>
+      </figure>
       <Link
         href="/about"
         prefetch={false}

@@ -934,6 +934,7 @@ export const products: Product[] = [
     thumbnail: frontDesk,
     stack: ["Python", "discord.py", "SQLite", "Ollama"],
     slug: "front-desk",
+    videoSrc: "/videos/chill-gamers-demo.mp4",
     thesis: "One bot instead of two hosted ones",
     featured: false,
     categories: ["tools", "open-source"],
