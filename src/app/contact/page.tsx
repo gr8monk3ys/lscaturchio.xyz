@@ -51,7 +51,7 @@ export default function Contact() {
                 is not this site; on this page the glyph means "leaves here",
                 and it has to mean one thing to mean anything. */}
             <Link
-              href="mailto:lorenzosca7@protonmail.ch"
+              href="mailto:lorenzosca7@gmail.com"
               /* `cta-secondary`, like its sibling. These two sat adjacent
                  under two different contracts that differ by a 0.01 alpha on
                  hover background — both `hsl(var(--card))` on
@@ -61,7 +61,7 @@ export default function Contact() {
               className="cta-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               Email directly
-              <LinkArrow href="mailto:lorenzosca7@protonmail.ch" className="h-4 w-4" />
+              <LinkArrow href="mailto:lorenzosca7@gmail.com" className="h-4 w-4" />
             </Link>
           </div>
         </PageHead>

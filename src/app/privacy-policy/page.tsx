@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
         <h2>Contact information</h2>
         <p>
           For any questions about this privacy policy or data handling practices, please contact me at{" "}
-          <a href="mailto:lorenzosca7@protonmail.ch">lorenzosca7@protonmail.ch</a>.
+          <a href="mailto:lorenzosca7@gmail.com">lorenzosca7@gmail.com</a>.
         </p>
 
         <h2>Updates to this policy</h2>
