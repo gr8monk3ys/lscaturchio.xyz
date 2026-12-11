@@ -21,7 +21,7 @@ export async function GET() {
     },
     author: {
       name: "Lorenzo Scaturchio",
-      email: "lorenzosca7@protonmail.ch",
+      email: "lorenzosca7@gmail.com",
       link: siteUrl,
     },
   });

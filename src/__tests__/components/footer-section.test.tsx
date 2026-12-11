@@ -39,8 +39,8 @@ describe('Footer', () => {
   it('renders the email and feed links in the colophon', () => {
     render(<Footer />);
     expect(
-      screen.getByRole('link', { name: 'lorenzosca7@protonmail.ch' })
-    ).toHaveAttribute('href', 'mailto:lorenzosca7@protonmail.ch');
+      screen.getByRole('link', { name: 'lorenzosca7@gmail.com' })
+    ).toHaveAttribute('href', 'mailto:lorenzosca7@gmail.com');
     expect(screen.getByRole('link', { name: /RSS/ })).toHaveAttribute('href', '/api/rss');
   });
 });

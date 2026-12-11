@@ -30,7 +30,7 @@ export function ConsoleGreeting() {
     log(
       "%cI build AI systems and write about the world they land in.\n" +
         "The whole site is a garden — poke around. Or ask it anything: /chat\n" +
-        "Want to build something? lorenzosca7@protonmail.ch",
+        "Want to build something? lorenzosca7@gmail.com",
       body,
     );
   }, []);

@@ -78,7 +78,7 @@ const FROM_ADDRESS: Record<Sender, () => string> = {
 
 /** Where contact-form submissions are delivered. */
 export function contactInbox(): string {
-  return process.env.CONTACT_EMAIL || "lorenzosca7@protonmail.ch";
+  return process.env.CONTACT_EMAIL || "lorenzosca7@gmail.com";
 }
 
 let activeTransport: MailTransport = resendTransport;
