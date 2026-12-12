@@ -25,7 +25,7 @@
     "eval:chat": "tsx scripts/eval-chat.ts",
     "verify": "bun run verify:lint && bun run typecheck && bun run verify:test && bun run build",
     "verify:lint": "bun run lint && bun run knip && bun run lint:boundaries && bun run sync-retrieval-corpus -- --check && bun run ratchet",
-    "ratchet": "python3 scripts/agent_ratchet.py",
+    "ratchet": "python3 scripts/agent_ratchet.py && node scripts/eslint-baseline.mjs",
     "verify:test": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=reports/unit.json && node scripts/verify-summary.mjs unit reports/unit.json",
     "verify:e2e": "env -u FORCE_COLOR -u NO_COLOR playwright test --project=chromium && node scripts/verify-summary.mjs e2e reports/e2e.json",
     "predeploy": "bun run verify && bun run verify:e2e",

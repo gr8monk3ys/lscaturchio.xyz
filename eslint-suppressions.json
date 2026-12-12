@@ -1,0 +1,763 @@
+{
+  "e2e/design-invariants.spec.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 7
+    },
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/bump-deps.mjs": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/check-uptime.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/eval-chat.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/generate-openai-tts.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 2
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "scripts/refresh-books-movies.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "scripts/send-webmentions.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "scripts/smoke-chat.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/suggest-internal-links.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "scripts/sync-retrieval-corpus.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "scripts/verify-audio-cdn.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/verify-summary.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/blog-json-ld.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/blog-layout.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "src/__tests__/components/books-list.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/movies-list.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/paragraph.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/photo-lightbox.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "src/__tests__/components/related-posts.test.tsx": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    }
+  },
+  "src/__tests__/components/text-to-speech-types.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/hooks/use-audio-player-playback.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "src/__tests__/lib/api-auth.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 10
+    },
+    "anti-slop/no-restating-comment": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/chat-context-load.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "src/__tests__/lib/csrf.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/design-citation-drift.test.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/design-drift.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "src/__tests__/lib/fetcher.test.ts": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/__tests__/lib/form-guard.test.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/getAllBlogs.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "src/__tests__/lib/letterboxd-live.test.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/logger.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/ollama.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/project-catalogue.test.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "src/__tests__/lib/proxy.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/sanitize.test.ts": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/__tests__/lib/seo.test.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    }
+  },
+  "src/__tests__/lib/storage.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/token-contrast.test.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/__tests__/lib/utils.test.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    },
+    "no-constant-binary-expression": {
+      "count": 2
+    }
+  },
+  "src/__tests__/setup.tsx": {
+    "anti-slop/no-restating-comment": {
+      "count": 2
+    }
+  },
+  "src/app/api/health/route.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/app/api/og/route.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/app/api/rag-status/route.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/app/api/related-posts/route.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/app/api/webmentions/route.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/app/blog/(index)/BlogIndex.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/changelog/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/layout.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/links/page.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/app/now/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/privacy-policy/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/sitemap.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 4
+    }
+  },
+  "src/app/tag/[tag]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/app/uses/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/app/work-with-me/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/admin/links-editor.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/admin/now-editor.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/admin/photos-uploader.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/components/admin/post-editor.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/admin/publish.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/blog/BlogLayout.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/blog/blog-sidebar.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/components/blog/code-block.tsx": {
+    "anti-slop/no-restating-comment": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/blog/reading-progress-tracker.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/blog/related-posts.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/components/blog/series-navigation.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/components/blog/social-share.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/components/blog/text-to-speech-types.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/components/blog/webmentions.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/books/BooksList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/chat/ask-drawer.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/chat/chat-page-client.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/contact/ContactForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/github/contribution-graph.tsx": {
+    "anti-slop/no-restating-comment": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/home/new-here-section.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/lab/semantic-search-demo.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/layout/console-greeting.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 3
+    }
+  },
+  "src/components/newsletter/newsletter-form.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/pages/bookmarks-page-client.tsx": {
+    "anti-slop/no-restating-comment": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/pages/series-page-client.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/pages/unsubscribe-page-client.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/photos/PhotosGrid.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/projects/ProjectGallery.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/projects/ProjectRail.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/pwa-register.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/components/ui/command-palette/command-palette-dialog.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/ui/fallback-image.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/ui/footer-section.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/ui/mobile-navbar.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/components/uses/rag-status-card.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/constants/photos.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/constants/products.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/hooks/use-ask-conversation.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "no-useless-return": {
+      "count": 1
+    }
+  },
+  "src/hooks/use-audio-player.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/hooks/use-command-palette.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-return": {
+      "count": 2
+    }
+  },
+  "src/hooks/use-gallery-keyboard.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/hooks/use-lightbox.ts": {
+    "no-useless-return": {
+      "count": 2
+    }
+  },
+  "src/hooks/use-modal-overlay.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/hooks/use-view-counts.tsx": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    }
+  },
+  "src/lib/admin/blog-content.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/admin/json-content.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/admin/session.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/api-auth.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/api-response.ts": {
+    "anti-slop/no-restating-comment": {
+      "count": 1
+    }
+  },
+  "src/lib/api/write-route.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "anti-slop/no-restating-comment": {
+      "count": 3
+    }
+  },
+  "src/lib/chat/providers.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/lib/csv.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/lib/embedding-ingest.ts": {
+    "max-depth": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/fetcher.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/lib/github-repos.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/lib/letterboxd-format.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    }
+  },
+  "src/lib/letterboxd.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/lib/mail/resend.ts": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/lib/now-data.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/lib/ollama.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/openai-errors.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/lib/project-catalogue.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    }
+  },
+  "src/lib/rate-limit-redis.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/lib/retrieval.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/lib/validations.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 3
+    }
+  },
+  "src/lib/webmentions.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  }
+}
