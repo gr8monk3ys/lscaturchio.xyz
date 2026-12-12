@@ -1,4 +1,9 @@
-function JsonLdScript({
+/**
+ * A schema.org block in the server-rendered HTML, where crawlers that do not
+ * run JavaScript can read it. `<` is escaped so a string in the data can never
+ * close the script element early.
+ */
+export function JsonLdScript({
   id,
   data,
 }: {
@@ -6,9 +11,13 @@ function JsonLdScript({
   data: Record<string, unknown>;
 }) {
   return (
-    <script id={id} type="application/ld+json">
-      {JSON.stringify(data)}
-    </script>
+    <script
+      id={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
   );
 }
 
