@@ -84,9 +84,16 @@ const bagLen = (page) =>
 // verification suite nobody can run is a verification suite nobody runs. CI
 // installs the pinned browser and passes nothing, so this is a local escape
 // hatch, not a change to what CI proves.
-const browser = await chromium.launch(
-  process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}
-);
+//
+// Chromium does not always fall back to software WebGL on a host without a GPU
+// (current builds never do unless SwiftShader is allowed), so the shader checks
+// would pass or fail depending on the host's GL. The flag lets Chromium fall back to software
+// WebGL; a host with a GPU still uses it. It is "unsafe" only for untrusted
+// web content, and this browser only loads the locally built site.
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+  ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+});
 
 // ---- mobile, light, fresh visitor -----------------------------------
 const ctx = await browser.newContext({ colorScheme: "light", viewport: { width: 390, height: 844 } });
