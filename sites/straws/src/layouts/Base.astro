@@ -6,8 +6,10 @@ interface Props {
   title: string;
   description: string;
   bodyClass?: string;
+  /** Structured data for search and AI answer engines (src/seo.ts). */
+  jsonLd?: object;
 }
-const { title, description, bodyClass } = Astro.props;
+const { title, description, bodyClass, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
@@ -38,6 +40,8 @@ const { title, description, bodyClass } = Astro.props;
     {/* The same card exists at /#17 and /c/17/, and the share pages are the
         indexable surface — canonical keeps crawlers from splitting them. */}
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="color-scheme" content="light dark" />
     {/* Paper and Night: the page grounds in src/deck/palette.ts, held to it
         by tests/palette.test.mjs. */}

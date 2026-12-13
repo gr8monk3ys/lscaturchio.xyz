@@ -28,10 +28,12 @@ export const GET: APIRoute = ({ site }) => {
     ...ALL_TABLES.flatMap((t) => t.cards.map((c) => `/c/${c.id}/`)),
   ];
 
+  // The build date: the site changes only when it is rebuilt.
+  const lastmod = new Date().toISOString().slice(0, 10);
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${new URL(u, site).href}</loc></url>`).join("\n") +
+    urls.map((u) => `  <url><loc>${new URL(u, site).href}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n") +
     `\n</urlset>\n`;
 
   return new Response(body, {

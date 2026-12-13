@@ -2,13 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Chrome from "../components/Chrome.astro";
 import DrawTable from "../components/DrawTable.astro";
-import { DECK_NAME } from "../config";
-
-const description =
-  "An original deck of lateral-thinking prompts for breaking creative deadlocks. Tap to draw a card.";
+import { HOME, homeJsonLd } from "../seo";
 ---
 
-<Base title={DECK_NAME} description={description}>
+<Base title={HOME.title} description={HOME.description} jsonLd={Astro.site && homeJsonLd(Astro.site)}>
   {/* The table keeps the whole first screen; the demo waits below it. */}
   <div class="first-screen">
     <Chrome counter />

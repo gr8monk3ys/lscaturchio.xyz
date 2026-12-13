@@ -1038,7 +1038,8 @@ if (fs.existsSync(path.join(distDir, "index.html"))) {
   const listed = fs.existsSync(astroDir) ? fs.readdirSync(astroDir) : [];
   const read = (f) => fs.readFileSync(path.join(astroDir, f));
 
-  const inlineJs = grab(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g);
+  // JSON-LD is a data block for search engines: the browser never runs it, so it is not client JS.
+  const inlineJs = grab(/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/g);
   const jsGz = gz(inlineJs);
   // The budget is on what every page pays: the stylesheets the draw screen
   // links, plus the 404's. /get/ is the one page that sells, and it brings a
