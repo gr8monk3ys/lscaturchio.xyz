@@ -7,7 +7,7 @@
   "complexity": 21,
   "max-depth": 6,
   "max-lines": 1,
-  "max-lines-per-function": 37,
+  "max-lines-per-function": 36,
   "max-params": 2,
   "no-constant-binary-expression": 2,
   "no-restricted-syntax": 42,
