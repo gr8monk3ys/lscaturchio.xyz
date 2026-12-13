@@ -288,11 +288,6 @@
       "count": 1
     }
   },
-  "src/app/layout.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/app/links/page.tsx": {
     "@typescript-eslint/no-unnecessary-type-assertion": {
       "count": 1
