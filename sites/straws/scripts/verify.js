@@ -1115,6 +1115,18 @@ if (fs.existsSync(path.join(distDir, "index.html"))) {
   const orphans = [...declared].filter((c) => !new RegExp(`[\\s"'\`.]${c}[\\s"'\`.]`).test(markup));
   check("every class rule still matches something", orphans.length === 0, orphans.join(", "));
 
+  // The table's DOM vocabulary lives in src/scripts/table.ts. app.ts is the
+  // flow and reaches the page only through mountTable(), so a rename touches
+  // one file; an id or a DOM lookup creeping back into app.ts fails here.
+  const appSrc = fs.readFileSync(path.join(here, "..", "src", "scripts", "app.ts"), "utf8");
+  const tableMarkup = fs.readFileSync(path.join(here, "..", "src", "components", "DrawTable.astro"), "utf8");
+  const tableIds = [...tableMarkup.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  const leaked = [
+    ...tableIds.filter((id) => appSrc.includes(`"${id}"`)),
+    ...(appSrc.match(/getElementById|querySelector|classList|\.dataset|document\.(body|addEventListener)/g) ?? []),
+  ];
+  check("app.ts names no table id and does no DOM lookup (that is table.ts's job)", leaked.length === 0, leaked.join(", "));
+
   // 7 KB held until the polish pass: the card's corner number, the
   // reshuffle and copy announcements and the end-of-cycle label bought 25
   // bytes over it. Half a kilobyte of room, deliberately, not a trend.

@@ -21,6 +21,6 @@ test("the demo file it points at is an MP4 in public/", () => {
 });
 
 test("space on the video plays it rather than dealing a card", () => {
-  const app = fs.readFileSync(new URL("../src/scripts/app.ts", import.meta.url), "utf8");
-  assert.match(app, /closest\("a, button, video"\)/);
+  const table = fs.readFileSync(new URL("../src/scripts/table.ts", import.meta.url), "utf8");
+  assert.match(table, /closest\("a, button, video"\)/);
 });

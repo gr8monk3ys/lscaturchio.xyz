@@ -984,7 +984,7 @@ button.pile:not([disabled]):focus-visible .pile-label {
 }
 
 /* Two geometric slots, not fixed roles. Which one carries the current card
-   alternates as the rotation accumulates — see src/scripts/app.ts. */
+   alternates as the rotation accumulates — see src/scripts/table.ts. */
 .face {
   position: absolute;
   inset: 0;
@@ -1803,7 +1803,7 @@ html:not(.js) .theme {
     transition: none;
   }
 
-  /* The flip itself degrades to a crossfade in app.ts. Everything that is
+  /* The flip itself degrades to a crossfade in table.ts. Everything that is
      decoration rather than feedback is removed outright; the press state
      keeps its shadow change but loses the movement. */
   body.entrance .deck,
