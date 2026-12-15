@@ -69,6 +69,8 @@ export type Product = {
    * The cover stays as its poster, so nothing downloads until play.
    */
   videoSrc?: string;
+  /** English captions (WebVTT) for `videoSrc`, under `public/`, for a narrated video. */
+  videoCaptions?: string;
   caseStudy?: CaseStudy;
   /** Set only on projects featured on the home page. */
   homeCard?: ProjectHomeCard;
