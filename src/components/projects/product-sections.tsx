@@ -156,9 +156,13 @@ export function HeroSection({ activeImage, product, shared }: HeroSectionProps):
             controls
             playsInline
             preload="none"
-            aria-label={`${product.title} trailer`}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+            aria-label={`${product.title} video`}
+            className="absolute inset-0 h-full w-full object-contain"
+          >
+            {product.videoCaptions ? (
+              <track kind="captions" src={product.videoCaptions} srcLang="en" label="English" default />
+            ) : null}
+          </video>
         ) : (
           <Image
             src={activeImage}
