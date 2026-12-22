@@ -9,12 +9,12 @@ export const lib=strip(src('figures.js')).replace(/if\(typeof module.*\n?/,'')+s
 export const mini=(t,s=44,w=.11)=>`<svg class="mini" width="${s}" height="${s}" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="${F.dOf(F.seal(t,{turn:.09,ring:.15,bar:.2}),2)}" stroke-width="${w}"/></svg>`;
 export const at=(kind,cls='',more='')=>`<i class="at ${cls}" data-line="${esc(kind)}" ${more}></i>`;
 // Letters stand outside the wheel so the seal never covers them.
-export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><circle r="1.0" class="rim"/><circle r="${F.RV}" class="rim"/>${Object.entries(F.LET).map(([k,[x,y]])=>{const m=F.VOW.includes(k)?1.26:1.13;return`<text data-l="${k}" x="${(x*m).toFixed(3)}" y="${(y*m+.035).toFixed(3)}">${k}</text>`}).join('')}</svg></div>`;
+export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><circle r="1.0" class="rim"/><circle r="${F.RV}" class="rim"/>${Object.entries(F.LET).map(([k,[x,y]])=>{const m=F.VOW.includes(k)?1.26:1.17;return`<text data-l="${k}" x="${(x*m).toFixed(3)}" y="${(y*m+.035).toFixed(3)}">${k}</text>`}).join('')}</svg></div>`;
 export const css=`
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
 :root{--vh:100svh;--paper:#e8dbbc;--sheet:#f0e6cd;--ink:#1f1a10;--green:#184e35;
---bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#574c33;--hair:#6b572f55;
+--bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#4d432c;--hair:#6b572f55;
 --t1:clamp(46px,6.4vw,104px);--t2:clamp(34px,3.7vw,58px);--t3:clamp(25px,2vw,31px);--body:clamp(18px,1.32vw,20px);--small:17px;--pad:clamp(20px,4.5vw,72px)}
 .leaf{background:#c9b27a2e;border-block:1px solid #6b572f66;box-shadow:inset 0 4px 0 -3px #6b572f66,inset 0 -4px 0 -3px #6b572f66}
 body{background:linear-gradient(90deg,#8a642a3d,#8a642a14 3%,#0000 9%,#0000 91%,#8a642a14 97%,#8a642a3d),linear-gradient(#8a642a38,#0000 180px),url(img/vellum.webp) 50% 0/1200px var(--paper);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,sans-serif;position:relative;font-feature-settings:"onum"}
