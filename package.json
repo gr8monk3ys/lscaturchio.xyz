@@ -1,18 +1,1 @@
-{
-  "name": "site-styles",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@fontsource-variable/eb-garamond": "^5.3.1",
-    "@fontsource-variable/ysabeau": "^5.3.1",
-    "@fontsource/alegreya-sans": "^5.3.1",
-    "@fontsource/laila": "^5.3.1"
-  }
-}
+{"type":"module","private":true}

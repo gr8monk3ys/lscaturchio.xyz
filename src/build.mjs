@@ -1,5 +1,5 @@
-import fs from 'node:fs';import * as W from './wheel.mjs';import * as G from './glass.mjs';import * as D from './gold.mjs';import * as O from './line.mjs';
-const out={'wheel.html':W.homeFull,'wheel-essay.html':W.essay,'glass.html':G.home,'glass-essay.html':G.essay,'gold.html':D.home,'gold-essay.html':D.essay,'line.html':O.home,'line-essay.html':O.essay,...G.files,
+import fs from 'node:fs';import * as G from './glass.mjs';import * as D from './gold.mjs';import * as O from './line.mjs';
+const out={'glass.html':G.home,'glass-essay.html':G.essay,'gold.html':D.home,'gold-essay.html':D.essay,'line.html':O.home,'line-essay.html':O.essay,
 // contact sheet used to look at drafts: ?p=page&w=width&y=offset&z=zoom&w2=...
 'v.html':`<!doctype html><meta name=robots content=noindex><title>view</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#8a8a8a}div{position:absolute;top:0;overflow:hidden;transform-origin:0 0}iframe{border:0;display:block;background:#fff}vercel-live-feedback{display:none!important}</style><body><script>
 const q=new URLSearchParams(location.search);const host=document.body.appendChild(document.createElement('main')),root=host.attachShadow({mode:'closed'});root.innerHTML='<style>div{position:absolute;top:0;overflow:hidden;transform-origin:0 0}iframe{border:0;display:block;background:#fff}</style>';let x=0;const z=+(q.get('z')||1),g=+(q.get('g')||12);
