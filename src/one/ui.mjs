@@ -13,7 +13,7 @@ export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidde
 export const css=`
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
-:root{--paper:#f6f9f5;--ink:#10271b;--green:#184e35;--night:#07150e;--mint:#b9e6c9;
+:root{--vh:100svh;--paper:#f6f9f5;--ink:#10271b;--green:#184e35;--night:#07150e;--mint:#b9e6c9;
 --bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#49614f;--hair:#184e3533;
 --t1:clamp(46px,6.4vw,104px);--t2:clamp(34px,3.7vw,58px);--t3:clamp(25px,2vw,31px);--body:clamp(18px,1.32vw,20px);--small:17px;--pad:clamp(20px,4.5vw,72px)}
 .night{--bg:var(--night);--fg:#e8f4ec;--line:var(--mint);--soft:#9fbfac;--hair:#b9e6c933}
@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .top{display:flex;align-items:center;gap:30px;padding:22px var(--pad);min-height:88px}.top .me{font-size:29px;text-decoration:none;margin-right:auto;white-space:nowrap}
 .top nav{display:flex;gap:26px}.top nav a{text-decoration:none;padding:9px 0;border-bottom:2px solid transparent}.top nav a:hover,.top nav a[aria-current]{border-color:var(--line)}
 .top details{display:none}
-.at{display:block;pointer-events:none}.pt{position:absolute;width:0;height:0}.ph1{display:none}
+.at{display:block;pointer-events:none}.pt{position:absolute;width:0;height:0}.ph1{display:none}.rg{right:-11px}.lg{left:-11px}.bt{bottom:0}html.nl .thread,html.nl .spell,html.nl .ring{visibility:hidden}
 .wheel{position:relative}.wheel>svg{width:100%;height:auto;overflow:visible}.wheel .rim{fill:none;stroke:var(--hair);stroke-width:.006}.wheel text{font:700 .115px Hand;fill:var(--soft);text-anchor:middle;transition:fill .4s}.wheel text.lit{fill:var(--fg)}
 .wheel .spell{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.wheel .spell path{stroke-width:.02}
 .row{display:grid;grid-template-columns:var(--seal,72px) 1fr;gap:0 26px;align-items:start;text-decoration:none;color:inherit}.row .at,.row .mini{width:var(--seal,72px);height:var(--seal,72px)}.row h3{padding-top:.35em}.row p{color:var(--soft);margin-top:.3em;max-width:58ch}.row:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
@@ -44,4 +44,4 @@ const url={Writing:'writing.html',Projects:'projects.html',Garden:'garden.html',
 export const nav=Object.keys(url);
 export const top=(cur='')=>{const l=nav.map(n=>`<a href="${url[n]}"${n===cur?' aria-current="page"':''}>${n}</a>`);return`<header class="top"><a class="hand me" href="index.html">Lorenzo Scaturchio</a><nav aria-label="Main">${l.join('')}</nav><details><summary>Menu</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details></header>`};
 export const foot=(jump='')=>`<footer class="foot"><div>${at('seal:Lorenzo','',`style="width:110px;height:110px" ${jump}`)}<p class="soft small" style="margin-top:22px;max-width:24ch">The line stops here. It never left the page.</p></div>${c.footer.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li><a href="#">${x}</a></li>`).join('')}</ul></div>`).join('')}</footer>`;
-export const page=({title,tone='',css:x='',body,js='',data=''})=>c.page({title,css:css+x,cls:tone+'" '+data+' data-x="',body:`${body}`,js:lib+js});
+export const page=({title,tone='',css:x='',body,js='',data=''})=>c.page({title,css:(css+x).replace(/(?<!--vh:)100s?vh/g,'var(--vh)').replace(/([\d.]+)vh(?=[),;}])/g,(m,n)=>n==='100'?m:`calc(var(--vh)*${(n/100).toFixed(3)})`),cls:tone+'" '+data+' data-x="',body:`${body}`,js:`{const q=new URLSearchParams(location.search),r=document.documentElement;if(q.has('vh'))r.style.setProperty('--vh',q.get('vh')+'px');if(q.has('nl'))r.classList.add('nl')}`+lib+js});
