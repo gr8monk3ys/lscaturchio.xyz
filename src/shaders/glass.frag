@@ -23,6 +23,7 @@ vec3 tr(vec2 w,float l){
   if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec3(0);
   vec3 c=textureLod(uT,u,l).rgb;c*=c;
   float d=length(vec2(w.x*.9,w.y-2.6));                       // same order as the essays: newest at the centre
+  c*=smoothstep(0.,max(.001,(l-4.)*.13),min(min(u.x,1.-u.x)*8.,min(u.y,1.-u.y)*4.3));
   c*=smoothstep(d-.35,d+.05,uP*4.6);
   vec2 q=abs(w-uH.xy);float in_=1.-smoothstep(.2,.28+l*.02,max(q.x,q.y));
   return c*mix(1.,mix(.34,2.1,in_),uH.z);
