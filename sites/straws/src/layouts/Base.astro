@@ -43,8 +43,8 @@ const { title, description, bodyClass, jsonLd } = Astro.props;
     {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="color-scheme" content="light dark" />
-    {/* Paper and Night: the page grounds in src/deck/palette.ts, held to it
-        by tests/palette.test.mjs. */}
+    {/* Paper and Night: the page grounds in global.css, held to it by
+        tests/palette.test.mjs. */}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f8f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111317" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

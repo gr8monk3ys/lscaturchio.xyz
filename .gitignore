@@ -5,8 +5,9 @@
 /.pnp
 .pnp.js
 
-# bun.lock is the canonical lockfile; don't let a stray npm install re-add this
-package-lock.json
+# bun.lock is the canonical lockfile; don't let a stray npm install re-add this.
+# The sites under sites/ bring their own.
+/package-lock.json
 
 # testing
 /coverage

@@ -14,7 +14,7 @@ import { liveCards, draftSlots } from "../src/deck/cards.ts";
 import { edgesFor } from "../src/deck/deck.ts";
 import { EDITIONS } from "../src/deck/editions.ts";
 import { FLIP_MS, READABLE_BUDGET_MS } from "../src/deck/motion.ts";
-import { NIGHT } from "../src/deck/palette.ts";
+import { theme, UNTIL_RESTYLE } from "./theme.js";
 import fs from "node:fs";
 import zlib from "node:zlib";
 import os from "node:os";
@@ -324,11 +324,27 @@ check("desktop hint offers space/click", await pd.locator(".hint-pointer").isVis
 await pd.screenshot({ path: path.join(SHOTS, "shot-4-facedown-dark-desktop.png") });
 await drawOnce(pd, true);
 await pd.screenshot({ path: path.join(SHOTS, "shot-5-faceup-dark-desktop.png") });
-// Night, from the palette rather than written out a second time here: the
-// ground is the website's cool night page, not the warm desk it used to be.
-const nightGround = `rgb(${[1, 3, 5].map((i) => parseInt(NIGHT.ground.slice(i, i + 2), 16)).join(", ")})`;
+// The colours a visitor sees, against the theme every site in this repo shares.
+const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
+const wearsTheme = async (p, mode, where) => {
+  const seen = await p.evaluate(() => {
+    const body = getComputedStyle(document.body);
+    const probe = document.body.appendChild(document.createElement("span"));
+    probe.style.color = "var(--accent)";
+    const green = getComputedStyle(probe).color;
+    probe.remove();
+    return { page: body.backgroundColor, ink: body.color, green };
+  });
+  const day = mode === "day" ? UNTIL_RESTYLE["--bg"] : undefined;
+  const wanted = { page: rgb(day ?? theme[`--${mode}-page`]), ink: rgb(theme[`--${mode}-ink`]), green: rgb(theme[`--${mode}-green`]) };
+  const off = Object.keys(wanted).filter((k) => seen[k] !== wanted[k]).map((k) => `${k} is ${seen[k]}, the theme says ${wanted[k]}`);
+  check(`${where} wears the shared theme (${mode})`, off.length === 0, off.join("; "));
+};
+await wearsTheme(page, "day", "the table");
+const nightGround = rgb(theme["--night-page"]);
 const darkBg = await pd.evaluate(() => getComputedStyle(document.body).backgroundColor);
 check("dark theme applied", darkBg === nightGround, `${darkBg}, expected ${nightGround}`);
+await wearsTheme(pd, "night", "the table");
 
 // ---- reduced motion ----------------------------------------------------
 const ctxRM = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
@@ -370,6 +386,7 @@ check("focus returns to the pile that was opened", (await pr.evaluate(() => docu
 // ---- about page ---------------------------------------------------------
 const pa = await ctx.newPage();
 await pa.goto(BASE + "/about/", { waitUntil: "networkidle" });
+await wearsTheme(pa, "day", "the about page");
 await pa.screenshot({ path: path.join(SHOTS, "shot-6-about-light.png"), fullPage: true });
 check("about headline keeps the ?", (await pa.textContent("h1")).trim() === "Grasping Straws?");
 check("wikipedia lineage link present", (await pa.locator('a[href*="wikipedia.org/wiki/Oblique_Strategies"]').count()) === 1);
@@ -389,6 +406,7 @@ check("no about content stranded invisible after scrolling", invisible.length ==
 await pa.evaluate(() => window.scrollTo(0, 0));
 const pad = await ctxDark.newPage();
 await pad.goto(BASE + "/about/", { waitUntil: "networkidle" });
+await wearsTheme(pad, "night", "the about page");
 await pad.screenshot({ path: path.join(SHOTS, "shot-7-about-dark.png"), fullPage: true });
 
 // ---- 404 page ------------------------------------------------------------

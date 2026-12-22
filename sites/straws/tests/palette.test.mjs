@@ -1,27 +1,31 @@
-// One palette, written out by hand in four places that cannot import it:
-// the stylesheet, the manifest, the theme-color metas and the theme toggle.
-// Each is held to src/deck/palette.ts here, so editing one side only fails.
+// The site takes its colours from ../../theme/theme.css, which every site in
+// this repo shares. The stylesheet points at it; the manifest, the theme-color
+// metas and the theme toggle cannot, so they are held to it here.
+//
+// src/deck/palette.ts is the printed deck's palette. It stays as it is when the
+// theme changes, so a restyle of the web never alters the cards or the PDF.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { theme, UNTIL_RESTYLE } from "../scripts/theme.js";
 import { NIGHT, PAPER } from "../src/deck/palette.ts";
 
 const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
 
-// Which palette role each custom property carries. A property that is not
+// Which theme role each custom property carries. A property that is not
 // listed (--spine, the shadows, the grain) is derived in the stylesheet and
 // is only required to be the same in both dark blocks.
 const ROLES = {
-  "--bg": "ground",
+  "--bg": "page",
   "--card": "card",
   "--ink": "ink",
-  "--muted": "muted",
-  "--accent": "accent",
-  "--accent-strong": "accent",
-  "--moss": "moss",
+  "--muted": "ink-muted",
+  "--accent": "green",
+  "--accent-strong": "green",
+  "--moss": "green",
   "--line": "hairline",
   "--rule": "hairline",
-  "--edge-face": "tinted",
+  "--edge-face": "tint",
 };
 
 const css = read("src/styles/global.css")
@@ -52,19 +56,29 @@ const mediaBody = body(
 );
 const attrBody = body(css, /:root\[data-theme="dark"\]\s*\{/, 'dark :root[data-theme="dark"]');
 
+// A declared colour as hex, read through to the theme when it points there.
+const resolve = (value) => {
+  const role = value.match(/^hsl\(var\((--[\w-]+)\)\)$/)?.[1];
+  return role ? theme[role] : value;
+};
+
 const blocks = [
-  ["the light block", props(lightBody), PAPER],
-  ["the dark media-query block", props(mediaBody), NIGHT],
-  ['the dark [data-theme="dark"] block', props(attrBody), NIGHT],
+  ["the light block", props(lightBody), "day"],
+  ["the dark media-query block", props(mediaBody), "night"],
+  ['the dark [data-theme="dark"] block', props(attrBody), "night"],
 ];
 
-for (const [name, declared, palette] of blocks) {
-  test(`${name} of global.css carries the palette`, () => {
+const DAY = Object.fromEntries(Object.keys(ROLES).map((p) => [p, resolve(blocks[0][1][p])]));
+const DARK = Object.fromEntries(Object.keys(ROLES).map((p) => [p, resolve(blocks[1][1][p])]));
+
+for (const [name, declared, mode] of blocks) {
+  test(`${name} of global.css takes its colours from the theme`, () => {
     for (const [prop, role] of Object.entries(ROLES)) {
+      const old = mode === "day" && UNTIL_RESTYLE[prop];
       assert.equal(
         declared[prop],
-        palette[role].toLowerCase(),
-        `${prop} in ${name} should be the palette's ${role}`
+        old || `hsl(var(--${mode}-${role}))`,
+        `${prop} in ${name} should be the theme's ${mode}-${role}`
       );
     }
   });
@@ -91,7 +105,7 @@ test("no rule in global.css names a colour of its own", () => {
 
 test("every shadow and scrim in global.css is thinned ink, night, black or white", () => {
   const triplet = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(" ");
-  const allowed = new Set([triplet(PAPER.ink), triplet(NIGHT.ground), "0 0 0", "255 255 255"]);
+  const allowed = new Set([triplet(DAY["--ink"]), triplet(DARK["--bg"]), "0 0 0", "255 255 255"]);
   const used = [...css.matchAll(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
   assert.ok(used.length > 0, "expected the stylesheet to carry rgb() shadows");
   assert.deepEqual([...new Set(used)].filter((t) => !allowed.has(t)), []);
@@ -110,7 +124,9 @@ test("every text colour clears AA on the page and on card stock, in both palette
     const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
-  for (const [name, p] of [["Paper", PAPER], ["Night", NIGHT]]) {
+  const web = (c) => ({ ground: c["--bg"], card: c["--card"], ink: c["--ink"], muted: c["--muted"], accent: c["--accent"], moss: c["--moss"] });
+  const palettes = [["Paper", web(DAY)], ["Night", web(DARK)], ["printed Paper", PAPER], ["printed Night", NIGHT]];
+  for (const [name, p] of palettes) {
     for (const text of ["ink", "muted", "accent", "moss"]) {
       for (const surface of ["ground", "card"]) {
         const r = ratio(p[text], p[surface]);
@@ -122,8 +138,8 @@ test("every text colour clears AA on the page and on card stock, in both palette
 
 test("the manifest opens on Paper", () => {
   const manifest = JSON.parse(read("public/manifest.webmanifest"));
-  assert.equal(manifest.background_color.toLowerCase(), PAPER.ground);
-  assert.equal(manifest.theme_color.toLowerCase(), PAPER.ground);
+  assert.equal(manifest.background_color.toLowerCase(), DAY["--bg"]);
+  assert.equal(manifest.theme_color.toLowerCase(), DAY["--bg"]);
 });
 
 test("the theme-color metas in Base.astro are the two grounds", () => {
@@ -135,13 +151,19 @@ test("the theme-color metas in Base.astro are the two grounds", () => {
     assert.ok(tag, `Base.astro has no ${scheme} theme-color meta`);
     return tag[1].toLowerCase();
   };
-  assert.equal(meta("light"), PAPER.ground);
-  assert.equal(meta("dark"), NIGHT.ground);
+  assert.equal(meta("light"), DAY["--bg"]);
+  assert.equal(meta("dark"), DARK["--bg"]);
 });
 
 test("the theme toggle paints the same two grounds", () => {
   const found = read("src/scripts/theme.ts").match(/meta\.content\s*=\s*now === "dark"\s*\?\s*"([^"]+)"\s*:\s*"([^"]+)"/);
   assert.ok(found, "theme.ts no longer sets the theme-color meta the way this test reads it");
-  assert.equal(found[1].toLowerCase(), NIGHT.ground);
-  assert.equal(found[2].toLowerCase(), PAPER.ground);
+  assert.equal(found[1].toLowerCase(), DARK["--bg"]);
+  assert.equal(found[2].toLowerCase(), DAY["--bg"]);
+});
+
+test("the handwriting is the same file as the theme's", () => {
+  // It is served from public/fonts at a fixed address, so it is a copy.
+  const bytes = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url));
+  assert.ok(bytes("public/fonts/LorenzoHand-Bold.woff2").equals(bytes("../../theme/fonts/LorenzoHand-Bold.woff2")));
 });

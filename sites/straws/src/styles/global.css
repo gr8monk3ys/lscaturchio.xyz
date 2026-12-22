@@ -1,5 +1,8 @@
 /* Grasping Straws? — one stylesheet for the whole site. */
 
+/* The colours this site shares with lscaturchio.xyz. */
+@import url("../../../../theme/theme.css");
+
 /* ---------- fonts (self-hosted, SIL OFL — see fonts/OFL.txt) ---------- */
 
 /* Fraunces carries a real optical-size axis (opsz 9..144) alongside weight,
@@ -55,19 +58,18 @@
 
 :root {
   color-scheme: light dark;
-  /* Paper: the light theme. Every colour here and in the two dark blocks
-     is lscaturchio.xyz's, by way of src/deck/palette.ts, so this page is
-     set on the same paper in the same ink as the notebook it belongs to.
-     A stylesheet cannot import that module; tests/palette.test.mjs holds
-     the two to each other and fails if either side is edited alone. */
+  /* Paper: the light theme. The ink and the pen come from the shared theme;
+     the hex values are the paper this site wore before it joined, kept until
+     the next restyle. tests/palette.test.mjs lists them and holds the rest
+     to theme/theme.css. */
   --bg: #f9f8f5; /* Paper */
   --card: #fbfaf9; /* Paper Card */
-  --ink: #1a1f23; /* Ink */
+  --ink: hsl(var(--day-ink)); /* Ink */
   --muted: #606976; /* Ink Muted */
   /* Forest Ink, the one pen: 9.1:1 on Paper. It is the website's link
      colour and is used as it stands, not lightened. */
-  --accent: #184e35;
-  --accent-strong: #184e35;
+  --accent: hsl(var(--day-green));
+  --accent-strong: hsl(var(--day-green));
   /* Moss, the pen at label weight. In 13px mono capitals Forest Ink is
      1.7:1 from Ink and reads as black, so a label that turns green (a
      hovered or pressed control, a link set in mono) turns Moss: 4.5:1 on
@@ -142,15 +144,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     /* Night: the same notebook after dark. Cool (hue 220), not a warm desk. */
-    --bg: #111317; /* Night */
-    --card: #16181d; /* Night Card */
-    --ink: #fafafa; /* Night Ink */
-    --muted: #abb0ba; /* Night Ink Muted */
-    --accent: #42a979; /* Forest Ink, lifted for night paper: 6.4:1 */
-    --accent-strong: #42a979;
-    --moss: #42a979; /* already light enough at label weight on night */
-    --line: #292c32; /* Night Hairline */
-    --rule: #292c32;
+    --bg: hsl(var(--night-page)); /* Night */
+    --card: hsl(var(--night-card)); /* Night Card */
+    --ink: hsl(var(--night-ink)); /* Night Ink */
+    --muted: hsl(var(--night-ink-muted)); /* Night Ink Muted */
+    --accent: hsl(var(--night-green)); /* Forest Ink, lifted for night paper: 6.4:1 */
+    --accent-strong: hsl(var(--night-green));
+    --moss: hsl(var(--night-green)); /* already light enough at label weight on night */
+    --line: hsl(var(--night-hairline)); /* Night Hairline */
+    --rule: hsl(var(--night-hairline));
 
     --shadow-ambient: 0 16px 40px -14px rgb(0 0 0 / 0.6);
     --shadow-contact: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5);
@@ -167,7 +169,7 @@
     /* Night Tinted. Inverted on night stock: the lower edges CATCH the rim
        light rather than falling into shadow, which is the only way the
        stack reads when the card and the page are a shade apart. */
-    --edge-face: #25272d;
+    --edge-face: hsl(var(--night-tint));
     /* the cut edge: Night Tinted, a step lighter */
     --spine: #33363e;
   }
@@ -175,15 +177,15 @@
 
 :root[data-theme="dark"] {
     /* Night: the same notebook after dark. Cool (hue 220), not a warm desk. */
-    --bg: #111317; /* Night */
-    --card: #16181d; /* Night Card */
-    --ink: #fafafa; /* Night Ink */
-    --muted: #abb0ba; /* Night Ink Muted */
-    --accent: #42a979; /* Forest Ink, lifted for night paper: 6.4:1 */
-    --accent-strong: #42a979;
-    --moss: #42a979; /* already light enough at label weight on night */
-    --line: #292c32; /* Night Hairline */
-    --rule: #292c32;
+    --bg: hsl(var(--night-page)); /* Night */
+    --card: hsl(var(--night-card)); /* Night Card */
+    --ink: hsl(var(--night-ink)); /* Night Ink */
+    --muted: hsl(var(--night-ink-muted)); /* Night Ink Muted */
+    --accent: hsl(var(--night-green)); /* Forest Ink, lifted for night paper: 6.4:1 */
+    --accent-strong: hsl(var(--night-green));
+    --moss: hsl(var(--night-green)); /* already light enough at label weight on night */
+    --line: hsl(var(--night-hairline)); /* Night Hairline */
+    --rule: hsl(var(--night-hairline));
 
     --shadow-ambient: 0 16px 40px -14px rgb(0 0 0 / 0.6);
     --shadow-contact: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5);
@@ -200,7 +202,7 @@
     /* Night Tinted. Inverted on night stock: the lower edges CATCH the rim
        light rather than falling into shadow, which is the only way the
        stack reads when the card and the page are a shade apart. */
-    --edge-face: #25272d;
+    --edge-face: hsl(var(--night-tint));
     /* the cut edge: Night Tinted, a step lighter */
     --spine: #33363e;
 }

@@ -23,8 +23,7 @@
     "pnp": "node scripts/print-and-play.js",
     "pnp:check": "node scripts/check-pnp-fresh.js",
     "lint": "eslint .",
-    "lint:boundaries": "depcruise src --config .dependency-cruiser.cjs",
-    "prepare": "simple-git-hooks"
+    "lint:boundaries": "depcruise src --config .dependency-cruiser.cjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -32,16 +31,8 @@
     "astro": "^7.4.13",
     "dependency-cruiser": "^18.8.0",
     "eslint": "^10.15.0",
-    "lint-staged": "^17.6.2",
     "playwright": "1.56.1",
-    "simple-git-hooks": "^2.14.0",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.73.0"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "npx lint-staged && npm run check"
-  },
-  "lint-staged": {
-    "*.{ts,mjs,js}": "eslint"
   }
 }

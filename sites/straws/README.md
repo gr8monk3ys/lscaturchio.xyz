@@ -166,8 +166,8 @@ request. `scripts/pnp-stamp.json` records a hash of its inputs and
 
 Live at **[straws.lscaturchio.xyz](https://straws.lscaturchio.xyz)**
 (grasping-straws.vercel.app serves too; canonical tags point at the
-subdomain). Vercel auto-detects Astro; every push to `main` rebuilds and
-deploys. The domain rides lscaturchio.xyz's Cloudflare wildcard, so the
+subdomain). Vercel builds this folder from `main` when it or the shared
+theme changed (`vercel.json`). The domain rides lscaturchio.xyz's Cloudflare wildcard, so the
 subdomain needed no DNS work — Vercel routes it by Host header. If the
 domain ever changes, `site` in `astro.config.mjs` is the only source:
 og:image, canonicals, sitemap.xml and robots.txt all derive from it. The
@@ -189,8 +189,8 @@ printed deck carries the URL too — `scripts/print-cards.js`.
   card text in the title and OG tags so shared links preview the card
   itself (`#`-fragments never reach link scrapers). Each page invites the
   visitor to draw their own.
-- **Themes**: light (warm off-white paper) and dark (a cool night page), in
-  the palette of lscaturchio.xyz, following
+- **Themes**: light (warm off-white paper) and dark (a cool night page), from
+  the theme this repo's sites share (`theme/theme.css`), following
   `prefers-color-scheme` by default with a masthead toggle that overrides it
   and persists. Both AA contrast, including the green accent.
 - **Type**: Lorenzo Hand (my own handwriting) for the card face and the
@@ -219,7 +219,8 @@ printed deck carries the URL too — `scripts/print-cards.js`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every PR: validates `public/cards.json`,
+`.github/workflows/sites.yml`, at the root of the repo, runs on every PR that
+touches this folder or the shared theme: validates `public/cards.json`,
 typechecks, builds, then drives the built site in headless Chromium
 (`scripts/verify.js`, 133 checks) — full-cycle no-repeat guarantee,
 the browsable piles, the shelf, the throw gesture, pointer parallax,

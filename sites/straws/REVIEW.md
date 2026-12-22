@@ -22,7 +22,7 @@ At most 3 nits per review, each prefixed `nit:`. If there are more, add one line
 Do not review, and do not count toward any finding:
 
 - Lockfiles: `package-lock.json`
-- Generated or vendored files: `public/print-and-play.pdf` and `scripts/pnp-stamp.json` (written by `npm run pnp`), `public/og.png`, `public/icon-192.png`, `public/icon-512.png` and `public/apple-touch-icon.png` (written by `npm run assets`), `public/fonts/`, and the vendored skills: `.claude/agents/` and everything under `.claude/skills/` except `verify/` and `steward/`
+- Generated or vendored files: `public/print-and-play.pdf` and `scripts/pnp-stamp.json` (written by `npm run pnp`), `public/og.png`, `public/icon-192.png`, `public/icon-512.png` and `public/apple-touch-icon.png` (written by `npm run assets`), and `public/fonts/`
 
 ## Evidence
 
