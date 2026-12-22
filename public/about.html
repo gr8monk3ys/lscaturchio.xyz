@@ -64,7 +64,7 @@ function labyrinth(){const G=.118,r=k=>.985-(k-1)*G,order=[3,2,1,4,7,6,5],E=1.3*
 o.push([-.5*G,r(3)+.3*G],[-.85*G,r(3)+.06*G]);
 order.forEach((k,i)=>{const a0=side>0?th(k):TAU-th(k),a1=side>0?TAU-th(k):th(k);for(let j=0;j<=110;j++)o.push(P(r(k),a0+(a1-a0)*j/110));side=-side;
 if(i<6){const s=side,A=r(k),B=r(order[i+1]),n=26,big=Math.abs(A-B)>1.5*G;for(let q=1;q<n;q++){const t=q/n,R=(A+B)/2+Math.cos(t*Math.PI)*(A-B)/2,bul=big?Math.pow(Math.sin(t*Math.PI),.45)*1.02*G:Math.sin(t*Math.PI)*.5*G,lat=E-bul;o.push([-s*lat,Math.sqrt(Math.max(0,R*R-lat*lat))])}}});
-const R5=r(5);o.push([.8*G,R5-.06*G],[.45*G,R5-.35*G],[.36*G,R5-.75*G],[.36*G,r(7)-.55*G],[.2*G,r(7)-1.1*G]);for(let i=0;i<=40;i++){const a=Math.PI/2-i/40*TAU*1.25,R=.62*G*(1-i/40*.8);o.push([Math.cos(a)*R,Math.sin(a)*R])}return o}
+const R5=r(5);o.push([.8*G,R5-.06*G],[.45*G,R5-.35*G],[.36*G,R5-.75*G],[.36*G,r(7)-.55*G],[.2*G,r(7)-1.1*G]);o.push([.05*G,.62*G]);return o}
 function eye(mins,{open=1,lashes=22,w=1,h=.5,iris=.385,pupil=.125,x0=-1.6,x1=1.6,dx=0,dy=0,hot=-1}={}){const o=[],lid=s=>[-w+2*w*s,Math.pow(Math.sin(Math.PI*s),.86)],up=s=>{const[x,c]=lid(s);return[x,-c*h*1.04*open]},dn=s=>{const[x,c]=lid(s);return[x,c*h*.9*open]};
 o.push([x0,0],[-w,0]);const n=lashes;let last=0;for(let i=0;i<=n;i++){const e=(i+.5)/(n+0),s1=i<n?.06+.88*e:1;for(let k=1;k<=6;k++)o.push(up(last+(s1-last)*k/6));if(i<n){const[x,y]=up(s1),a=Math.atan2(y-.62,x*.9),L=(.10+.11*Math.sin(Math.PI*e)+(i%2?.035:0))*(.35+.65*open);o.push([x+Math.cos(a)*L,y+Math.sin(a)*L],[x,y])}last=s1}
 for(let i=60;i>=0;i--)o.push(dn(i/60));
