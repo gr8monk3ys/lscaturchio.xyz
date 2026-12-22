@@ -68,8 +68,8 @@ a shelf, and all of it persists across visits.
 
 - Static Astro site; the built output ships no framework JavaScript. The
   draw script, a hand-rolled WebGL paper shader and the theme toggle are
-  about 7 KB gzipped, inlined. Budgets are enforced by the verifier: client
-  JS ≤ 7.5 KB gzipped, CSS ≤ 6 KB gzipped, no JS bundles in dist.
+  about 8 KB gzipped, inlined. Budgets are enforced by the verifier: client
+  JS ≤ 9 KB gzipped, CSS ≤ 6.75 KB gzipped, no JS bundles in dist.
 - No third-party requests at runtime, enforced by a same-origin
   Content-Security-Policy meta tag. This is a published promise.
 - Tap-to-readable-text budget: the longest card's last word must land

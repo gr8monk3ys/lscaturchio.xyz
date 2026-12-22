@@ -61,6 +61,8 @@ test("the stack thins by the ratio of the bag, front-loaded piles by fixed steps
   assert.equal(edgesFor(28, 48), 2);
   assert.equal(edgesFor(15, 48), 2);
   assert.equal(edgesFor(14, 48), 1);
+  assert.equal(edgesFor(1, 48), 1);
+  assert.equal(edgesFor(0, 48), 0);
   assert.equal(edgesFor(0, 0), 1);
   assert.equal(layersFor(0), 0);
   assert.equal(layersFor(1), 1);

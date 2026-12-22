@@ -18,7 +18,14 @@
 
 const VERT = `attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}`;
 
-const FRAG = `precision mediump float;
+// highp, where the phone has it: hash() multiplies pixel positions into the
+// hundreds of thousands, and a phone that honours mediump tops out at 65504.
+// Desktops quietly promote mediump, so the overflow only ever showed on phones.
+const FRAG = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform vec2 uRes;
 uniform vec3 uPaper;
@@ -75,9 +82,9 @@ type Sheet = {
   gl: WebGLRenderingContext;
   u: Record<"res" | "paper" | "angle" | "dark" | "fibre", WebGLUniformLocation | null>;
   face: HTMLElement;
-  // The angle and theme this sheet was last fully painted at, so a rest
+  // The angle and stock this sheet was last fully painted at, so a rest
   // that changes neither is not repainted. Null while a paint is partial.
-  painted: { angle: number; dark: number } | null;
+  painted: { angle: number; stock: string } | null;
 };
 
 function compile(gl: WebGLRenderingContext, src: string, kind: number): WebGLShader | null {
@@ -88,8 +95,9 @@ function compile(gl: WebGLRenderingContext, src: string, kind: number): WebGLSha
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-function makeSheet(face: HTMLElement): Sheet | null {
-  const canvas = document.createElement("canvas");
+// `canvas` is passed back in when its context was lost and has returned: the
+// element survives, everything compiled into it does not.
+function makeSheet(face: HTMLElement, canvas = document.createElement("canvas")): Sheet | null {
   canvas.className = "paper";
   canvas.setAttribute("aria-hidden", "true");
   const gl = (canvas.getContext("webgl", {
@@ -167,8 +175,19 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
   // never sees the buffer's initial black.
   let ready = false;
 
-  const dark = window.matchMedia("(prefers-color-scheme: dark)");
   let raf = 0;
+  let turning = false;
+
+  // The stock, read off the card itself. Asking the OS for its colour scheme
+  // instead missed the theme button: the page went dark and the card stayed
+  // white, under white words.
+  let stock = { css: "", rgb: [1, 1, 1] as [number, number, number], dark: 0 };
+  function readStock(): void {
+    const css = getComputedStyle(faces[0]!).backgroundColor;
+    if (css === stock.css) return;
+    const c = rgb(css);
+    stock = { css, rgb: c, dark: c[0] + c[1] + c[2] < 1.5 ? 1 : 0 };
+  }
 
   // Returns whether any buffer was reallocated. Assigning canvas.width CLEARS
   // the drawing buffer — to opaque black, since the context is alpha: false —
@@ -178,9 +197,11 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let cleared = false;
     for (const s of sheets) {
-      const r = s.face.getBoundingClientRect();
-      const w = Math.max(1, Math.round(r.width * dpr));
-      const h = Math.max(1, Math.round(r.height * dpr));
+      // The laid-out size, not getBoundingClientRect(): that one is measured
+      // after the 3D transform, so every lean of the card changed it and
+      // threw both buffers away.
+      const w = Math.max(1, Math.round(s.face.offsetWidth * dpr));
+      const h = Math.max(1, Math.round(s.face.offsetHeight * dpr));
       if (s.canvas.width !== w || s.canvas.height !== h) {
         s.canvas.width = w;
         s.canvas.height = h;
@@ -200,20 +221,15 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
     return Math.atan2(-m.m13, m.m11);
   }
 
-  function paint(s: Sheet, angle: number, isDark: number): void {
+  function paint(s: Sheet, angle: number): void {
     const { gl, u } = s;
     gl.uniform2f(u.res, s.canvas.width, s.canvas.height);
-    gl.uniform3fv(u.paper, rgb(getComputedStyle(s.face).backgroundColor));
+    gl.uniform3fv(u.paper, stock.rgb);
     gl.uniform1f(u.angle, angle);
-    gl.uniform1f(u.dark, isDark);
-    gl.uniform1f(u.fibre, isDark ? 0.03 : 0.016);
+    gl.uniform1f(u.dark, stock.dark);
+    gl.uniform1f(u.fibre, stock.dark ? 0.03 : 0.016);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    s.painted = { angle, dark: isDark };
-  }
-
-  function draw(angle: number): void {
-    const isDark = dark.matches ? 1 : 0;
-    for (const s of sheets) paint(s, angle, isDark);
+    s.painted = { angle, stock: stock.css };
   }
 
   // Settle onto the current angle and theme. A rest that changes neither —
@@ -221,12 +237,13 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
   // painted this angle — costs nothing: the full-card draw is the one
   // expensive thing here and must not run for no reason.
   function rest(): void {
+    if (!ready) return;
+    readStock();
     const cleared = resize();
     const angle = currentAngle();
-    const isDark = dark.matches ? 1 : 0;
     for (const s of sheets) {
       const p = s.painted;
-      if (cleared || !p || p.angle !== angle || p.dark !== isDark) paint(s, angle, isDark);
+      if (cleared || !p || p.angle !== angle || p.stock !== stock.css) paint(s, angle);
     }
   }
 
@@ -240,8 +257,12 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
   // pointer jitter was re-running the shader for nothing.
   let lastPainted = NaN;
 
+  // Only the face toward the viewer, here too: a turn is the one moment the
+  // shader runs every frame, and painting the hidden face halved its rate.
+  // settle() brings the other one up to date.
   function follow(): void {
-    draw(currentAngle());
+    const angle = currentAngle();
+    paint(sheets[frontIndex(angle)]!, angle);
     raf = requestAnimationFrame(follow);
   }
 
@@ -249,12 +270,12 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
   // octaves of fbm over a whole card at DPR 2 is the one expensive draw in
   // the mount, and a software renderer can take longer than a frame on it.
   const STRIPS = 8;
-  function paintStrip(s: Sheet, i: number, angle: number, isDark: number): void {
+  function paintStrip(s: Sheet, i: number, angle: number): void {
     const { gl, canvas } = s;
     const h = Math.ceil(canvas.height / STRIPS);
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(0, i * h, canvas.width, h);
-    paint(s, angle, isDark);
+    paint(s, angle);
     gl.disable(gl.SCISSOR_TEST);
     // Draw calls are queued, not executed: without this the whole card's
     // raster lands in one task when the canvas is first composited, which
@@ -282,33 +303,56 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
     });
   }
   steps.push(() => {
+    readStock();
     resize();
     return true;
   });
   for (let n = 0; n < faces.length; n++) {
     for (let i = 0; i < STRIPS; i++) {
       steps.push(() => {
-        paintStrip(sheets[n]!, i, currentAngle(), dark.matches ? 1 : 0);
+        paintStrip(sheets[n]!, i, currentAngle());
         return true;
       });
     }
   }
-  steps.push(() => {
-    for (const s of sheets) {
-      s.face.insertBefore(s.canvas, s.face.firstChild);
-      s.canvas.addEventListener("webglcontextlost", (e) => {
-        e.preventDefault();
-        document.documentElement.classList.remove("gl");
-      });
-    }
-    const ro = new ResizeObserver(rest);
-    ro.observe(faces[0]!);
-    dark.addEventListener("change", rest);
+  const root = document.documentElement;
+  function show(): void {
     ready = true;
-    document.documentElement.classList.add("gl");
+    root.classList.add("gl");
     // The card may have turned or resized while the sheets were being
     // prepared; settle onto whatever is true now.
     rest();
+    if (turning) follow();
+  }
+
+  // Phones take graphics contexts back, most often from a tab left in the
+  // background. The stylesheet hides the canvases without .gl, so the card
+  // falls to its CSS grain, and it gets its paper again when they return.
+  function lose(e: Event): void {
+    e.preventDefault(); // without this the browser never gives it back
+    ready = false;
+    cancelAnimationFrame(raf);
+    root.classList.remove("gl");
+  }
+  function regain(): void {
+    if (sheets.some((s) => s.gl.isContextLost())) return;
+    const again = sheets.map((s) => makeSheet(s.face, s.canvas));
+    if (again.some((s) => !s)) return;
+    sheets.splice(0, sheets.length, ...(again as Sheet[]));
+    for (const s of sheets) s.gl.viewport(0, 0, s.canvas.width, s.canvas.height);
+    show();
+  }
+
+  steps.push(() => {
+    for (const s of sheets) {
+      s.face.insertBefore(s.canvas, s.face.firstChild);
+      s.canvas.addEventListener("webglcontextlost", lose);
+      s.canvas.addEventListener("webglcontextrestored", regain);
+    }
+    new ResizeObserver(rest).observe(faces[0]!);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rest);
+    new MutationObserver(rest).observe(root, { attributeFilter: ["data-theme"] });
+    show();
     return true;
   });
 
@@ -326,14 +370,14 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
   // is far cheaper than a rAF loop that spins whether or not the card moved.
   return {
     follow() {
+      turning = true;
       if (!ready) return;
       cancelAnimationFrame(raf);
       follow();
     },
     settle() {
-      if (!ready) return;
+      turning = false;
       cancelAnimationFrame(raf);
-      raf = 0;
       lastPainted = NaN;
       rest();
     },
@@ -345,11 +389,7 @@ export function mountPaper(faces: HTMLElement[], inner: HTMLElement): Paper | nu
       const angle = currentAngle();
       if (Math.abs(angle - lastPainted) < 0.0026) return; // ~0.15 degrees
       lastPainted = angle;
-      // A reallocated buffer is a cleared buffer, so the saving does not
-      // apply on that frame: both sheets have to be repainted or the hidden
-      // one is left black, ready to flash on the next flip.
-      if (resize()) draw(angle);
-      else paint(sheets[frontIndex(angle)]!, angle, dark.matches ? 1 : 0);
+      paint(sheets[frontIndex(angle)]!, angle);
     },
   };
 }

@@ -13,7 +13,17 @@
  */
 
 import { layersFor } from "../deck/deck";
-import { FLIP_MS, RIFFLE_MS, WORD_MS, WORDS_START, staggerGap } from "../deck/motion";
+import {
+  FLIP_MS,
+  LEVEL_MS,
+  PULLED_MS,
+  RIFFLE_MS,
+  SEAL_MS,
+  WORD_MS,
+  WORDS_START,
+  staggerGap,
+} from "../deck/motion";
+import { sealPath } from "../deck/seal";
 import { mountPaper, type Paper } from "./paper";
 
 export interface Counts {
@@ -26,6 +36,8 @@ export interface Counts {
 
 export interface Handlers {
   draw(): void;
+  // A straw was pulled: 0 to 4 from the left.
+  pull(at: number): void;
   toggleAside(): void;
   openPile(pile: "discarded" | "kept"): void;
   share(): void;
@@ -44,8 +56,12 @@ export interface Table {
   listen(handlers: Handlers): void;
   showCard(
     card: { id: number; text: string },
-    how?: { instant?: boolean; keepHint?: boolean }
+    how?: { instant?: boolean; keepHint?: boolean; short?: boolean }
   ): Promise<void>;
+  // Resolves when the straw is on its way up and the card should turn.
+  pullStraw(at: number, short: boolean): Promise<void>;
+  // The seal on top of the discard; empty when there is nothing to show.
+  showDiscarded(text: string): void;
   showError(text: string): void;
   showCounts(counts: Counts): void;
   markAside(on: boolean): void;
@@ -73,7 +89,8 @@ export function mountTable(): Table {
   const liveEl = document.getElementById("live") as HTMLElement;
   const shareBtn = document.getElementById("share") as HTMLButtonElement;
   const discardEl = document.getElementById("discard") as HTMLElement | null;
-  const deckMiniEl = document.getElementById("deck-mini") as HTMLElement | null;
+  const strawsBtn = document.getElementById("straws") as HTMLButtonElement;
+  const strawEls = [...strawsBtn.querySelectorAll(".straw")];
   const asideEl = document.getElementById("aside") as HTMLElement | null;
   const leftCountEl = document.getElementById("left-count") as HTMLElement | null;
   const leftLabelEl = document.getElementById("left-label") as HTMLElement | null;
@@ -96,11 +113,22 @@ export function mountTable(): Table {
   let angle = 0; // accumulated rotation in degrees
   let tiltX = 0; // pointer parallax, degrees; zero on touch and reduced motion
   let tiltY = 0;
+  // A card asked for while another is still turning. The newest wins.
+  let queued: Parameters<Table["showCard"]> | null = null;
 
   /* ---------- faces ---------- */
 
   function facingSlot(): HTMLElement {
     return flips % 2 === 0 ? faceA : faceB;
+  }
+
+  // The card in space. The lift comes BEFORE the turn, so it is toward the
+  // viewer: after it, it is along the card's own normal, and half way round
+  // that points sideways. The card slid 18px left on one draw and 18px right
+  // on the next. -1.5px is half the stock (--thickness): it puts the near
+  // face exactly on the page, where its words are drawn at their true size.
+  function pose(turn: number, lean = 0, lift = 0, scale = 1): string {
+    return `translateZ(${lift - 1.5}px) rotateY(${turn}deg) rotateX(${lean}deg) scale(${scale})`;
   }
 
   // The card's resting transform: the accumulated flip plus whatever the
@@ -109,10 +137,7 @@ export function mountTable(): Table {
   // projected in 3D, and the flip animation overrides the whole property
   // while it runs, which means the two can never fight over it.
   function applyRest(): void {
-    inner.style.transform =
-      tiltX || tiltY
-        ? `rotateY(${angle + tiltY}deg) rotateX(${tiltX}deg)`
-        : `rotateY(${angle}deg)`;
+    inner.style.transform = pose(angle + tiltY, tiltX);
   }
 
   // Words become separate elements so they can arrive in sequence. The
@@ -132,12 +157,25 @@ export function mountTable(): Table {
     });
   }
 
+  // Draws `text` as the seal inside `el`, or hides it when there is none.
+  function writeSeal(el: HTMLElement, text: string): SVGPathElement {
+    const line = el.querySelector(".seal path") as SVGPathElement;
+    const d = sealPath(text);
+    line.setAttribute("d", d);
+    line.parentElement!.toggleAttribute("hidden", !d);
+    return line;
+  }
+
   // Writes a card into a slot and moves the accessibility exposure with it.
   // backface-visibility is purely visual — without this, a screen reader would
   // announce both faces. The number in the corner is the printed card's; an
   // empty one leaves the corner blank.
-  function writeFace(slot: HTMLElement, text: string, num: string): HTMLElement[] {
+  function writeFace(slot: HTMLElement, text: string, num: string, short = false): HTMLElement[] {
     const textEl = slot.querySelector(".card-text") as HTMLElement;
+    writeSeal(slot, num && text);
+    const lot = slot.querySelector(".card-lot") as HTMLElement;
+    lot.hidden = !short;
+    lot.textContent = short ? "Short straw: ten minutes, no second draw" : "";
     const words = setWords(textEl, text);
     textEl.hidden = false;
     const numEl = slot.querySelector(".card-num");
@@ -153,8 +191,12 @@ export function mountTable(): Table {
 
   function showCard(
     card: { id: number; text: string },
-    { instant = false, keepHint = false } = {}
+    { instant = false, keepHint = false, short = false } = {}
   ): Promise<void> {
+    if (busy) {
+      queued = [card, { instant, keepHint, short }];
+      return Promise.resolve();
+    }
     const num = "#" + card.id;
     if (!keepHint) document.body.classList.add("has-drawn");
     liveEl.textContent = card.text;
@@ -162,7 +204,7 @@ export function mountTable(): Table {
     // A deep link arrives already face up: write into whichever slot is
     // currently facing the viewer rather than leaving the card mid-turn.
     if (instant || !inner.animate) {
-      writeFace(facingSlot(), card.text, num);
+      writeFace(facingSlot(), card.text, num, short);
       return Promise.resolve();
     }
 
@@ -175,25 +217,27 @@ export function mountTable(): Table {
       return slot
         .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: "ease-in" })
         .finished.then(() => {
-          writeFace(slot, card.text, num);
+          writeFace(slot, card.text, num, short);
           return slot.animate([{ opacity: 0 }, { opacity: 1 }], {
             duration: 140,
             easing: "ease-out",
           }).finished;
         })
-        .catch(() => writeFace(slot, card.text, num))
-        .then(() => {
-          busy = false;
-        });
+        .catch(() => writeFace(slot, card.text, num, short))
+        .then(settled);
     }
 
     busy = true;
     const incoming = flips % 2 === 0 ? faceB : faceA;
-    const words = writeFace(incoming, card.text, num);
+    const words = writeFace(incoming, card.text, num, short);
     flips += 1;
 
-    const from = angle;
+    // Turn from wherever the card is leaning, and land flat. The lean is
+    // picked up again afterwards, eased, if the pointer is still there.
+    const from = pose(angle + tiltY, tiltX);
+    const half = angle + 90;
     angle += 180;
+    tiltX = tiltY = 0;
     // Settle the resting transform up front so the element holds the new angle
     // when the animation hands back; no fill mode needed.
     applyRest();
@@ -207,34 +251,34 @@ export function mountTable(): Table {
     const flip = inner.animate(
       [
         {
-          transform: `rotateY(${from}deg) translateZ(0px) scale(1)`,
+          transform: from,
           easing: "cubic-bezier(0.4, 0, 0.6, 0.55)",
         },
         {
           offset: 0.5,
-          transform: `rotateY(${from + 90}deg) translateZ(18px) scale(1.018)`,
+          transform: pose(half, 0, 18, 1.018),
           easing: "cubic-bezier(0.3, 0.62, 0.3, 1)",
         },
         {
           // A settling object, not a bounce: 2.2deg is enough to read as weight
           // coming to rest. Past ~4deg it starts to look like a spring toy.
           offset: 0.84,
-          transform: `rotateY(${angle + 2.2}deg) translateZ(4px) scale(1.003)`,
+          transform: pose(angle + 2.2, 0, 4, 1.003),
           easing: "cubic-bezier(0.33, 0, 0.25, 1)",
         },
-        { offset: 1, transform: `rotateY(${angle}deg) translateZ(0px) scale(1)` },
+        { offset: 1, transform: pose(angle) },
       ],
       { duration: FLIP_MS }
     );
 
     // Elevation moves in two parts: the contact shadow pulls in and fades as
     // the card lifts, the ambient spreads and softens. One shadow cannot do
-    // this — lift and spread change at different rates.
+    // this — lift and spread change at different rates. Edge-on, the card
+    // keeps little light off the deck, so its shadow narrows with it.
     shadowContact.animate(
       [
         { opacity: 1, transform: "scale(1)" },
-        { offset: 0.5, opacity: 0.28, transform: "scale(0.93)" },
-        { offset: 0.86, opacity: 0.94, transform: "scale(1.012)" },
+        { offset: 0.5, opacity: 0, transform: "scale(0.93)" },
         { opacity: 1, transform: "scale(1)" },
       ],
       { duration: FLIP_MS, easing: "ease-in-out" }
@@ -242,7 +286,7 @@ export function mountTable(): Table {
     shadowAmbient.animate(
       [
         { opacity: 1, transform: "scale(1)" },
-        { offset: 0.5, opacity: 0.78, transform: "scale(1.07)" },
+        { offset: 0.5, opacity: 0.78, transform: "scale(0.55, 1.03)" },
         { opacity: 1, transform: "scale(1)" },
       ],
       { duration: FLIP_MS, easing: "ease-in-out" }
@@ -269,6 +313,16 @@ export function mountTable(): Table {
       )
     );
 
+    // The seal is drawn the way it is read, in one line from its circle to
+    // its bar (pathLength is 1, so the dash is the whole of it).
+    incoming.querySelector(".seal path")!.animate(
+      [
+        { strokeDasharray: "1", strokeDashoffset: 1 },
+        { strokeDasharray: "1", strokeDashoffset: 0 },
+      ],
+      { duration: SEAL_MS, delay: FLIP_MS * WORDS_START, easing: "cubic-bezier(0.4, 0, 0.3, 1)", fill: "backwards" }
+    );
+
     return flip.finished
       .catch(() => {
         /* interrupted — the resting transform above is already correct */
@@ -276,8 +330,18 @@ export function mountTable(): Table {
       .then(() => {
         cardBtn.classList.remove("flipping");
         paper?.settle();
-        busy = false;
+        settled();
       });
+  }
+
+  // The table is free again: turn up whatever was asked for meanwhile, or
+  // go back to leaning toward the pointer.
+  function settled(): void {
+    busy = false;
+    const next = queued;
+    queued = null;
+    if (next) void showCard(...next);
+    else lean();
   }
 
   // Every count on the table is a view of the deck's counts; nothing here is
@@ -294,9 +358,6 @@ export function mountTable(): Table {
     if (tallyTotalEl) tallyTotalEl.textContent = String(total);
     if (discardEl) discardEl.dataset.layers = String(layersFor(drawn));
     if (asideEl) asideEl.dataset.layers = String(layersFor(aside));
-    // The deck's mini pile thins on the same thresholds, read from the other
-    // end, so the two piles are always legible as halves of one deck.
-    if (deckMiniEl) deckMiniEl.dataset.layers = String(layersFor(left));
 
     // An empty pile is not something you can pick up.
     if (discardOpenEl) discardOpenEl.disabled = drawn === 0;
@@ -314,6 +375,35 @@ export function mountTable(): Table {
         deckStack.classList.add("riffling");
         setTimeout(() => deckStack.classList.remove("riffling"), RIFFLE_MS + 50);
       })
+    );
+  }
+
+  /* ---------- pulling a straw ---------- */
+
+  // All five draw level, which hides the short one; the one you reached for
+  // comes up, and shows what it was. Which straw is the short one is swapped
+  // while they are level, when the two drawings of it look the same.
+  let pulled: ReturnType<typeof setTimeout> | undefined;
+  function pullStraw(at: number, short: boolean): Promise<void> {
+    busy = true;
+    clearTimeout(pulled);
+    strawEls.forEach((el) => el.classList.remove("is-pulled"));
+    strawsBtn.classList.add("is-level");
+    const wait = reducedMotion.matches ? 0 : LEVEL_MS;
+    return new Promise((ready) =>
+      setTimeout(() => {
+        const other = (at + 2) % strawEls.length;
+        strawEls.forEach((el, i) => {
+          el.classList.toggle("is-short", i === (short ? at : other));
+          el.classList.toggle("is-pulled", i === at);
+        });
+        pulled = setTimeout(() => {
+          strawEls[at]?.classList.remove("is-pulled");
+          strawsBtn.classList.remove("is-level");
+        }, PULLED_MS);
+        busy = false;
+        ready();
+      }, wait)
     );
   }
 
@@ -338,7 +428,9 @@ export function mountTable(): Table {
       btn.type = "button";
       btn.className = "spread-card";
       btn.style.setProperty("--i", String(i));
-      btn.append(card.text);
+      const seal = faceB.querySelector(".seal")!.cloneNode(true) as SVGElement;
+      btn.append(seal, card.text);
+      writeSeal(btn, card.text);
       const num = document.createElement("span");
       num.className = "spread-num";
       num.textContent = "#" + card.id;
@@ -388,6 +480,8 @@ export function mountTable(): Table {
   let lastMoveAt = 0;
   let vx = 0;
   let moved = false;
+  const HELD_MS = 80; // a card held still this long has stopped being flicked
+  let fling: Animation | null = null;
 
   function dragTransform(x: number, y: number): string {
     // Rotation from horizontal displacement only: a card pushed sideways
@@ -407,41 +501,57 @@ export function mountTable(): Table {
   const TILT_X = 2.2;
   let tiltIdle: ReturnType<typeof setTimeout> | undefined;
 
-  // A pointermove can fire far more often than the screen refreshes, and this
-  // handler ends in a shader draw. Coalesce to one update per frame: the extra
-  // events cannot show up on a display that has not repainted.
+  // The lean eases toward the pointer rather than jumping to it, one step a
+  // frame, and stops itself once it is there. Pointer events only move the
+  // target, so however often they fire the card is drawn once a frame.
+  const LEAN_MS = 45;
   let tiltRaf = 0;
-  let tiltFrom: { x: number; y: number } | null = null;
+  let tiltAt = 0;
+  let tiltTo: { x: number; y: number } | null = null; // the pointer, or null for flat
 
   function onStageMove(e: PointerEvent): void {
-    if (busy || dragging || e.pointerType !== "mouse") return;
-    tiltFrom = { x: e.clientX, y: e.clientY };
+    if (e.pointerType !== "mouse") return;
+    tiltTo = { x: e.clientX, y: e.clientY };
     clearTimeout(tiltIdle);
     tiltIdle = setTimeout(releaseTilt, 2200);
-    if (tiltRaf) return;
-    tiltRaf = requestAnimationFrame(applyTilt);
-  }
-
-  function applyTilt(): void {
-    tiltRaf = 0;
-    if (!tiltFrom || busy || dragging) return;
-    const r = cardBtn.getBoundingClientRect();
-    const nx = Math.max(-1, Math.min(1, (tiltFrom.x - (r.left + r.width / 2)) / (r.width / 2)));
-    const ny = Math.max(-1, Math.min(1, (tiltFrom.y - (r.top + r.height / 2)) / (r.height / 2)));
-    tiltY = nx * TILT_Y;
-    tiltX = -ny * TILT_X;
-    applyRest();
-    paper?.redraw();
+    lean();
   }
 
   function releaseTilt(): void {
-    cancelAnimationFrame(tiltRaf);
+    tiltTo = null;
+    lean();
+  }
+
+  function lean(): void {
+    if (tiltRaf || busy || dragging || !(tiltTo || tiltX || tiltY)) return;
+    tiltAt = performance.now();
+    tiltRaf = requestAnimationFrame(leanStep);
+  }
+
+  function leanStep(now: number): void {
     tiltRaf = 0;
-    tiltFrom = null;
-    if (!tiltX && !tiltY) return;
-    tiltX = tiltY = 0;
+    if (busy || dragging) return;
+    let toX = 0;
+    let toY = 0;
+    if (tiltTo) {
+      // .deck, not the card: the card moves under the pointer, the deck does not.
+      const r = deckEl.getBoundingClientRect();
+      const within = (n: number): number => Math.max(-1, Math.min(1, n));
+      toY = within((tiltTo.x - (r.left + r.width / 2)) / (r.width / 2)) * TILT_Y;
+      toX = -within((tiltTo.y - (r.top + r.height / 2)) / (r.height / 2)) * TILT_X;
+    }
+    const k = 1 - Math.exp(-Math.max(8, now - tiltAt) / LEAN_MS);
+    tiltAt = now;
+    tiltX += (toX - tiltX) * k;
+    tiltY += (toY - tiltY) * k;
+    const there = Math.abs(toX - tiltX) + Math.abs(toY - tiltY) < 0.02;
+    if (there) {
+      tiltX = toX;
+      tiltY = toY;
+    }
     applyRest();
     paper?.redraw();
+    if (!there) tiltRaf = requestAnimationFrame(leanStep);
   }
 
   const shareLabel = shareBtn.textContent;
@@ -497,6 +607,7 @@ export function mountTable(): Table {
         if (!dragging) return;
         dragging = false;
         cardBtn.classList.remove("dragging");
+        lean();
         const from = dragTransform(dx, dy);
         cardBtn.style.transform = "";
 
@@ -514,7 +625,7 @@ export function mountTable(): Table {
           // Peak displacement scales with how hard it was thrown, capped so a
           // violent flick cannot send the card off the table.
           const reach = Math.min(Math.abs(dx) + Math.abs(vx) * 110, 150) * Math.sign(dx || 1);
-          cardBtn.animate(
+          fling = cardBtn.animate(
             [
               { transform: from, easing: "cubic-bezier(0.32, 0, 0.6, 0.5)" },
               {
@@ -532,15 +643,15 @@ export function mountTable(): Table {
 
       // pointerup fires before click, so a throw has already dealt by the time
       // the click arrives; and a drag that sprang back was not a tap either.
-      cardBtn.addEventListener("click", () => {
-        if (moved) {
-          moved = false;
-          return;
-        }
-        handlers.draw();
+      // A click with no pointer behind it (detail 0) is the keyboard's.
+      cardBtn.addEventListener("click", (e) => {
+        const wasDrag = moved && e.detail !== 0;
+        moved = false;
+        if (!wasDrag) handlers.draw();
       });
       cardBtn.addEventListener("pointerdown", (e) => {
-        if (busy || e.button !== 0) return;
+        if (busy || dragging || e.button !== 0) return;
+        fling?.cancel(); // caught on its way back
         dragging = true;
         moved = false;
         dragId = e.pointerId;
@@ -564,10 +675,21 @@ export function mountTable(): Table {
       });
       cardBtn.addEventListener("pointerup", (e) => {
         if (!dragging || e.pointerId !== dragId) return;
+        if (e.timeStamp - lastMoveAt > HELD_MS) vx = 0;
         endDrag(Math.hypot(dx, dy) > THROW_DISTANCE || Math.abs(vx) > THROW_SPEED);
       });
-      cardBtn.addEventListener("pointercancel", () => endDrag(false));
+      // Fires last on every way a drag can end, a page scroll included.
+      const dropped = (): void => endDrag(false);
+      cardBtn.addEventListener("pointercancel", dropped);
+      cardBtn.addEventListener("lostpointercapture", dropped);
 
+      // The straw nearest the pointer; the keyboard has no place on the bunch,
+      // so it gets one at random.
+      strawsBtn.addEventListener("click", (e) => {
+        const r = strawsBtn.querySelector("svg")!.getBoundingClientRect();
+        const near = Math.floor(((e.clientX - r.left) / r.width) * 5);
+        handlers.pull(e.detail ? Math.max(0, Math.min(4, near)) : Math.floor(Math.random() * 5));
+      });
       keepBtn.addEventListener("click", handlers.toggleAside);
       discardOpenEl?.addEventListener("click", () => handlers.openPile("discarded"));
       asideOpenEl?.addEventListener("click", () => handlers.openPile("kept"));
@@ -597,15 +719,24 @@ export function mountTable(): Table {
         if (spreadEl.open) return;
         const t = e.target;
         // Let links, the card button and the demo player keep their native behavior.
-        if (t instanceof Element && (t === cardBtn || t.closest("a, button, video"))) return;
+        // One press, one card: a key held down repeats, and Enter held on the
+        // card used to run through the whole deck.
+        if (t instanceof Element && (t === cardBtn || t.closest("a, button, video"))) {
+          if (t === cardBtn && e.repeat) e.preventDefault();
+          return;
+        }
         e.preventDefault();
-        handlers.draw();
+        if (!e.repeat) handlers.draw();
       });
     },
 
     showCard,
     showCounts,
+    pullStraw,
     riffle,
+    showDiscarded(text) {
+      if (discardEl) writeSeal(discardEl, text);
+    },
     openSpread,
 
     showError(text) {

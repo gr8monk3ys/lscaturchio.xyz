@@ -12,6 +12,7 @@ import type { Card } from "../../deck/cards";
 import { ALL_TABLES, tableOf } from "../../deck/site";
 import Base from "../../layouts/Base.astro";
 import Chrome from "../../components/Chrome.astro";
+import Seal from "../../components/Seal.astro";
 import { DECK_NAME } from "../../config";
 
 export function getStaticPaths() {
@@ -52,6 +53,7 @@ const description = night
         <span class="card-inner">
           <span class="face face-a">
             <span class="card-num" aria-hidden="true">#{card.id}</span>
+            <Seal text={card.text} />
             <span class="card-text">{card.text}</span>
           </span>
         </span>

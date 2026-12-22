@@ -19,14 +19,15 @@ const cards = read("public/cards.json");
 const night = read("src/deck/night.json");
 const SETTLE = FLIP_MS + 200;
 
-const lines = [];
+let passed = 0;
 let failed = 0;
-const note = (text) => lines.push(`INFO  ${text}`);
+const note = (text) => console.log(`INFO  ${text}`);
 
 for (const engine of ENGINES) {
   const check = (name, ok, extra = "") => {
-    if (!ok) failed++;
-    lines.push(`${ok ? "PASS" : "FAIL"}  ${engine}: ${name}${extra === "" ? "" : `  [${extra}]`}`);
+    if (ok) passed++;
+    else failed++;
+    console.log(`${ok ? "PASS" : "FAIL"}  ${engine}: ${name}${extra === "" ? "" : `  [${extra}]`}`);
   };
   const browser = await pw[engine].launch(
     engine === "chromium" ? { args: ["--enable-unsafe-swiftshader", "--enable-precise-memory-info"] } : {}
@@ -364,6 +365,71 @@ for (const engine of ENGINES) {
   });
 
   // ---- all 52, twice: errors, leaks, frames ---------------------------------
+  await one("the lift", async () => {
+    const { ctx, page } = await open();
+    await page.click("#card");
+    const slid = await page.evaluate(async () => {
+      const inner = document.getElementById("card-inner");
+      let far = 0;
+      for (const end = performance.now() + 700; performance.now() < end; ) {
+        far = Math.max(far, Math.abs(new DOMMatrix(getComputedStyle(inner).transform).m41));
+        await new Promise(requestAnimationFrame);
+      }
+      return far;
+    });
+    check("a turning card lifts toward you and does not slide sideways", slid < 2, `${slid.toFixed(1)}px`);
+    await ctx.close();
+  });
+
+  // ---- the straws ------------------------------------------------------
+  // Only the straw's own roll is fixed: the deck is shuffled by then.
+  const roll = (page, n) => page.evaluate((v) => (Crypto.prototype.getRandomValues = (a) => a.fill(v)), n);
+  const faceUp = (page) =>
+    page.evaluate(() => {
+      const f = document.querySelector('.face[aria-hidden="false"]');
+      const lot = f.querySelector(".card-lot");
+      return { lot: lot.hidden ? "" : lot.textContent, text: f.querySelector(".card-text").textContent, seal: f.querySelector(".seal path")?.getAttribute("d") ?? "" };
+    });
+  await one("the straws", async () => {
+    const { ctx, page } = await open();
+    const straw = page.locator("#straws svg");
+    const b = await straw.boundingBox();
+    const at = (i) => page.mouse.click(b.x + (b.width * (i + 0.5)) / 5, b.y + b.height * 0.6);
+    await roll(page, 1);
+    const before = await left(page);
+    await at(0);
+    await page.waitForTimeout(SETTLE + 300);
+    const long = await faceUp(page);
+    check("pulling a straw deals one card", (await left(page)) === before - 1 && long.text !== "", `${before} to ${await left(page)}`);
+    check("a long straw says nothing on the card", long.lot === "", long.lot);
+    await page.waitForTimeout(900);
+    await roll(page, 0);
+    await at(4);
+    await page.waitForTimeout(SETTLE + 300);
+    const short = await faceUp(page);
+    const up = await page.evaluate(() => [...document.querySelectorAll(".straw")].map((s) => s.classList.contains("is-pulled") && s.classList.contains("is-short")));
+    check("the short straw is the one you reached for, and the card says so", up[4] && /ten minutes/i.test(short.lot), `${JSON.stringify(up)} ${short.lot}`);
+    check("a listener hears the short straw", /short straw/i.test(await page.locator("#live").textContent()));
+    await page.waitForTimeout(1300);
+    check("the straws settle back", (await page.locator(".is-pulled, .is-level").count()) === 0);
+    await page.click("#card");
+    await page.waitForTimeout(SETTLE);
+    check("the next card forgets the short straw", (await faceUp(page)).lot === "");
+    await page.focus("#straws");
+    const n = await left(page);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(SETTLE + 300);
+    check("Enter on the straws deals one card, not two", (await left(page)) === n - 1, `${n} to ${await left(page)}`);
+    const seals = new Set();
+    for (let i = 0; i < 5; i++) {
+      await page.click("#card");
+      await page.waitForTimeout(SETTLE);
+      seals.add((await faceUp(page)).seal);
+    }
+    check("every card carries its own seal", seals.size === 5 && !seals.has(""), `${seals.size} of 5`);
+    await ctx.close();
+  });
+
   await one("a whole deck", async () => {
     const { ctx, page } = await open(phone);
     const cdp = engine === "chromium" ? await ctx.newCDPSession(page) : null;
@@ -482,8 +548,8 @@ for (const engine of ENGINES) {
     check("with no WebGL the card still turns and the grain stays", (await left(page)) === n - 1 && (await page.evaluate(() => getComputedStyle(document.querySelector(".face"), "::before").display)) !== "none");
     await ctx.close();
   });
-  await one("sizes", async () => {
-    for (const [w, h] of [[320, 568], [390, 844], [844, 390], [768, 1024], [1280, 900], [2560, 1300]]) {
+  await one("sizes", () =>
+    Promise.all([[320, 568], [390, 844], [844, 390], [768, 1024], [1280, 900], [2560, 1300]].map(async ([w, h]) => {
       const { ctx, page } = await open({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
       const bad = await page.evaluate(
         async (ids) => {
@@ -511,8 +577,7 @@ for (const engine of ENGINES) {
       });
       check(`${w}x${h}: every prompt stays on its card and nothing scrolls sideways`, bad.length === 0 && page0.side <= 0, `${bad.length ? "cards " + bad.join(",") + " " : ""}${JSON.stringify(page0)}`);
       await ctx.close();
-    }
-  });
+    })));
   await one("the longest Night cards", async () => {
     const { ctx, page } = await open({ viewport: { width: 320, height: 568 }, reducedMotion: "reduce" }, "/night/");
     const bad = [];
@@ -533,6 +598,5 @@ for (const engine of ENGINES) {
   await browser.close();
 }
 
-console.log(lines.join("\n"));
-console.log(`\n${lines.filter((l) => l.startsWith("PASS")).length} passed, ${failed} failed`);
+console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

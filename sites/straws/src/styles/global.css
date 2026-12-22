@@ -85,6 +85,7 @@
      express weight, because lift and spread change at different rates.
      Card stock is the only thing that casts; every shadow is Ink, thinned. */
   --shadow-ambient: 0 14px 36px -14px rgb(26 31 35 / 0.28);
+  --shadow-ground: rgb(26 31 35 / 0.28); /* the same shadow, under the card on the table */
   --shadow-contact: 0 1px 2px rgb(26 31 35 / 0.08), 0 3px 8px -4px rgb(26 31 35 / 0.2);
 
   /* paper stock */
@@ -155,6 +156,7 @@
     --rule: hsl(var(--night-hairline));
 
     --shadow-ambient: 0 16px 40px -14px rgb(0 0 0 / 0.6);
+    --shadow-ground: rgb(0 0 0 / 0.6);
     --shadow-contact: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5);
 
     /* multiply is invisible on night stock — overlay keeps the speckle
@@ -188,6 +190,7 @@
     --rule: hsl(var(--night-hairline));
 
     --shadow-ambient: 0 16px 40px -14px rgb(0 0 0 / 0.6);
+    --shadow-ground: rgb(0 0 0 / 0.6);
     --shadow-contact: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5);
 
     /* multiply is invisible on night stock — overlay keeps the speckle
@@ -315,6 +318,7 @@ html {
 .pile,
 .hint,
 .share,
+.card-lot,
 .spread-title,
 .spread-num,
 .card-num,
@@ -440,8 +444,39 @@ html {
   text-align: center;
 }
 
-.pile-deck {
+button.pile-deck {
   justify-self: end;
+}
+
+/* The deck as five straws, one of them short (Straws.astro). */
+.straws {
+  display: block;
+  height: min(16.5rem, 40dvh);
+  margin-bottom: 0.55rem;
+  overflow: hidden;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.straw {
+  transition: transform 0.17s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.straw:not(.is-short) .short,
+.straw.is-short .long {
+  display: none;
+}
+
+/* Level: every long straw sinks until only a short straw's worth shows. */
+.is-level .straw:not(.is-short) {
+  transform: translateY(var(--sink));
+}
+
+.straws .straw.is-pulled {
+  transform: translateY(-26px);
+  transition-duration: 0.34s;
 }
 
 .pile-count {
@@ -510,6 +545,17 @@ html {
   border-color: color-mix(in srgb, var(--accent) 34%, var(--edge-rim));
 }
 
+/* The seal of the card on top of the pile. */
+.minipile .seal {
+  position: absolute;
+  inset: 0;
+  width: 74%;
+  height: 100%;
+  margin: auto;
+  transform: translateY(-20%) rotate(0.4deg);
+  stroke-width: 0.075;
+}
+
 /* An empty pile still needs to be a PLACE, or the column reads as a stray
    number floating in a gap. A hairline ghost of one card marks where they
    will go without pretending a card is already there. */
@@ -558,9 +604,11 @@ button.pile {
      is more specific): the pile falls back to the body serif and
      .pile-label silently drops from 12.6px apparent to 10.7, under the
      floor. `color: inherit` did the same to Ink Muted. */
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: opacity 0.3s ease;
+}
+
+button.pile .minipile {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 /* An empty pile is not a control. Disabled rather than hidden so the column
@@ -570,8 +618,8 @@ button.pile[disabled] {
   opacity: 0.42;
 }
 
-button.pile:not([disabled]):hover,
-button.pile:not([disabled]):focus-visible {
+button.pile:not([disabled]):hover .minipile,
+button.pile:not([disabled]):focus-visible .minipile {
   transform: translateY(-2px);
 }
 
@@ -584,46 +632,47 @@ button.pile:not([disabled]):focus-visible .pile-label {
    collapse to the masthead tally and the labels alone. */
 @media (width < 46rem) {
   .table {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 2rem;
   }
 
-  /* One column, so the card has to centre itself: between a phone and the
-     three-column table it sat against the left edge. */
   .deck {
+    grid-column: 1 / -1;
+    order: -1;
     justify-self: center;
+    width: min(74vw, 340px, calc(66dvh * 5 / 7));
   }
 
   .pile {
-    flex-direction: row;
-    gap: 0.5em;
-    justify-self: center;
+    gap: 0.3rem;
   }
 
-  .pile-deck {
-    order: 3;
-  }
-
+  /* The straws and the two piles sit in one row under the card. */
   .pile-column {
-    order: 4;
+    align-items: end;
+    justify-self: start;
     flex-direction: row;
-    align-items: center;
-    justify-self: center;
     gap: 1.6rem;
   }
 
-  /* Renamed from .discard when both sides became one primitive — this rule
-     silently stopped matching and the piles kept rendering on mobile. */
+  button.pile-deck {
+    align-self: end;
+  }
+
+  .straws {
+    height: 6rem;
+    stroke-width: 4;
+  }
+
   .minipile {
-    display: none;
+    width: 34px;
   }
 
   .pile-count {
     font-size: var(--t-mono);
   }
 
-  /* With the stacks hidden, the piles are just text — and nothing says the
-     text is a control. Hover cannot say it either, on touch. The underline
+  /* Nothing says a pile is a control: hover cannot, on touch. The underline
      takes the label's own colour, like every other text control: Hairline
      is for dividers, and at 1.3:1 it would not say "control" to anyone. */
   button.pile:not([disabled]) .pile-label {
@@ -722,10 +771,12 @@ button.pile:not([disabled]):focus-visible .pile-label {
 .spread-card {
   position: relative;
   display: flex;
+  flex-direction: column;
   width: 100%;
   aspect-ratio: 5 / 7;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   padding: 1.15rem 1rem 1.6rem;
   border: 1px solid var(--edge-rim);
   border-radius: 5px;
@@ -746,10 +797,15 @@ button.pile:not([disabled]):focus-visible .pile-label {
     box-shadow 0.28s ease;
 }
 
-.spread-card:hover,
+li:hover > .spread-card,
 .spread-card:focus-visible {
   transform: translateY(-4px) rotate(-0.7deg);
   box-shadow: var(--shadow-ambient), var(--shadow-contact);
+}
+
+.spread-card .seal {
+  flex-basis: 5.5rem;
+  stroke-width: 0.05;
 }
 
 .spread-card .spread-num {
@@ -792,6 +848,7 @@ button.pile:not([disabled]):focus-visible .pile-label {
   position: absolute;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
 }
 
 .deck-edge {
@@ -838,7 +895,8 @@ button.pile:not([disabled]):focus-visible .pile-label {
 /* thinning: spent edges slide back under the card rather than blinking out */
 .deck[data-edges="2"] .deck-edge:nth-child(3),
 .deck[data-edges="1"] .deck-edge:nth-child(2),
-.deck[data-edges="1"] .deck-edge:nth-child(3) {
+.deck[data-edges="1"] .deck-edge:nth-child(3),
+.deck[data-edges="0"] .deck-edge {
   transform: translateY(0) scale(1);
   opacity: 0;
 }
@@ -856,8 +914,15 @@ button.pile:not([disabled]):focus-visible .pile-label {
     opacity 0.28s ease;
 }
 
+/* A filled, blurred slab rather than a box-shadow. A box-shadow is hollow:
+   lifting the card scales its shadow past the card's own edge, and the
+   hollow showed as a pale ring round the card. The insets are the old
+   shadow's offset and spread, so at rest it falls exactly where it did. */
 .card-shadow-ambient {
-  box-shadow: var(--shadow-ambient);
+  inset: 28px 14px 0;
+  border-radius: 0;
+  background: var(--shadow-ground);
+  filter: blur(18px);
 }
 
 .card-shadow-contact {
@@ -909,22 +974,24 @@ button.pile:not([disabled]):focus-visible .pile-label {
 /* Hover is desktop-only by construction: on touch, :hover sticks after a tap
    and the card would stay lifted. */
 @media (hover: hover) and (pointer: fine) {
-  .card:hover {
+  /* On .deck, which stays put. On the card itself, a pointer resting on the
+     bottom edge lifted the card off the pointer, dropped it, lifted it. */
+  .deck:hover .card {
     transform: translateY(-3px);
   }
 
-  .deck:has(.card:hover) .card-shadow-ambient {
+  .deck:hover .card-shadow-ambient {
     transform: scale(1.03);
     opacity: 0.85;
   }
 
-  .deck:has(.card:hover) .card-shadow-contact {
+  .deck:hover .card-shadow-contact {
     transform: scale(0.97);
     opacity: 0.8;
   }
 
   /* pressing while hovering must still read as pressing */
-  .card:active {
+  .deck:hover .card:active {
     transform: translateY(-1px) scale(0.988);
   }
 }
@@ -942,6 +1009,9 @@ button.pile:not([disabled]):focus-visible .pile-label {
   /* Card stock. Exaggerated a little: true 300gsm at this scale would be
      ~1.5px and read as an artifact rather than as thickness. */
   --thickness: 3px;
+  /* Back by half of it, so the near face lies exactly on the page and its
+     words are drawn at true size. table.ts keeps the same offset. */
+  transform: translateZ(calc(var(--thickness) / -2));
 }
 
 /* ---------- the spine ---------- */
@@ -990,8 +1060,11 @@ button.pile:not([disabled]):focus-visible .pile-label {
 .face {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
   padding: clamp(1.25rem, 6vw, 2rem);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -1022,6 +1095,11 @@ button.pile:not([disabled]):focus-visible .pile-label {
   height: 100%;
   display: block;
   pointer-events: none;
+}
+
+/* Only while its graphics context is alive (paper.ts sets .gl). */
+html:not(.gl) .paper {
+  display: none;
 }
 
 /* The shader supersedes the tiled bitmap. Keyed off a class the renderer
@@ -1105,6 +1183,34 @@ button.pile:not([disabled]):focus-visible .pile-label {
   font-size: min(var(--t-card), 10.4cqw);
   font-weight: 700;
   line-height: 1.28;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The card's seal: its prompt in one line on the letter wheel (see
+   src/deck/seal.ts). It takes the room the words leave, never the reverse. */
+.seal {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 1 54cqw;
+  min-height: 0;
+  max-width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.034;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* What the short straw says, at the foot of the card it dealt. */
+.card-lot {
+  position: relative;
+  z-index: 1;
+  color: var(--accent);
+  font-size: var(--t-mono-sm);
+  line-height: 1.3;
   text-align: center;
   text-wrap: balance;
 }
@@ -1825,7 +1931,7 @@ html:not(.js) .theme {
     transition: none;
   }
 
-  .card:hover {
+  .deck:hover .card {
     transform: none;
   }
 
@@ -1837,7 +1943,8 @@ html:not(.js) .theme {
     transition: none;
   }
 
-  .card:active {
+  .deck .card:active,
+  .deck:hover .card:active {
     transform: none;
   }
 
@@ -1850,14 +1957,16 @@ html:not(.js) .theme {
     transition: none;
   }
 
-  .spread-card:hover,
+  li:hover > .spread-card,
   .spread-card:focus-visible,
-  button.pile:not([disabled]):hover,
-  button.pile:not([disabled]):focus-visible {
+  button.pile:not([disabled]):hover .minipile,
+  button.pile:not([disabled]):focus-visible .minipile {
     transform: none;
   }
 
   button.pile,
+  .straw,
+  button.pile .minipile,
   .minipile-layer {
     transition: none;
   }

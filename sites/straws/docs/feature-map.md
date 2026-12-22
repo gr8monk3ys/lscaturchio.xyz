@@ -13,6 +13,8 @@ the 404 row by opening `/404.html`.
 | Draw a card by tapping it | `/` | Click or tap the card | The card turns to a prompt and "discarded" goes to 1 |
 | Draw with the keyboard | `/` | Press Space or Enter with no link or button focused | Another card is dealt and the URL ends `#<id>` |
 | Throw the card | `/` | Drag the card sideways and let go | Another card is dealt and the masthead tally goes up |
+| Pull a straw | `/`, the five straws beside the card (under it on a phone) | Click one, or focus them and press Enter | The straws draw level, the one you reached for comes up, and a card is dealt |
+| Draw the short straw | The five straws | Pull until one is short (one in five) | The card says "Short straw: ten minutes, no second draw" |
 | Set a card aside | `/`, "set aside" under the card | Press it with a card face up | "kept" goes to 1 |
 | Look through the discard | The discard pile | Click it, then click a card in the list | A dialog titled "the discard — N cards"; the chosen card turns up and nothing new is dealt |
 | Look through kept cards | The kept pile | Click it | A dialog titled "set aside — N cards"; Escape closes it |

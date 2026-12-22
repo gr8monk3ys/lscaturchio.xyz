@@ -12,6 +12,7 @@
  */
 import Base from "../layouts/Base.astro";
 import Chrome from "../components/Chrome.astro";
+import Seal from "../components/Seal.astro";
 import { DECK_NAME } from "../config";
 import { liveCards } from "../deck/cards";
 import entries from "../../public/cards.json";
@@ -49,6 +50,7 @@ const description =
               <span class="glyph"></span>
               <span class="card-wordmark">{DECK_NAME}</span>
             </span>
+            <Seal />
             <span class="card-text" id="today-text" hidden></span>
           </span>
         </span>

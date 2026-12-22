@@ -21,12 +21,13 @@ export default defineConfig({
       // for the first interaction, so it stays inlined rather than costing a
       // round trip. Astro inlines under Vite's asset limit, which defaults to
       // 4 KB — the script crossed that when the card became a real object,
-      // and 16 KB when the deck moved behind its own module. The limit here
+      // 16 KB when the deck moved behind its own module, and 20 KB with the
+      // seals and the straws. The limit here
       // is raw bytes; the budget that matters is the gzipped one the
       // verifier holds the page to. Nothing else is bundled: fonts and the
       // mark live in public/ and are copied verbatim, so raising this cannot
       // base64 them into the CSS.
-      assetsInlineLimit: 20480,
+      assetsInlineLimit: 32768,
     },
   },
 });

@@ -25,6 +25,15 @@ export const READABLE_BUDGET_MS = 560;
 // has swung past edge-on.
 export const WORDS_START = 0.4;
 
+// A card's seal is drawn as the words land and finishes after them. It is not
+// something to read, so it is outside the budget and holds nothing up.
+export const SEAL_MS = 640;
+
+// Pulling a straw: the five draw level, then one comes up. The card turns with
+// it, so the pull adds only LEVEL_MS to a tap.
+export const LEVEL_MS = 170;
+export const PULLED_MS = 1100;
+
 // The delay between one word landing and the next.
 export function staggerGap(wordCount: number): number {
   return wordCount > 1 ? Math.min(WORD_STAGGER_MS, STAGGER_ENVELOPE_MS / (wordCount - 1)) : 0;

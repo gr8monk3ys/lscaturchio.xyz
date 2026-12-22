@@ -52,7 +52,8 @@ export function layersFor(n: number): number {
 }
 
 // The main stack's thickness, in visible edges, for a bag this full.
-export function edgesFor(left: number, total: number): 1 | 2 | 3 {
+export function edgesFor(left: number, total: number): 0 | 1 | 2 | 3 {
+  if (left === 0 && total > 0) return 0; // the last card lies on the bare table
   const ratio = total === 0 ? 0 : left / total;
   return ratio > 0.6 ? 3 : ratio > 0.3 ? 2 : 1;
 }
@@ -107,7 +108,7 @@ export class Deck {
     };
   }
 
-  edges(): 1 | 2 | 3 {
+  edges(): 0 | 1 | 2 | 3 {
     return edgesFor(this.bag.length, this.cards.length);
   }
 
