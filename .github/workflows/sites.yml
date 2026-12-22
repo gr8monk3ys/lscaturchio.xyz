@@ -53,12 +53,14 @@ jobs:
       - name: Test-count evidence (unit)
         if: ${{ !cancelled() }}
         run: python3 scripts/verify_summary.py unit reports/unit.xml
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+      # WebKit is what every iPhone draws with, so the 3D checks run there too.
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit firefox
       - name: Drive the built site end to end
         run: npm run verify:e2e
         env:
           SHOTS_DIR: reports/ui-evidence
+          ENGINES: chromium,webkit,firefox
       - name: Test-count evidence (e2e)
         if: ${{ !cancelled() }}
         run: python3 scripts/verify_summary.py e2e reports/e2e.xml
