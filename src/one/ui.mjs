@@ -13,17 +13,18 @@ export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidde
 export const css=`
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
-:root{--vh:100svh;--paper:#f6f9f5;--ink:#10271b;--green:#184e35;--night:#07150e;--mint:#b9e6c9;
---bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#49614f;--hair:#184e3533;
+:root{--vh:100svh;--paper:#e8dbbc;--sheet:#f0e6cd;--ink:#1f1a10;--green:#184e35;
+--bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#574c33;--hair:#6b572f55;
 --t1:clamp(46px,6.4vw,104px);--t2:clamp(34px,3.7vw,58px);--t3:clamp(25px,2vw,31px);--body:clamp(18px,1.32vw,20px);--small:17px;--pad:clamp(20px,4.5vw,72px)}
-.night{--bg:var(--night);--fg:#e8f4ec;--line:var(--mint);--soft:#9fbfac;--hair:#b9e6c933}
-.solid{--bg:var(--green);--fg:#f2f9f3;--line:#d3f1dc;--soft:#c0ddc9;--hair:#d3f1dc44}
-body{background:var(--bg);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,sans-serif;position:relative;font-feature-settings:"onum"}
-html:has(body.night){background:#07150e;color-scheme:dark}html:has(body.solid){background:#184e35}
+.leaf{background:#c9b27a2e;border-block:1px solid #6b572f66;box-shadow:inset 0 4px 0 -3px #6b572f66,inset 0 -4px 0 -3px #6b572f66}
+body{background:linear-gradient(90deg,#8a642a3d,#8a642a14 3%,#0000 9%,#0000 91%,#8a642a14 97%,#8a642a3d),linear-gradient(#8a642a38,#0000 180px),url(img/vellum.webp) 50% 0/1200px var(--paper);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,sans-serif;position:relative;font-feature-settings:"onum"}
+html{background:var(--paper)}
+html.dark{color-scheme:dark;--paper:#113324;--sheet:#0c261b;--ink:#efe4c9;--green:#e6d8b4;--soft:#bfc7a8;--hair:#e6d8b43d}
+html.dark h2,html.dark .t{color:#a9d3b4}html.dark body{background:linear-gradient(90deg,#04120c80,#04120c22 3%,#0000 9%,#0000 91%,#04120c22 97%,#04120c80),linear-gradient(#04120c70,#0000 180px),url(img/vellum-dark.webp) 50% 0/1200px var(--paper)}html.dark .leaf{background:#04120c4d;border-color:#e6d8b455;box-shadow:inset 0 4px 0 -3px #e6d8b455,inset 0 -4px 0 -3px #e6d8b455}
 .thread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;max-width:none}
 .thread path,.mini path,.spell path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}.thread .tie{opacity:.62}
 h1,h2,h3,.hand{font-family:Hand,cursive;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
-h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t3);line-height:1.12}
+h1{font-size:var(--t1)}h2{font-size:var(--t2);color:var(--green)}h3{font-size:var(--t3);line-height:1.12}
 p{text-wrap:pretty}.soft{color:var(--soft)}.small{font-size:var(--small)}
 a{text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--line)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2.5px solid var(--line);outline-offset:5px;border-radius:3px}
@@ -44,4 +45,4 @@ const url={Writing:'writing.html',Projects:'projects.html',Garden:'garden.html',
 export const nav=Object.keys(url);
 export const top=(cur='')=>{const l=nav.map(n=>`<a href="${url[n]}"${n===cur?' aria-current="page"':''}>${n}</a>`);return`<header class="top"><a class="hand me" href="index.html">Lorenzo Scaturchio</a><nav aria-label="Main">${l.join('')}</nav><details><summary>Menu</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details></header>`};
 export const foot=(jump='')=>`<footer class="foot"><div>${at('seal:Lorenzo','',`style="width:110px;height:110px" ${jump}`)}<p class="soft small" style="margin-top:22px;max-width:24ch">The line stops here. It never left the page.</p></div>${c.footer.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li><a href="#">${x}</a></li>`).join('')}</ul></div>`).join('')}</footer>`;
-export const page=({title,tone='',css:x='',body,js='',data=''})=>c.page({title,css:(css+x).replace(/(?<!--vh:)100s?vh/g,'var(--vh)').replace(/([\d.]+)vh(?=[),;}])/g,(m,n)=>n==='100'?m:`calc(var(--vh)*${(n/100).toFixed(3)})`),cls:tone+'" '+data+' data-x="',body:`${body}`,js:`{const q=new URLSearchParams(location.search),r=document.documentElement;if(q.has('vh'))r.style.setProperty('--vh',q.get('vh')+'px');if(q.has('nl'))r.classList.add('nl')}`+lib+js});
+export const page=({title,tone='',css:x='',body,js='',data=''})=>c.page({title,css:(css+x).replace(/(?<!--vh:)100s?vh/g,'var(--vh)').replace(/([\d.]+)vh(?=[),;}])/g,(m,n)=>n==='100'?m:`calc(var(--vh)*${(n/100).toFixed(3)})`),cls:'" '+data+' data-x="',body:`${body}`,js:`{const q=new URLSearchParams(location.search),r=document.documentElement;if(q.has('vh'))r.style.setProperty('--vh',q.get('vh')+'px');if(q.has('dark'))r.classList.add('dark');if(q.has('nl'))r.classList.add('nl')}`+lib+js});
