@@ -34,16 +34,17 @@ export function sealLetters(text: string): string[] {
   return [...new Set(plain)].filter((letter) => WHEEL.has(letter));
 }
 
-function arc(cx: number, cy: number, r: number, from = 0, to = TAU): Point[] {
-  const steps = Math.max(12, Math.ceil(Math.abs(to - from) * 8));
-  return Array.from({ length: steps + 1 }, (_, i) => {
-    const angle = from + ((to - from) * i) / steps;
-    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r] as const;
-  });
-}
-
 const START = 0.085;
 const BAR = 0.12;
+const CIRCLE_STEPS = 51;
+
+/** The small circle a seal starts from, drawn once round from `angle`. */
+function startCircle([cx, cy]: Point, angle = 0): Point[] {
+  return Array.from({ length: CIRCLE_STEPS + 1 }, (_, i) => {
+    const at = angle + (TAU * i) / CIRCLE_STEPS;
+    return [cx + Math.cos(at) * START, cy + Math.sin(at) * START] as const;
+  });
+}
 
 /** The stroke, on the wheel. Empty when the text has no letter the wheel holds. */
 export function sealPoints(text: string): Point[] {
@@ -53,7 +54,7 @@ export function sealPoints(text: string): Point[] {
 
   const [first, second] = path;
   if (!first) return [];
-  if (!second) return arc(first[0], first[1], START);
+  if (!second) return startCircle(first);
 
   const out = Math.atan2(second[1] - first[1], second[0] - first[0]);
   const last = path[path.length - 1] as Point;
@@ -62,7 +63,7 @@ export function sealPoints(text: string): Point[] {
   const [bx, by] = [Math.cos(across) * BAR, Math.sin(across) * BAR];
 
   return [
-    ...arc(first[0], first[1], START, out, out + TAU),
+    ...startCircle(first, out),
     ...path.slice(1),
     [last[0] + bx, last[1] + by],
     [last[0] - bx, last[1] - by],

@@ -17,7 +17,7 @@ colors:
   input-rule: "#9eb3a5"
   night: "#113324"
   night-card: "#0c291c"
-  night-tinted: "#25272d"
+  night-tinted: "#1c4331"
   night-ink: "#f2f9f3"
   night-ink-muted: "#b4d1be"
   night-hairline: "#3c5d4c"
@@ -195,7 +195,7 @@ Near-white paper, one green ink, and neutrals that lean green. At night the pape
 - **Ink** (#10271b; `--foreground`, `--rule`): body text and the text column's top rule. A near-black green.
 - **Ink Muted** (#49614f; `--muted-foreground`): folios, labels, captions, blurbs under a title, placeholders.
 - **Hairline** (#cad7cf; `--border`): the 1px divider under the header, between rows, and under a page head. **Input Rule** (#9eb3a5; `--input`): control borders.
-- **Night** (#113324), **Night Card** (#0c291c), **Night Tinted** (#25272d), **Night Ink** (#f2f9f3), **Night Ink Muted** (#b4d1be), **Night Hairline** (#3c5d4c), **Night Rule** (#78a189): the dark counterparts, all on hue 125 to 154.
+- **Night** (#113324), **Night Card** (#0c291c), **Night Tinted** (#1c4331), **Night Ink** (#f2f9f3), **Night Ink Muted** (#b4d1be), **Night Hairline** (#3c5d4c), **Night Rule** (#78a189): the dark counterparts, all on hue 125 to 154.
 
 ### Signal
 - **Error** (#a71b1b light / #e87d7d dark), **Success** (#0d632d light / #21c45d dark), **Warning** (#7a4f05 light / #f59f0a dark), **Info** (#3c83f6): status only (form errors, toasts, project status). Each has a 10–15% tint variant. Never decoration.
