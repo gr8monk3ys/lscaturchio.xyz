@@ -53,7 +53,6 @@ const src=document.createElement('canvas');src.width=2048;src.height=1101;if(doc
 const S=scene($('.pin canvas'),FR,{tex:[['uT',src]],frame(t,d,w,H){const p=prog(),e=ease(p*1.04),a=w/H,s=SL[0],z=lerp(9,.42,1-Math.pow(1-e,1.35));ptr.x+=(ptr.tx-ptr.x)*.05;ptr.y+=(ptr.ty-ptr.y)*.05;
   const cy=lerp(1.7,s.y,ease(e*1.5)),cx=lerp(ptr.x*.16,s.x,ease(e*1.5)),f=z/9,hs=HS*f;hk+=((hot>=0?1:0)-hk)*.12;if(hot>=0){const g=hk<.08?1:.22;hx+=(SL[hot].x-hx)*g;hy+=(SL[hot].y-hy)*g}
   const T=CALM?9:t;return{uC:[cx,cy,z],uV:[hs*a,cy+(-2.35-1.7)*f,0],uS:[SUN[0]+ptr.x*.10,SUN[1]-ptr.y*.05],uL:lerp(.25,1,ease(T/2.2)),uP:ease(T/2.8),uH:[hx,hy,hk],uD:ease((T-1.7)/1.6)*(1-ease(e*3)),uTime:CALM?0:t,uQ:Q}}});
-if(!S)document.documentElement.classList.remove('gl');
 const secs=[...document.querySelectorAll('.day')],pj=[...document.querySelectorAll('.pj')];
 const onS=()=>{const p=prog();floor.style.opacity=1-ease(p*4.2);floor.style.visibility=p>.3?'hidden':'';dawn.style.opacity=ease((p-.72)/.26);if(p>.04&&hot>=0)off();secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)s.style.setProperty('--y',(-r.top/innerHeight).toFixed(3))});pj.forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--on',STILL?1:ease((innerHeight*.94-r.top)/(innerHeight*.55)).toFixed(3))})};
 addEventListener('scroll',onS,{passive:true});onS();

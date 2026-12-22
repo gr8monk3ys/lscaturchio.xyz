@@ -2,7 +2,7 @@
 const STILL=document.documentElement.classList.contains('still'),CALM=STILL||matchMedia('(prefers-reduced-motion:reduce)').matches;
 function scene(cv,frag,{tex=[],frame,scale=1,alpha=false}){
   const gl=STILL?null:cv.getContext('webgl2',{alpha,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
-  if(!gl){document.documentElement.classList.remove('gl');return null}
+  if(!gl){if(!document.documentElement.classList.contains('dom'))document.documentElement.classList.remove('gl');return null}
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
   let P;try{P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,frag));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P))}catch(e){console.error(e);document.documentElement.classList.remove('gl');return null}
   gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
