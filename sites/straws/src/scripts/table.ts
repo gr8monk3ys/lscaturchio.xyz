@@ -393,10 +393,12 @@ export function mountTable(): Table {
     return new Promise((ready) =>
       setTimeout(() => {
         const other = (at + 2) % strawEls.length;
-        strawEls.forEach((el, i) => {
-          el.classList.toggle("is-short", i === (short ? at : other));
-          el.classList.toggle("is-pulled", i === at);
-        });
+        // The swap must not move: all five look alike until one comes up.
+        strawsBtn.classList.add("is-swapping");
+        strawEls.forEach((el, i) => el.classList.toggle("is-short", i === (short ? at : other)));
+        strawsBtn.getBoundingClientRect();
+        strawsBtn.classList.remove("is-swapping");
+        strawEls[at]?.classList.add("is-pulled");
         pulled = setTimeout(() => {
           strawEls[at]?.classList.remove("is-pulled");
           strawsBtn.classList.remove("is-level");

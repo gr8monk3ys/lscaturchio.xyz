@@ -469,6 +469,11 @@ button.pile-deck {
   display: none;
 }
 
+/* While the short straw changes places, nothing may slide. */
+.is-swapping .straw {
+  transition: none;
+}
+
 /* Level: every long straw sinks until only a short straw's worth shows. */
 .is-level .straw:not(.is-short) {
   transform: translateY(var(--sink));

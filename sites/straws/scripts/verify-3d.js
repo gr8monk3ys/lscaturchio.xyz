@@ -409,8 +409,24 @@ for (const engine of ENGINES) {
     check("a long straw says nothing on the card", long.lot === "", long.lot);
     await page.waitForTimeout(900);
     await roll(page, 0);
+    // How far above level a straw nobody pulled stands once one is chosen:
+    // any at all, and the swap has given the short one away.
+    await page.evaluate(() => {
+      window.__stray = 0;
+      const look = () => {
+        if (document.querySelector(".is-level .is-pulled"))
+          for (const el of document.querySelectorAll(".straw:not(.is-pulled):not(.is-short)")) {
+            const sunk = new DOMMatrix(getComputedStyle(el).transform).m42;
+            window.__stray = Math.max(window.__stray, parseFloat(el.style.getPropertyValue("--sink")) - sunk);
+          }
+        window.__look = requestAnimationFrame(look);
+      };
+      look();
+    });
     await at(4);
     await page.waitForTimeout(SETTLE + 300);
+    const stray = await page.evaluate(() => (cancelAnimationFrame(window.__look), window.__stray));
+    check("the other straws stay level while one is pulled", stray < 8, `${stray.toFixed(0)} of 86 units`);
     const short = await faceUp(page);
     const up = await page.evaluate(() => [...document.querySelectorAll(".straw")].map((s) => s.classList.contains("is-pulled") && s.classList.contains("is-short")));
     check("the short straw is the one you reached for, and the card says so", up[4] && /ten minutes/i.test(short.lot), `${JSON.stringify(up)} ${short.lot}`);
