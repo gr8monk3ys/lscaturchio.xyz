@@ -4,8 +4,8 @@
   "description": "Personal portfolio and blog featuring insights on AI, web development, and data science",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2c5530",
+  "background_color": "#f6f9f5",
+  "theme_color": "#184e35",
   "orientation": "portrait-primary",
   "icons": [
     {

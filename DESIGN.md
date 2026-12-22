@@ -203,7 +203,7 @@ Near-white paper, one green ink, and neutrals that lean green. At night the pape
 ### Named Rules
 **The One Ink Rule.** Forest Ink is the voice, the action and the line. No other hue enters a page; the signal colours appear only on status.
 
-**The One Line Rule.** A page has one drawn line: the wheel, a seal or the labyrinth. It never crosses a letter. Everything else that divides is a 1px Hairline or nothing.
+**The One Line Rule.** A page has one drawn line: the wheel, a seal or the labyrinth. It never crosses a letter. My sigil (`Sigil`) is not one of them: it is my own mark, traced from paper, and it signs the footer, About and the browser icon, nowhere else. Everything else that divides is a 1px Hairline or nothing.
 
 **The Green Night Rule.** Night uses tokens only, so every page works unchanged: the paper becomes #113324 and the pen #d3f1dc, 11.4:1.
 

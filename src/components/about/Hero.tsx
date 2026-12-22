@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Heading } from "@/components/Heading";
-import { Seal } from "@/components/ui/seal";
+import { Sigil } from "@/components/ui/sigil";
 import { Gloss, Spread } from "@/components/ui/spread";
 
 export function AboutHero() {
@@ -9,7 +9,7 @@ export function AboutHero() {
       className="pt-0 sm:pt-0"
       folio={
         <>
-          <Seal word="Lorenzo Scaturchio" className="mb-6" />
+          <Sigil className="mb-6 w-28" />
           About
           <br />
           Southern California

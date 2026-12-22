@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Rss, Send, Pizza } from "lucide-react";
 
+import { Sigil } from "@/components/ui/sigil";
 import { footerColumns } from "@/constants/navlinks";
 import { socials } from "@/constants/socials";
 
@@ -34,6 +35,7 @@ function Footer() {
               about an idea was the author's name at the bottom of it. Same
               rank, quieter type: chrome should not outweigh the thing it
               frames. */}
+          <Sigil className="mb-6 w-36" />
           <h2 className="text-card-title text-primary">Lorenzo Scaturchio</h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             AI systems by day, essays about the world they land in the rest of

@@ -1158,6 +1158,20 @@ html.lenis body {
   max-width: 100%;
 }
 
+/* Hidden until its turn: a dash of no length still leaves a round dot. */
+@keyframes sigil-stroke {
+  from {
+    stroke-dasharray: 0 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+  }
+}
+
 @keyframes line-draw {
   from {
     stroke-dasharray: 0 1;
@@ -1194,6 +1208,30 @@ html.lenis body {
    * progress is the scroll position, so there is no timer to wait on and
    * nothing to arm: a heading wholly inside the viewport is wholly written. */
   @supports (animation-timeline: view()) {
+    /* The sigil at the foot draws itself as it is scrolled to, the long
+     * strokes first, and is whole once it is wholly on screen. */
+    .sigil {
+      view-timeline-name: --sigil;
+    }
+
+    .sigil > * {
+      animation: sigil-stroke linear both;
+      animation-timeline: --sigil;
+      animation-range: entry 55% entry 100%;
+    }
+
+    .sigil > :nth-child(-n + 2) {
+      animation-range: entry 0% entry 60%;
+    }
+
+    .sigil > :nth-child(n + 4):nth-child(-n + 5) {
+      animation-range: entry 30% entry 90%;
+    }
+
+    .sigil > :nth-child(n + 11) {
+      animation-range: entry 85% entry 100%;
+    }
+
     /* Section headings only. A card title is an h2 too, and a card that
      * clips its overflow is a scroll container: its title would be timed
      * against the card, which never scrolls, instead of the page. */
