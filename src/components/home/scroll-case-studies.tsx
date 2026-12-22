@@ -33,7 +33,7 @@ export function ScrollCaseStudies() {
           folio={item.kicker}
           marginLabel={`${item.title}: what it measures`}
           margin={
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-3">
               {item.metrics.map((metric) => (
                 <li key={metric} className="gloss">
                   {metric}
@@ -42,7 +42,7 @@ export function ScrollCaseStudies() {
             </ul>
           }
         >
-          <h3 id={`case-study-${item.slug}-title`} data-seal={item.title} className="text-section-title">
+          <h3 id={`case-study-${item.slug}-title`} data-seal={item.title.split(":")[0]} className="text-section-title">
             {item.title}
           </h3>
           <Link

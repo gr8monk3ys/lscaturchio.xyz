@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Seal } from "@/components/ui/seal";
 import { VOWELS, VOWEL_RING, WHEEL, pathData, resample, sealLetters, sealPoints, type Point } from "@/lib/seal";
 import { cn } from "@/lib/utils";
 
@@ -182,16 +183,20 @@ export function WheelField({ className }: { className?: string }) {
       <label htmlFor="wheel-word" className="label-mono block">
         Write your name on the wheel
       </label>
-      <input
-        id="wheel-word"
-        type="text"
-        maxLength={28}
-        autoComplete="off"
-        spellCheck={false}
-        value={typed}
-        onChange={(event) => setTyped(event.target.value)}
-        className="mt-2 h-12 w-full max-w-sm border-0 border-b border-rule bg-transparent font-display text-card-title text-primary"
-      />
+      <div className="mt-2 flex max-w-sm items-end gap-6">
+        <input
+          id="wheel-word"
+          type="text"
+          maxLength={28}
+          autoComplete="off"
+          spellCheck={false}
+          value={typed}
+          onChange={(event) => setTyped(event.target.value)}
+          className="h-12 w-full min-w-0 border-0 border-b border-rule bg-transparent font-display text-card-title text-primary"
+        />
+        {/* Below `lg` the wheel has scrolled away by the time anyone types. */}
+        <Seal word={readable ? typed : name} className="size-20 shrink-0 lg:hidden" />
+      </div>
       <p className="label-mono mt-2" aria-live="polite">
         {typed.trim() && !readable
           ? "The wheel holds the letters A to Z."
