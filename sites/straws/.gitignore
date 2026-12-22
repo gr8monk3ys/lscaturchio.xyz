@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+print/
+.vercel
+.env*
+.claude/settings.local.json
+reports/
+CLAUDE.local.md

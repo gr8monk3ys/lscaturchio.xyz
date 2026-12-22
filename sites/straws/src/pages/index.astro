@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Chrome from "../components/Chrome.astro";
+import DrawTable from "../components/DrawTable.astro";
+import { HOME, homeJsonLd } from "../seo";
+---
+
+<Base title={HOME.title} description={HOME.description} jsonLd={Astro.site && homeJsonLd(Astro.site)}>
+  {/* The table keeps the whole first screen; the demo waits below it. */}
+  <div class="first-screen">
+    <Chrome counter />
+    <DrawTable edition="paper" />
+  </div>
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">See it in 33 seconds</h2>
+    <video
+      src="/videos/grasping-straws-demo.mp4"
+      controls
+      playsinline
+      preload="metadata"
+      aria-label="Grasping Straws demo video"
+    ></video>
+  </section>
+</Base>

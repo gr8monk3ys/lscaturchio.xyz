@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import { DECK_NAME } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  /** Structured data for search and AI answer engines (src/seo.ts). */
+  jsonLd?: object;
+}
+const { title, description, bodyClass, jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* The README's "no third-party requests" is a promise, and until now it
+        depended on every pipe between the origin and the visitor staying
+        clean — which the Cloudflare proxy broke by auto-injecting its RUM
+        beacon into proxied HTML. This policy makes the document enforce the
+        promise itself: only same-origin loads, full stop. 'unsafe-inline' is
+        the site's own architecture (the draw script and theme snippet are
+        inlined; there is no remote script host to allow), and img data: is
+        the grain texture. */}
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={DECK_NAME} />
+    {Astro.site && <meta property="og:image" content={new URL("/og.png", Astro.site).href} />}
+    {Astro.site && <meta name="twitter:card" content="summary_large_image" />}
+    {/* The same card exists at /#17 and /c/17/, and the share pages are the
+        indexable surface — canonical keeps crawlers from splitting them. */}
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="color-scheme" content="light dark" />
+    {/* Paper and Night: the page grounds in src/deck/palette.ts, held to it
+        by tests/palette.test.mjs. */}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f8f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111317" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* The hand sets the masthead name and the card on every page. */}
+    <link rel="preload" href="/fonts/LorenzoHand-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Every label on the site is a wall label, and a wall label is weight
+        500: the masthead, the tally, the piles, the hint. This is the mono
+        file every page paints with first. Plex Mono 400 is NOT preloaded:
+        since the labels moved to 500 it sets only the credit line at the
+        foot of the three editorial pages, and preloading it cost the draw
+        screen 10 KB for a face it never draws. It loads when it is used. */}
+    <link rel="preload" href="/fonts/PlexMono-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Synchronous on purpose: a stored theme has to land before first paint
+        or the page flashes the other one. Also marks that JS is running, so
+        the toggle can hide itself when it would not work. */}
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var t = localStorage.getItem("grasping-straws.theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class={bodyClass}>
+    {/* First stop for a keyboard: past the masthead to the page itself. */}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import "../scripts/theme";
+    </script>
+  </body>
+</html>
