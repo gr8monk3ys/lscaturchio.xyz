@@ -1,0 +1,2298 @@
+[
+ {
+  "slug": "five-people-five-phases",
+  "title": "Five People, Five Phases",
+  "description": "Melvin Conway argued in 1968 that an organization copies its own communication structure into whatever it designs, and the evidence since says he was mostly right, except where people found other ways to talk.",
+  "date": "2026-12-10",
+  "image": "/images/blog/default.webp",
+  "tags": [
+   "technology",
+   "institutions"
+  ],
+  "stage": "seedling",
+  "words": 1615,
+  "min": 8,
+  "heads": [
+   "Eight people, two compilers",
+   "A proof in quotation marks",
+   "Copies of the org chart",
+   "Where the mirror breaks",
+   "His current favorite"
+  ]
+ },
+ {
+  "slug": "a-proof-nobody-has-read",
+  "title": "A Proof Nobody Has Read",
+  "description": "The Riemann Hypothesis now has a proof that a computer has certified and no person has read, which forces the question of what a proof was for.",
+  "date": "2026-12-09",
+  "image": "/images/blog/default.webp",
+  "tags": [
+   "technology",
+   "philosophy",
+   "science"
+  ],
+  "stage": "seedling",
+  "words": 1391,
+  "min": 7,
+  "heads": [
+   "Sixty-one gigabytes",
+   "What a proof was for",
+   "Sigma is bigger or smaller",
+   "The certificate and the shoreline",
+   "Digestion",
+   "A guiding light"
+  ]
+ },
+ {
+  "slug": "every-working-system-was-small",
+  "title": "Every Working System Was Once a Small One",
+  "description": "John Gall wrote in 1975 that a complex system designed from scratch never works, and the FBI spent $170 million on a case file system that showed what he meant.",
+  "date": "2026-11-23",
+  "image": "/images/blog/default.webp",
+  "tags": [
+   "technology",
+   "institutions",
+   "history"
+  ],
+  "stage": "seedling",
+  "words": 1617,
+  "min": 8,
+  "heads": [
+   "The front end they stopped building",
+   "A pediatrician's law",
+   "Two people for six to twelve months",
+   "A rewrite is a new system",
+   "The cheap specification",
+   "The stopgap"
+  ]
+ },
+ {
+  "slug": "the-backtest-said-646-percent",
+  "title": "The Backtest Said 646 Percent",
+  "description": "Four backtests of my trading bot looked like an edge, each was a measurement bug, and the honest number is that it loses to the index.",
+  "date": "2026-10-28",
+  "image": "/images/blog/default.webp",
+  "tags": [
+   "technology",
+   "economics"
+  ],
+  "stage": "seedling",
+  "words": 1170,
+  "min": 6,
+  "heads": [
+   "A number is a claim about the harness",
+   "Six hundred and forty-six",
+   "Fifty-three, and a drawdown that was too good",
+   "Forty-two point nine",
+   "Sixteen point three",
+   "The bugs became a tool",
+   "What the first number was for"
+  ]
+ },
+ {
+  "slug": "audit-only-checks-what-it-reaches",
+  "title": "The Audit Only Checks What It Can Reach",
+  "description": "My own site published a number that was false while the correct number sat four lines below it, and the reason generalizes further than software.",
+  "date": "2026-09-08",
+  "image": "/images/blog/default.webp",
+  "tags": [
+   "institutions",
+   "technology",
+   "economics"
+  ],
+  "stage": "budding",
+  "words": 1243,
+  "min": 6,
+  "heads": [
+   "Six books, three books",
+   "The guard was there. It was looking somewhere else.",
+   "Where claims go to live",
+   "The fix is structural, and the structure is boring",
+   "The shoreline"
+  ]
+ },
+ {
+  "slug": "rational-actor-myth",
+  "title": "The Rational Actor Is Dead",
+  "description": "Homo economicus never existed but we still build policy like it does, and people keep getting hurt.",
+  "date": "2026-02-13",
+  "image": "/images/blog/rational-actor-myth.webp",
+  "tags": [
+   "economics",
+   "psychology",
+   "philosophy",
+   "institutions"
+  ],
+  "stage": "evergreen",
+  "words": 1316,
+  "min": 7,
+  "heads": [
+   "Nobody has ever made a decision the way economists think they do",
+   "Kahneman and Tversky",
+   "The status quo is velcro",
+   "Policy for fictional humans",
+   "The nudge and its limits",
+   "Behavioral realism, not behavioral patches",
+   "The dead model walks"
+  ]
+ },
+ {
+  "slug": "death-denial-silicon-valley",
+  "title": "Silicon Valley's Death Problem",
+  "description": "Transhumanism is terror management theory funded by venture capital, and it is telling on itself.",
+  "date": "2026-02-12",
+  "image": "/images/blog/death-denial-silicon-valley.webp",
+  "tags": [
+   "technology",
+   "philosophy"
+  ],
+  "stage": "evergreen",
+  "words": 1505,
+  "min": 8,
+  "heads": [
+   "Peter Thiel thinks death is a bug",
+   "Terror management theory with a balance sheet",
+   "The cryonics wager",
+   "Mind uploading and the continuity problem",
+   "What death actually does",
+   "Who gets to live forever?",
+   "Accepting the unacceptable"
+  ]
+ },
+ {
+  "slug": "boredom-is-a-skill",
+  "title": "Boredom Is a Skill",
+  "description": "We engineered boredom out of existence and lost something we cannot get back from a screen.",
+  "date": "2026-02-11",
+  "image": "/images/blog/boredom-is-a-skill.webp",
+  "tags": [
+   "philosophy",
+   "attention",
+   "psychology",
+   "culture"
+  ],
+  "series": "The Attention Economy",
+  "seriesOrder": 4,
+  "stage": "budding",
+  "words": 1212,
+  "min": 6,
+  "heads": [
+   "Most people would rather electrocute themselves than be alone with their thoughts",
+   "The mind that wanders is working",
+   "Infinite content, zero gaps",
+   "What gets lost",
+   "Stimulation paradox",
+   "Choosing nothing"
+  ]
+ },
+ {
+  "slug": "nihilism-is-lazy",
+  "title": "Nihilism Is Lazy Philosophy",
+  "description": "Nothing matters is the intellectual equivalent of not voting and it deserves the same respect.",
+  "date": "2026-02-10",
+  "image": "/images/blog/nihilism-is-lazy.webp",
+  "tags": [
+   "philosophy"
+  ],
+  "stage": "budding",
+  "words": 1129,
+  "min": 6,
+  "heads": [
+   "\"Nothing matters\" is not a conclusion. It's a stopping point.",
+   "Nietzsche's two nihilisms",
+   "The Camus problem",
+   "Kierkegaard's leap",
+   "Why it feels good",
+   "The incomplete argument",
+   "The harder position"
+  ]
+ },
+ {
+  "slug": "meditation-industrial-complex",
+  "title": "The Meditation Industrial Complex",
+  "description": "How mindfulness got stripped from its Buddhist roots and sold back as a productivity hack for corporate America.",
+  "date": "2026-02-09",
+  "image": "/images/blog/meditation-industrial-complex.webp",
+  "tags": [
+   "philosophy",
+   "productivity",
+   "capitalism"
+  ],
+  "stage": "budding",
+  "words": 1066,
+  "min": 5,
+  "heads": [
+   "You were sold a defanged religion",
+   "The great extraction",
+   "McMindfulness",
+   "The ethics problem",
+   "The attention economy's favorite tool",
+   "What the practice actually asks",
+   "The $2 billion cushion",
+   "A practice worth reclaiming"
+  ]
+ },
+ {
+  "slug": "finding-yourself-myth",
+  "title": "You Don't Find Yourself",
+  "description": "The 'finding yourself' narrative assumes a fixed self waiting to be discovered; the research says you build one, and keep rebuilding it.",
+  "date": "2026-02-08",
+  "image": "/images/blog/finding-yourself-myth.webp",
+  "tags": [
+   "philosophy",
+   "psychology",
+   "culture"
+  ],
+  "stage": "budding",
+  "words": 1291,
+  "min": 6,
+  "heads": [
+   "The self is not a buried treasure",
+   "Personality doesn't settle",
+   "Narrative identity: the story you tell",
+   "Performance all the way down",
+   "Why the discovery myth persists",
+   "Construction over excavation",
+   "The project that never ends"
+  ]
+ },
+ {
+  "slug": "nostalgia-political-weapon",
+  "title": "Nostalgia Is a Political Weapon",
+  "description": "The mythologized past that authoritarian movements promise to restore never existed, but the longing they exploit is real.",
+  "date": "2026-02-07",
+  "image": "/images/blog/nostalgia-political-weapon.webp",
+  "tags": [
+   "politics",
+   "culture",
+   "history",
+   "psychology"
+  ],
+  "stage": "budding",
+  "words": 1273,
+  "min": 6,
+  "heads": [
+   "The past you miss never happened",
+   "Two kinds of longing",
+   "The pattern",
+   "Why it works",
+   "The things that actually changed",
+   "Nostalgia vs. memory"
+  ]
+ },
+ {
+  "slug": "water-wars-coming",
+  "title": "The Water Wars Are Already Here",
+  "description": "Two billion people already lack reliable drinking water, and the conflicts over what's left are well underway.",
+  "date": "2026-02-06",
+  "image": "/images/blog/water-wars-coming.webp",
+  "tags": [
+   "environment",
+   "politics",
+   "climate"
+  ],
+  "stage": "evergreen",
+  "words": 1415,
+  "min": 7,
+  "heads": [
+   "Stop saying \"coming\"",
+   "The Colorado is a ghost",
+   "Underground theft",
+   "Day Zero is not hypothetical",
+   "Privatization and who profits",
+   "The geopolitics of thirst",
+   "What comes next"
+  ]
+ },
+ {
+  "slug": "carceral-state-working",
+  "title": "The Prison System Isn't Broken",
+  "description": "Mass incarceration looks like failure only until you ask what the system was built to do.",
+  "date": "2026-02-05",
+  "image": "/images/blog/carceral-state-working.webp",
+  "tags": [
+   "politics",
+   "institutions",
+   "united-states"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1361,
+  "min": 7,
+  "heads": [
+   "Working as designed",
+   "The exception clause",
+   "The new Jim Crow",
+   "The numbers",
+   "The political economy of cages",
+   "Collateral consequences",
+   "What \"reform\" misses"
+  ]
+ },
+ {
+  "slug": "libraries-are-radical",
+  "title": "Public Libraries Are Radical",
+  "description": "If someone proposed the public library today, free and open to everyone with no purchase required, they would be called a socialist.",
+  "date": "2026-02-04",
+  "image": "/images/blog/libraries-are-radical.webp",
+  "tags": [
+   "institutions",
+   "politics",
+   "culture"
+  ],
+  "series": "Cities and Belonging",
+  "seriesOrder": 5,
+  "stage": "budding",
+  "words": 1237,
+  "min": 6,
+  "heads": [
+   "Imagine proposing this",
+   "What libraries actually are",
+   "The Carnegie contradiction",
+   "The quiet transformation",
+   "Under siege",
+   "Why this matters"
+  ]
+ },
+ {
+  "slug": "meritocracy-myth",
+  "title": "Meritocracy Is a Fairy Tale",
+  "description": "The word meritocracy was coined as satire, and we built an entire economic theology around the joke.",
+  "date": "2026-02-03",
+  "image": "/images/blog/meritocracy-myth.webp",
+  "tags": [
+   "politics",
+   "economics",
+   "education"
+  ],
+  "stage": "budding",
+  "words": 1119,
+  "min": 6,
+  "heads": [
+   "The joke we took seriously",
+   "What the data actually says",
+   "Zip codes as destiny",
+   "The legacy admission racket",
+   "The effort myth",
+   "Who meritocracy serves",
+   "The honest version"
+  ]
+ },
+ {
+  "slug": "wu-wei-backwards-law",
+  "title": "Wu Wei and the Backwards Law",
+  "description": "The harder you chase something, the more it evades you. Alan Watts' backwards law and the paradox of effortless action.",
+  "date": "2026-02-02",
+  "image": "/images/blog/wu-wei-backwards-law.webp",
+  "tags": [
+   "philosophy",
+   "taoism",
+   "productivity"
+  ],
+  "series": "Effortless Action",
+  "seriesOrder": 2,
+  "stage": "seedling",
+  "words": 1104,
+  "min": 6,
+  "heads": [
+   "The paradox that breaks everything",
+   "What wu wei actually means",
+   "The backwards law in action",
+   "Why trying hard makes things worse",
+   "The Western compulsion to do more",
+   "What wu wei looks like in practice",
+   "The art of strategic laziness",
+   "The paradox of effort",
+   "Why this matters now",
+   "The practice",
+   "The backwards law applied",
+   "The way that can be named"
+  ]
+ },
+ {
+  "slug": "healthcare-is-infrastructure",
+  "title": "Healthcare Is Infrastructure",
+  "description": "We treat healthcare like a consumer product when it functions like a road or a power grid.",
+  "date": "2026-02-01",
+  "image": "/images/blog/healthcare-is-infrastructure.webp",
+  "tags": [
+   "politics",
+   "economics",
+   "policy"
+  ],
+  "stage": "budding",
+  "words": 1306,
+  "min": 7,
+  "heads": [
+   "You don't shop for an ambulance",
+   "The Arrow problem",
+   "The numbers are obscene",
+   "The 34% problem",
+   "Why markets fail here",
+   "What infrastructure thinking looks like",
+   "The real objection",
+   "Stop pretending"
+  ]
+ },
+ {
+  "slug": "abolition-isnt-what-you-think",
+  "title": "Abolition Isn't What You Think",
+  "description": "Abolition is not the absence of safety but the presence of something better than cages.",
+  "date": "2026-01-31",
+  "image": "/images/blog/abolition-isnt-what-you-think.webp",
+  "tags": [
+   "politics",
+   "philosophy"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 8,
+  "stage": "budding",
+  "words": 1213,
+  "min": 6,
+  "heads": [
+   "The straw man",
+   "The actual question",
+   "What's actually being proposed",
+   "The failure we accept",
+   "The reform trap",
+   "Violence is not random",
+   "What we're really afraid of",
+   "The build"
+  ]
+ },
+ {
+  "slug": "borders-are-new",
+  "title": "Borders Are Newer Than You Think",
+  "description": "The modern border regime is barely a century old, and pretending otherwise distorts every immigration debate we have.",
+  "date": "2026-01-30",
+  "image": "/images/blog/borders-are-new.webp",
+  "tags": [
+   "politics",
+   "immigration",
+   "history",
+   "geography"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 3,
+  "stage": "budding",
+  "words": 1319,
+  "min": 7,
+  "heads": [
+   "A hundred years of pretending",
+   "Before the passport",
+   "The war that changed everything",
+   "The US-Mexico border before it was a \"crisis\"",
+   "Schengen and the proof of concept",
+   "Who borders serve",
+   "The story we tell"
+  ]
+ },
+ {
+  "slug": "smart-home-landlord-dream",
+  "title": "Your Smart Home Is a Landlord's Dream",
+  "description": "Smart apartment tech is marketed as convenience for tenants and works as surveillance for landlords.",
+  "date": "2026-01-29",
+  "image": "/images/blog/smart-home-landlord-dream.webp",
+  "tags": [
+   "technology",
+   "housing"
+  ],
+  "stage": "budding",
+  "words": 1389,
+  "min": 7,
+  "heads": [
+   "The amenity that watches you",
+   "The landlord's dashboard",
+   "The legal void",
+   "Ring and the surveillance corridor",
+   "You don't own any of this",
+   "The erosion of private space",
+   "What would protecting tenants look like",
+   "Home is not a product"
+  ]
+ },
+ {
+  "slug": "right-to-repair-civil-right",
+  "title": "Right to Repair Is a Civil Right",
+  "description": "You bought it but you don't own it. Repair restrictions aren't a consumer inconvenience; they're a property rights crisis.",
+  "date": "2026-01-28",
+  "image": "/images/blog/right-to-repair-civil-right.webp",
+  "tags": [
+   "technology",
+   "policy",
+   "economics"
+  ],
+  "series": "Repair",
+  "seriesOrder": 2,
+  "stage": "budding",
+  "words": 1212,
+  "min": 6,
+  "heads": [
+   "You don't own what you bought",
+   "The tractor that won't start",
+   "Follow the money",
+   "Who gets hurt",
+   "Massachusetts showed the way",
+   "The ownership lie",
+   "The environmental cost nobody mentions",
+   "What ownership should mean"
+  ]
+ },
+ {
+  "slug": "ai-art-death-of-process",
+  "title": "AI Art and the Death of Process",
+  "description": "The debate about AI art focuses on output quality. That misses the point entirely.",
+  "date": "2026-01-27",
+  "image": "/images/blog/ai-art-death-of-process.webp",
+  "tags": [
+   "technology",
+   "AI"
+  ],
+  "stage": "budding",
+  "words": 1231,
+  "min": 6,
+  "heads": [
+   "The wrong argument",
+   "What 200 hours teaches you",
+   "The efficiency trap",
+   "Flow states and the making of meaning",
+   "The skill collapse",
+   "The patron problem, again",
+   "What we actually lose"
+  ]
+ },
+ {
+  "slug": "against-optimization",
+  "title": "Against Optimization",
+  "description": "You cannot life-hack your way to meaning, and the productivity industry is counting on you not noticing.",
+  "date": "2026-01-26",
+  "image": "/images/blog/against-optimization.webp",
+  "tags": [
+   "philosophy",
+   "productivity"
+  ],
+  "stage": "seedling",
+  "words": 1387,
+  "min": 7,
+  "heads": [
+   "Everything is optimizable (until it isn't)",
+   "The productivity industrial complex",
+   "The quantified self delusion",
+   "What gets lost in the metrics",
+   "The tyranny of best practices",
+   "The hedonic treadmill, optimized",
+   "Work expands to fill the time allotted",
+   "The myth of the optimized life",
+   "When optimization actually works",
+   "The alternative nobody wants to hear",
+   "The courage to be inefficient",
+   "What actually matters",
+   "The paradox of improvement",
+   "Permission to be human",
+   "Goodbye to all that"
+  ]
+ },
+ {
+  "slug": "open-source-sustainability-crisis",
+  "title": "Open Source Has a Sustainability Problem",
+  "description": "The entire internet runs on software maintained by exhausted volunteers. That's not a feature; it's a crisis.",
+  "date": "2026-01-25",
+  "image": "/images/blog/open-source-sustainability-crisis.webp",
+  "tags": [
+   "technology",
+   "labor",
+   "economics"
+  ],
+  "stage": "budding",
+  "words": 1462,
+  "min": 7,
+  "heads": [
+   "The load-bearing volunteers",
+   "This keeps happening",
+   "The Roads and Bridges report",
+   "The extraction economy",
+   "It's a labor problem",
+   "The security implications are obvious",
+   "What would actual solutions look like",
+   "The crack is already here"
+  ]
+ },
+ {
+  "slug": "quantified-self-prison",
+  "title": "The Quantified Self Is a Prison",
+  "description": "We turned our bodies into dashboards and our lives into optimization problems. The numbers aren't setting us free.",
+  "date": "2026-01-24",
+  "image": "/images/blog/quantified-self-prison.webp",
+  "tags": [
+   "technology",
+   "psychology"
+  ],
+  "series": "The Attention Economy",
+  "seriesOrder": 3,
+  "stage": "budding",
+  "words": 1330,
+  "min": 7,
+  "heads": [
+   "Your body has a score now",
+   "The measurement changes the thing",
+   "Orthosomnia: losing sleep over sleep scores",
+   "The dashboard self",
+   "Surveillance marketed as self-knowledge",
+   "The tyranny of the streak",
+   "What gets lost",
+   "The alternative is harder"
+  ]
+ },
+ {
+  "slug": "attention-is-not-a-resource",
+  "title": "Attention Is Not a Resource",
+  "description": "The 'attention economy' metaphor gets it wrong, and the error isn't academic.",
+  "date": "2026-01-23",
+  "image": "/images/blog/attention-is-not-a-resource.webp",
+  "tags": [
+   "philosophy",
+   "attention",
+   "economics",
+   "technology"
+  ],
+  "series": "The Attention Economy",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1198,
+  "min": 6,
+  "heads": [
+   "The metaphor is the problem",
+   "Attention is a relation, not a substance",
+   "Why the metaphor matters politically",
+   "The personal management trap",
+   "What would change if we dropped the metaphor",
+   "The oldest insight"
+  ]
+ },
+ {
+  "slug": "ubi-not-radical-enough",
+  "title": "UBI Isn't Radical Enough",
+  "description": "Universal basic income has gone mainstream, and that should make you suspicious of what it leaves untouched.",
+  "date": "2026-01-22",
+  "image": "/images/blog/ubi-not-radical-enough.webp",
+  "tags": [
+   "economics",
+   "policy",
+   "politics",
+   "alternatives"
+  ],
+  "stage": "budding",
+  "words": 1083,
+  "min": 5,
+  "heads": [
+   "The Overton window ate your revolution",
+   "What the pilots actually showed",
+   "The absorption problem",
+   "What UBI leaves out",
+   "Who benefits from the UBI frame",
+   "The harder question"
+  ]
+ },
+ {
+  "slug": "gdp-terrible-measure",
+  "title": "GDP Is a Terrible Measure of Progress",
+  "description": "We have been steering the economy by staring at the wrong dashboard for sixty years.",
+  "date": "2026-01-21",
+  "image": "/images/blog/gdp-terrible-measure.webp",
+  "tags": [
+   "economics",
+   "policy",
+   "alternatives"
+  ],
+  "stage": "budding",
+  "words": 1255,
+  "min": 6,
+  "heads": [
+   "What gets counted",
+   "The man who warned us",
+   "The inventory of omissions",
+   "Alternatives that already exist",
+   "Why the wrong number persists",
+   "The compass problem"
+  ]
+ },
+ {
+  "slug": "rent-seeking-eating-everything",
+  "title": "Rent-Seeking Is Eating Everything",
+  "description": "Most wealth in America is not created but extracted, and the economy is increasingly about controlling gates rather than building roads.",
+  "date": "2026-01-20",
+  "image": "/images/blog/rent-seeking-eating-everything.webp",
+  "tags": [
+   "economics",
+   "policy",
+   "capitalism"
+  ],
+  "stage": "budding",
+  "words": 1379,
+  "min": 7,
+  "heads": [
+   "You're paying tolls on roads you already built",
+   "The housing racket",
+   "The insulin example",
+   "Monopoly power everywhere",
+   "What rent-seeking does to an economy",
+   "What would change"
+  ]
+ },
+ {
+  "slug": "effort-without-striving",
+  "title": "Effort Without Striving",
+  "description": "Working hard and trying hard look identical from the outside, and only one of them burns you out.",
+  "date": "2026-01-19",
+  "image": "/images/blog/effort-without-striving.webp",
+  "tags": [
+   "philosophy",
+   "work",
+   "taoism"
+  ],
+  "series": "Effortless Action",
+  "seriesOrder": 3,
+  "stage": "seedling",
+  "words": 1743,
+  "min": 9,
+  "heads": [
+   "The two kinds of hard",
+   "What striving actually means",
+   "The burnout paradox",
+   "The marathon runner's secret",
+   "Flow state versus grind state",
+   "The muscle tension analogy",
+   "Why we strive instead of work",
+   "The craftswoman's approach",
+   "The productivity trap redux",
+   "Recognizing the difference",
+   "The permission problem",
+   "What effort without striving looks like",
+   "The sustainable pace",
+   "The long game",
+   "Trust the process (for real this time)",
+   "The practice of letting go",
+   "The irony of trying less",
+   "Building instead of burning"
+  ]
+ },
+ {
+  "slug": "self-made-billionaire-myth",
+  "title": "Nobody Is Self-Made",
+  "description": "The self-made billionaire is a myth that serves a political function, and it is time to retire it.",
+  "date": "2026-01-18",
+  "image": "/images/blog/self-made-billionaire-myth.webp",
+  "tags": [
+   "economics",
+   "politics",
+   "culture"
+  ],
+  "stage": "budding",
+  "words": 1316,
+  "min": 7,
+  "heads": [
+   "The founding myth",
+   "The garage was never the whole story",
+   "The infrastructure beneath the individual",
+   "Luck is a dirty word",
+   "The political function",
+   "What honesty looks like"
+  ]
+ },
+ {
+  "slug": "local-food-not-elitist",
+  "title": "Local Food Isn't Elitist",
+  "description": "Local food looks expensive because industrial food is artificially cheap, and somebody is paying the hidden costs.",
+  "date": "2026-01-17",
+  "image": "/images/blog/local-food-not-elitist.webp",
+  "tags": [
+   "economics",
+   "environment",
+   "community"
+  ],
+  "stage": "budding",
+  "words": 1326,
+  "min": 7,
+  "heads": [
+   "The wrong question",
+   "The subsidy machine",
+   "The hidden bill",
+   "Food deserts are a policy choice",
+   "True cost accounting",
+   "What this is actually about"
+  ]
+ },
+ {
+  "slug": "loneliness-epidemic-structural",
+  "title": "The Loneliness Epidemic Is Structural",
+  "description": "Loneliness isn't a personal failing. It's what happens when you design cities for cars instead of people.",
+  "date": "2026-01-16",
+  "image": "/images/blog/loneliness-epidemic-structural.webp",
+  "tags": [
+   "psychology",
+   "community"
+  ],
+  "series": "Cities and Belonging",
+  "seriesOrder": 4,
+  "stage": "budding",
+  "words": 1253,
+  "min": 6,
+  "heads": [
+   "You're not bad at friendship",
+   "The infrastructure of encounter",
+   "Cars replaced conversation",
+   "The defunding of public life",
+   "The digital misdirection",
+   "What would actually help",
+   "It's the concrete, not the character"
+  ]
+ },
+ {
+  "slug": "sports-last-public-ritual",
+  "title": "Sports Are the Last Public Ritual",
+  "description": "In a secular, atomized society, stadiums are one of the few places where strangers still cry together without irony.",
+  "date": "2026-01-15",
+  "image": "/images/blog/sports-last-public-ritual.webp",
+  "tags": [
+   "culture",
+   "community"
+  ],
+  "stage": "budding",
+  "words": 1194,
+  "min": 6,
+  "heads": [
+   "Sixty thousand people feeling the same thing",
+   "The collective effervescence problem",
+   "More than a game",
+   "The tailgate as secular communion",
+   "The dark side is real",
+   "What we lost",
+   "The question nobody asks"
+  ]
+ },
+ {
+  "slug": "death-of-third-places",
+  "title": "Where Did Everybody Go?",
+  "description": "Third places are disappearing because we priced out the conditions that made community happen for free.",
+  "date": "2026-01-14",
+  "image": "/images/blog/death-of-third-places.webp",
+  "tags": [
+   "urban",
+   "community",
+   "economics"
+  ],
+  "series": "Cities and Belonging",
+  "seriesOrder": 3,
+  "stage": "budding",
+  "words": 1391,
+  "min": 7,
+  "heads": [
+   "The empty stool",
+   "The third place",
+   "The economics of hanging out",
+   "Parks without people",
+   "The subscription model of socializing",
+   "The algorithm filled the vacuum",
+   "What gets built instead",
+   "The fix is the space"
+  ]
+ },
+ {
+  "slug": "stopped-repairing-things",
+  "title": "Why We Stopped Repairing Things",
+  "description": "Your grandparents repaired everything. You throw everything away. This isn't a generational virtue difference.",
+  "date": "2026-01-13",
+  "image": "/images/blog/stopped-repairing-things.webp",
+  "tags": [
+   "economics",
+   "culture",
+   "environment",
+   "design"
+  ],
+  "series": "Repair",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1414,
+  "min": 7,
+  "heads": [
+   "The toaster that lasted thirty years",
+   "The cartel that started it",
+   "The labor-manufacturing flip",
+   "The knowledge we lost",
+   "6.9 million tons",
+   "Kintsugi and the alternative",
+   "The right to repair",
+   "What it tells us"
+  ]
+ },
+ {
+  "slug": "surrender-is-not-giving-up",
+  "title": "Surrender Is Not Giving Up",
+  "description": "Surrender and defeat get treated as the same word, and the confusion costs you the one move that actually works under pressure.",
+  "date": "2026-01-12",
+  "image": "/images/blog/surrender-is-not-giving-up.webp",
+  "tags": [
+   "philosophy"
+  ],
+  "series": "Effortless Action",
+  "seriesOrder": 5,
+  "stage": "budding",
+  "words": 1296,
+  "min": 6,
+  "heads": [
+   "The problem with the word",
+   "What surrender actually means",
+   "Why attachment to outcomes destroys performance",
+   "The discipline paradox",
+   "What this looks like in practice",
+   "The Stoic framework",
+   "When surrender feels like defeat",
+   "The freedom in acceptance",
+   "What surrender doesn't mean",
+   "The practice",
+   "Why this matters now"
+  ]
+ },
+ {
+  "slug": "suburbs-are-ponzi-scheme",
+  "title": "Suburbs Are a Ponzi Scheme",
+  "description": "Most American suburbs cannot pay for their own infrastructure. The math has never worked. We just kept building anyway.",
+  "date": "2026-01-11",
+  "image": "/images/blog/suburbs-are-ponzi-scheme.webp",
+  "tags": [
+   "urban",
+   "economics",
+   "housing"
+  ],
+  "series": "Cities and Belonging",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1441,
+  "min": 7,
+  "heads": [
+   "The development that doesn't pay for itself",
+   "The Strong Towns math",
+   "Lafayette's confession",
+   "How the scam works",
+   "The growth trap",
+   "Density is the math that works",
+   "Who pays",
+   "The reckoning"
+  ]
+ },
+ {
+  "slug": "zorhan-mamdani-politics",
+  "title": "How Socialists Won New York",
+  "description": "How a DSA assemblyman beat Andrew Cuomo with 50,000 volunteers and no corporate money, and what it means for American politics.",
+  "date": "2026-01-10",
+  "image": "/images/blog/zorhan-mamdani-politics.webp",
+  "tags": [
+   "politics",
+   "organizing"
+  ],
+  "stage": "budding",
+  "words": 2704,
+  "min": 14,
+  "heads": [
+   "From Kampala to Queens: a three-continent biography",
+   "The 2020 upset: 346 votes changed everything",
+   "Legislative record: three bills and one hunger strike",
+   "The 2025 mayoral victory: 50,000 volunteers vs. $17.5 million",
+   "The platform: what socialist governance looks like",
+   "The DSA model: dirty break and dual accountability",
+   "The 2024 federal defeats and the pivot to local power",
+   "NYC's housing crisis: the material basis for socialist politics",
+   "The Israel/Gaza controversy: both attacks and mobilization",
+   "Governing challenges: can socialists deliver?",
+   "What the Mamdani model actually demonstrates",
+   "The test begins now"
+  ]
+ },
+ {
+  "slug": "investing-in-monero",
+  "date": "2026-01-09",
+  "title": "Monero in 2026: Technical Advances Meet Regulatory Headwinds",
+  "description": "Monero's cryptography keeps getting stronger while exchanges keep delisting it. Where that leaves an investor in 2026.",
+  "image": "/images/blog/investing-in-monero.webp",
+  "tags": [
+   "economics",
+   "technology"
+  ],
+  "stage": "budding",
+  "words": 1925,
+  "min": 10,
+  "heads": [
+   "The current landscape",
+   "Technical innovation: FCMP++ and beyond",
+   "Regulatory tsunami",
+   "Competition: the privacy coin landscape",
+   "Academic research: what can actually be traced?",
+   "Community and development",
+   "Regional adoption shifts",
+   "Risk assessment",
+   "Investment thesis: then and now",
+   "Legitimate use cases",
+   "Conclusion"
+  ]
+ },
+ {
+  "slug": "taoist-case-against-hustle-culture",
+  "title": "The Taoist Case Against Hustle Culture",
+  "description": "Hustle culture treats more force as more results, and a 2,500-year-old text already explained why that breaks.",
+  "date": "2026-01-05",
+  "image": "/images/blog/taoist-case-against-hustle-culture.webp",
+  "tags": [
+   "philosophy",
+   "taoism"
+  ],
+  "series": "Effortless Action",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1663,
+  "min": 8,
+  "heads": [
+   "The grind never stops (until you do)",
+   "Wu wei: the art of not forcing",
+   "The hustle culture delusion",
+   "What forcing actually costs",
+   "The water metaphor",
+   "When effort becomes counterproductive",
+   "The timing problem",
+   "The paradox of trying too hard",
+   "What non-forcing looks like",
+   "The competitive advantage",
+   "The burnout epidemic",
+   "What changes when you stop forcing",
+   "The cultural resistance",
+   "The middle path",
+   "The choice"
+  ]
+ },
+ {
+  "slug": "flow-states-not-achievements",
+  "title": "Flow States Are Not Achievements",
+  "description": "You can't grind your way into flow, and the harder you try to manufacture it the further off it gets.",
+  "date": "2025-12-29",
+  "image": "/images/blog/flow-states-not-achievements.webp",
+  "tags": [
+   "philosophy",
+   "psychology",
+   "productivity"
+  ],
+  "series": "Effortless Action",
+  "seriesOrder": 4,
+  "stage": "seedling",
+  "words": 1836,
+  "min": 9,
+  "heads": [
+   "The productivity industrial complex discovers flow",
+   "What flow actually is",
+   "The trying-too-hard problem",
+   "Flow as status symbol",
+   "The conditions vs. the control",
+   "The paradox of monitoring",
+   "What actually enables flow",
+   "The skill acquisition trap",
+   "Flow in the wild",
+   "The commodification problem",
+   "The irony of optimizing flow",
+   "What flow actually indicates",
+   "The alternative approach",
+   "The cultural moment",
+   "What actually matters",
+   "The bottom line"
+  ]
+ },
+ {
+  "slug": "ice-kills-americans",
+  "title": "ICE Kills Americans",
+  "description": "US citizens have been killed and deported by immigration enforcement. The machine doesn't care about papers.",
+  "date": "2025-12-22",
+  "image": "/images/blog/ice-kills-americans.webp",
+  "tags": [
+   "politics",
+   "immigration",
+   "united-states"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 5,
+  "stage": "seedling",
+  "words": 1180,
+  "min": 6,
+  "heads": [
+   "The machine eats its own",
+   "How it happens",
+   "The bureaucratic grinder",
+   "You can't lawyer your way out",
+   "The statistical reality",
+   "Why this keeps happening",
+   "The expansion problem",
+   "There is no safety"
+  ]
+ },
+ {
+  "slug": "bureaucratic-violence",
+  "title": "Bureaucratic Violence",
+  "description": "How 'just following protocol' diffuses responsibility until atrocities happen with nobody to blame.",
+  "date": "2025-12-15",
+  "image": "/images/blog/bureaucratic-violence.webp",
+  "tags": [
+   "politics",
+   "institutions"
+  ],
+  "stage": "seedling",
+  "words": 1647,
+  "min": 8,
+  "heads": [
+   "The hands are clean",
+   "The diffusion of responsibility",
+   "Protocol as shield",
+   "Metrics over humanity",
+   "The performative cruelty",
+   "The language games",
+   "Nobody to sue, nobody to punish",
+   "The expansion machine",
+   "The complicity problem",
+   "The irreformability",
+   "Living inside the machine"
+  ]
+ },
+ {
+  "slug": "due-process-already-dead",
+  "title": "Due Process Is Already Dead",
+  "description": "Immigration enforcement already operates outside constitutional norms, and the exceptions it pioneered are spreading into the rest of the legal system.",
+  "date": "2025-12-08",
+  "image": "/images/blog/due-process-already-dead.webp",
+  "tags": [
+   "politics"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 6,
+  "stage": "budding",
+  "words": 1896,
+  "min": 9,
+  "heads": [
+   "The exception swallows the rule",
+   "The border exception",
+   "The citizen loophole",
+   "Immigration courts aren't courts",
+   "The speed problem",
+   "The expansion into criminal law",
+   "The national security exception",
+   "The class dimension",
+   "The normalization cycle",
+   "The slippery slope isn't a fallacy",
+   "Who needs a coup?",
+   "The Constitution is conditional",
+   "There's no going back",
+   "The question isn't whether, it's who"
+  ]
+ },
+ {
+  "slug": "deportation-machine-no-off-switch",
+  "title": "The Deportation Machine Has No Off Switch",
+  "description": "Once built, enforcement systems don't stay confined to their original targets. Institutional momentum keeps the machine running.",
+  "date": "2025-12-01",
+  "image": "/images/blog/deportation-machine-no-off-switch.webp",
+  "tags": [
+   "politics",
+   "immigration",
+   "institutions",
+   "united-states"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 4,
+  "stage": "seedling",
+  "words": 1134,
+  "min": 6,
+  "heads": [
+   "The problem with building machines",
+   "Mission creep isn't a bug",
+   "The ratchet only turns one way",
+   "Numbers over people",
+   "The private prison problem",
+   "Automation makes it worse",
+   "The liberal's dilemma",
+   "What reform can't fix",
+   "The only off switch"
+  ]
+ },
+ {
+  "slug": "cruelty-as-policy",
+  "title": "Cruelty As Policy",
+  "description": "Some policies hurt people on purpose, and the architects say so out loud when they think it polls well.",
+  "date": "2025-11-24",
+  "image": "/images/blog/cruelty-as-policy.webp",
+  "tags": [
+   "politics",
+   "policy",
+   "institutions",
+   "united-states"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 2,
+  "stage": "seedling",
+  "words": 1426,
+  "min": 7,
+  "heads": [
+   "The quiet part out loud",
+   "Deterrence theater",
+   "Separated families and designed trauma",
+   "The deterrence paradox",
+   "When efficiency means cruelty",
+   "The moral hazard argument",
+   "Plausible deniability and designed neglect",
+   "The point is punishment",
+   "When they tell you who they are",
+   "What humane policy would look like",
+   "The cruelty is the message"
+  ]
+ },
+ {
+  "slug": "why-reform-fails",
+  "title": "Why Reform Fails",
+  "description": "You can't vote your way out of structural violence. The system is working as designed. A critique of reformism without nihilism.",
+  "date": "2025-11-17",
+  "image": "/images/blog/why-reform-fails.webp",
+  "tags": [
+   "politics",
+   "organizing"
+  ],
+  "series": "The Carceral State",
+  "seriesOrder": 7,
+  "stage": "budding",
+  "words": 1751,
+  "min": 9,
+  "heads": [
+   "The reform trap",
+   "What gets called reform",
+   "The ratchet effect",
+   "The expertise trap",
+   "Electoral politics and structural limits",
+   "The incrementalism myth",
+   "Co-option and incorporation",
+   "Why \"It's Working As Designed\" matters",
+   "What doesn't work",
+   "The organizing alternative",
+   "The horizon problem",
+   "Building alternatives",
+   "The long game",
+   "What success looks like",
+   "The choice"
+  ]
+ },
+ {
+  "slug": "university-credentialing-machine",
+  "title": "The University Is a Credentialing Machine",
+  "description": "Higher education stopped being about knowledge long ago. It's a sorting mechanism for employers, and the content is incidental to the credential.",
+  "date": "2025-11-10",
+  "image": "/images/blog/university-credentialing-machine.webp",
+  "tags": [
+   "education",
+   "institutions",
+   "economics"
+  ],
+  "stage": "budding",
+  "words": 1072,
+  "min": 5,
+  "heads": [
+   "The quiet transformation",
+   "The signaling model",
+   "The content problem",
+   "The inflation spiral",
+   "The real curriculum",
+   "Who benefits",
+   "The alternative that isn't",
+   "What now"
+  ]
+ },
+ {
+  "slug": "expertise-social-relation",
+  "title": "Expertise Is a Social Relation",
+  "description": "Someone can know something true and still not count as an expert. Expertise is competence plus recognition, and recognition is political.",
+  "date": "2025-11-03",
+  "image": "/images/blog/expertise-social-relation.webp",
+  "tags": [
+   "institutions"
+  ],
+  "stage": "budding",
+  "words": 1206,
+  "min": 6,
+  "heads": [
+   "The recognition problem",
+   "How recognition works",
+   "The gatekeeping function",
+   "The credentialing pipeline",
+   "Knowledge without recognition",
+   "The politics of legitimate knowledge",
+   "What follows",
+   "Living with it"
+  ]
+ },
+ {
+  "slug": "science-studies-for-science-lovers",
+  "title": "Science Studies for People Who Like Science",
+  "description": "The social construction of scientific facts doesn't make them less real. It makes the work that produced them more interesting.",
+  "date": "2025-10-27",
+  "image": "/images/blog/science-studies-for-science-lovers.webp",
+  "tags": [
+   "philosophy"
+  ],
+  "stage": "budding",
+  "words": 1281,
+  "min": 6,
+  "heads": [
+   "The misunderstanding",
+   "What social construction actually means",
+   "The laboratory as social space",
+   "How facts get made",
+   "The messiness",
+   "Scientific controversy",
+   "What's gained",
+   "The political dimension",
+   "For the scientists"
+  ]
+ },
+ {
+  "slug": "platform-feudalism",
+  "title": "Platform Feudalism",
+  "description": "You don't own your digital life; you rent it from lords who can evict you at will, and that's a description of digital property relations rather than a metaphor.",
+  "date": "2025-10-20",
+  "image": "/images/blog/platform-feudalism.webp",
+  "tags": [
+   "technology"
+  ],
+  "stage": "seedling",
+  "words": 1209,
+  "min": 6,
+  "heads": [
+   "The illusion of ownership",
+   "Peasants on digital land",
+   "The structure of digital property",
+   "The eviction process",
+   "The rent extraction",
+   "The pretense of choice",
+   "Beyond individual solutions",
+   "The stakes"
+  ]
+ },
+ {
+  "slug": "myth-of-neutral-tool",
+  "title": "The Myth of the Neutral Tool",
+  "description": "Technology embeds politics, and the design is the argument. No tool is a mere instrument; every one shapes what's possible and what's thinkable.",
+  "date": "2025-10-13",
+  "image": "/images/blog/myth-of-neutral-tool.webp",
+  "tags": [
+   "technology",
+   "philosophy",
+   "politics",
+   "design"
+  ],
+  "stage": "seedling",
+  "words": 1157,
+  "min": 6,
+  "heads": [
+   "The comfortable lie",
+   "The politics of design",
+   "Algorithms as ideology",
+   "The designer's intentions don't matter",
+   "Resistance through design",
+   "The question of alternatives",
+   "The stakes of clarity"
+  ]
+ },
+ {
+  "slug": "self-hosting-is-political",
+  "title": "Self-Hosting Is Political",
+  "description": "Running your own infrastructure is a small assertion of autonomy against platforms built to make autonomy impossible.",
+  "date": "2025-10-06",
+  "image": "/images/blog/self-hosting-is-political.webp",
+  "tags": [
+   "technology",
+   "politics"
+  ],
+  "stage": "budding",
+  "words": 1270,
+  "min": 6,
+  "heads": [
+   "Beyond the hobby",
+   "The material basis of digital freedom",
+   "Why platforms don't want this",
+   "The knowledge gap as control mechanism",
+   "Self-hosting as resistance",
+   "The collective dimension",
+   "The politics made explicit",
+   "The path forward"
+  ]
+ },
+ {
+  "slug": "cooperatives-actually-work",
+  "title": "Cooperatives Actually Work",
+  "description": "Worker-owned businesses survive longer, pay better, and don't require exploitation. The barriers are political, not economic.",
+  "date": "2025-09-29",
+  "image": "/images/blog/cooperatives-actually-work.webp",
+  "tags": [
+   "economics",
+   "labor",
+   "alternatives"
+  ],
+  "series": "Labor and Organizing",
+  "seriesOrder": 5,
+  "stage": "budding",
+  "words": 1189,
+  "min": 6,
+  "heads": [
+   "The numbers don't lie",
+   "The efficiency myth",
+   "The capital problem",
+   "Why the resistance?",
+   "The labor problem that isn't",
+   "Scaling isn't the problem",
+   "What would it take?",
+   "The actual alternative"
+  ]
+ },
+ {
+  "slug": "mutual-aid-isnt-charity",
+  "title": "Mutual Aid Isn't Charity",
+  "description": "Charity flows downward and keeps hierarchy intact; mutual aid flows sideways and builds power instead.",
+  "date": "2025-09-22",
+  "image": "/images/blog/mutual-aid-isnt-charity.webp",
+  "tags": [
+   "organizing",
+   "politics"
+  ],
+  "stage": "budding",
+  "words": 1556,
+  "min": 8,
+  "heads": [
+   "The confusion is intentional",
+   "The logic of charity",
+   "The logic of mutual aid",
+   "Why this matters politically",
+   "The professionalization problem",
+   "What actual mutual aid looks like",
+   "The solidarity economy",
+   "Against radical chic",
+   "The practice"
+  ]
+ },
+ {
+  "slug": "commons-never-left",
+  "title": "The Commons Never Left",
+  "description": "Common-pool resources exist everywhere. We just stopped seeing them. The tragedy of the commons is a myth that served enclosure.",
+  "date": "2025-09-15",
+  "image": "/images/blog/commons-never-left.webp",
+  "tags": [
+   "economics",
+   "alternatives"
+  ],
+  "stage": "budding",
+  "words": 1527,
+  "min": 8,
+  "heads": [
+   "A convenient myth",
+   "What commons actually were",
+   "Enclosure wasn't progress",
+   "The commons that remain",
+   "Why we stopped seeing them",
+   "The new enclosures",
+   "Reclaiming and defending",
+   "Beyond the binary"
+  ]
+ },
+ {
+  "slug": "climate-change-labor-issue",
+  "title": "Climate Change Is a Labor Issue",
+  "description": "The workers who extract, transport, and burn fossil fuels are the same ones who'll build what comes next. Climate transition requires labor organizing.",
+  "date": "2025-09-08",
+  "image": "/images/blog/climate-change-labor-issue.webp",
+  "tags": [
+   "climate",
+   "labor",
+   "politics",
+   "environment"
+  ],
+  "series": "Labor and Organizing",
+  "seriesOrder": 4,
+  "stage": "seedling",
+  "words": 996,
+  "min": 5,
+  "heads": [
+   "The pipeline workers aren't your enemy",
+   "Skills transfer isn't automatic",
+   "The political failure",
+   "What labor organizing actually offers",
+   "The green jobs myth (and how to make it real)",
+   "Beyond job training",
+   "The path forward"
+  ]
+ },
+ {
+  "slug": "degrowth-isnt-primitivism",
+  "title": "Degrowth Isn't Primitivism",
+  "description": "You can have modern medicine and less stuff. Degrowth targets material throughput, not quality of life.",
+  "date": "2025-09-01",
+  "image": "/images/blog/degrowth-isnt-primitivism.webp",
+  "tags": [
+   "economics",
+   "environment"
+  ],
+  "stage": "budding",
+  "words": 1268,
+  "min": 6,
+  "heads": [
+   "The strawman that won't die",
+   "What degrowth actually targets",
+   "The conflation problem",
+   "The GDP fetish",
+   "Technology isn't the problem",
+   "What degrowth societies actually look like",
+   "The growth requirement myth",
+   "The actually difficult questions"
+  ]
+ },
+ {
+  "slug": "problem-with-green-capitalism",
+  "title": "The Problem With Green Capitalism",
+  "description": "You can't consume your way to sustainability, and the market that built the crisis won't be the thing that ends it.",
+  "date": "2025-08-25",
+  "image": "/images/blog/problem-with-green-capitalism.webp",
+  "tags": [
+   "climate",
+   "capitalism",
+   "environment",
+   "economics"
+  ],
+  "stage": "seedling",
+  "words": 1265,
+  "min": 6,
+  "heads": [
+   "The comfortable lie",
+   "The consumption trap",
+   "Market incentives vs. ecological limits",
+   "The carbon offset delusion",
+   "The efficiency paradox",
+   "What markets can't do",
+   "The political function of green capitalism",
+   "Beyond markets"
+  ]
+ },
+ {
+  "slug": "journalism-dead-long-live-journalism",
+  "title": "Journalism Is Dead, Long Live Journalism",
+  "description": "The business model that paid for newspapers collapsed, but the practice of reporting is harder to kill than the institution that housed it.",
+  "date": "2025-08-18",
+  "image": "/images/blog/journalism-dead-long-live-journalism.webp",
+  "tags": [
+   "institutions"
+  ],
+  "stage": "seedling",
+  "words": 1086,
+  "min": 5,
+  "heads": [
+   "The obituary everyone saw coming",
+   "What the industry actually was",
+   "The myth of objectivity",
+   "Where journalism lives now",
+   "The access problem",
+   "What actually matters",
+   "Long live journalism"
+  ]
+ },
+ {
+  "slug": "algorithmic-culture",
+  "title": "Algorithmic Culture",
+  "description": "You don't choose what you see anymore; systems optimizing for engagement choose for you, and culture is bending to fit.",
+  "date": "2025-08-11",
+  "image": "/images/blog/algorithmic-culture.webp",
+  "tags": [
+   "culture",
+   "technology"
+  ],
+  "stage": "seedling",
+  "words": 1257,
+  "min": 6,
+  "heads": [
+   "You didn't pick this",
+   "The selection pressure",
+   "The optimization target",
+   "Homogenization",
+   "The feedback loop",
+   "Who benefits?",
+   "The attention market",
+   "Alternatives are possible",
+   "Living in the machine"
+  ]
+ },
+ {
+  "slug": "feed-is-the-problem",
+  "title": "The Feed Is the Problem",
+  "description": "Infinite scroll isn't a feature. It's an extraction mechanism. The feed format itself, not just the content, is designed against human flourishing.",
+  "date": "2025-08-04",
+  "image": "/images/blog/feed-is-the-problem.webp",
+  "tags": [
+   "attention",
+   "design",
+   "technology"
+  ],
+  "series": "The Attention Economy",
+  "seriesOrder": 2,
+  "stage": "seedling",
+  "words": 1387,
+  "min": 7,
+  "heads": [
+   "The format, not the content",
+   "How the feed works",
+   "The slot machine comparison isn't metaphor",
+   "What the feed takes",
+   "The designed difficulty of stopping",
+   "What we lost",
+   "The social layer",
+   "Can the feed be fixed?",
+   "Alternatives exist",
+   "The choice"
+  ]
+ },
+ {
+  "slug": "why-your-city-is-expensive",
+  "title": "Why Your City Is Expensive",
+  "description": "Housing costs aren't natural market outcomes. They're policy choices defended by people who benefit from artificial scarcity.",
+  "date": "2025-07-28",
+  "image": "/images/blog/why-your-city-is-expensive.webp",
+  "tags": [
+   "housing",
+   "urban",
+   "economics",
+   "policy"
+  ],
+  "series": "Cities and Belonging",
+  "seriesOrder": 2,
+  "stage": "budding",
+  "words": 1064,
+  "min": 5,
+  "heads": [
+   "The price tag on your life",
+   "The zoning scam",
+   "Who benefits",
+   "The NIMBY coalition",
+   "The consequences",
+   "The solutions nobody wants",
+   "It's a choice"
+  ]
+ },
+ {
+  "slug": "rural-america-isnt-what-you-think",
+  "title": "Rural America Isn't What You Think",
+  "description": "The countryside isn't monolithically conservative. It's complicated, abandoned, and organizing in ways that defy stereotypes.",
+  "date": "2025-07-21",
+  "image": "/images/blog/rural-america-isnt-what-you-think.webp",
+  "tags": [
+   "politics",
+   "geography"
+  ],
+  "stage": "budding",
+  "words": 990,
+  "min": 5,
+  "heads": [
+   "Beyond the stereotypes",
+   "The abandonment",
+   "The political complexity",
+   "What rural actually means",
+   "The organizing",
+   "The urban gaze",
+   "The land question",
+   "Beyond the binary"
+  ]
+ },
+ {
+  "slug": "bioregionalism-thinking-like-watershed",
+  "title": "Bioregionalism: Thinking Like a Watershed",
+  "description": "Political boundaries are arbitrary. Ecological ones aren't. What organizing politics around natural systems actually means.",
+  "date": "2025-07-14",
+  "image": "/images/blog/bioregionalism-thinking-like-watershed.webp",
+  "tags": [
+   "geography",
+   "politics"
+  ],
+  "stage": "seedling",
+  "words": 1250,
+  "min": 6,
+  "heads": [
+   "Arbitrary lines",
+   "What bioregionalism means",
+   "Thinking like a watershed",
+   "The political argument",
+   "The practical challenges",
+   "Place-based identity",
+   "Beyond nation-states",
+   "The vision"
+  ]
+ },
+ {
+  "slug": "secular-society-isnt",
+  "title": "Secular Society Isn't",
+  "description": "We replaced church with other rituals. They're just less honest about what they are.",
+  "date": "2025-07-07",
+  "image": "/images/blog/secular-society-isnt.webp",
+  "tags": [
+   "religion",
+   "culture",
+   "philosophy"
+  ],
+  "stage": "seedling",
+  "words": 1268,
+  "min": 6,
+  "heads": [
+   "The myth of disenchantment",
+   "Sacred objects everywhere",
+   "The cathedral has many rooms",
+   "The structure of the sacred",
+   "The priests are real",
+   "Heresy and blasphemy live on",
+   "The virtue of honesty",
+   "What follows"
+  ]
+ },
+ {
+  "slug": "liberation-theology-was-right",
+  "title": "Liberation Theology Was Right",
+  "description": "The radical tradition within Christianity that sided with the poor. What happens when religion takes material conditions seriously.",
+  "date": "2025-06-30",
+  "image": "/images/blog/liberation-theology-was-right.webp",
+  "tags": [
+   "religion",
+   "politics"
+  ],
+  "stage": "seedling",
+  "words": 1261,
+  "min": 6,
+  "heads": [
+   "The dangerous memory",
+   "Reading from below",
+   "The critique that won't die",
+   "The scandal of particularity",
+   "Praxis over theory",
+   "Why it matters now",
+   "The question religion can't escape",
+   "What was right"
+  ]
+ },
+ {
+  "slug": "meaning-isnt-optional",
+  "title": "Meaning Isn't Optional",
+  "description": "Humans require narrative. The question isn't whether you have a mythology, but which one.",
+  "date": "2025-06-23",
+  "image": "/images/blog/meaning-isnt-optional.webp",
+  "tags": [
+   "philosophy",
+   "religion",
+   "psychology"
+  ],
+  "stage": "seedling",
+  "words": 1454,
+  "min": 7,
+  "heads": [
+   "The illusion of neutrality",
+   "The meaning-seeking animal",
+   "The vacuum gets filled",
+   "The psychological research",
+   "Which mythology?",
+   "The failure of secular substitutes",
+   "Building meaning consciously",
+   "The return to practice",
+   "The stakes"
+  ]
+ },
+ {
+  "slug": "actual-reformation",
+  "title": "Actual Reformation",
+  "description": "A look at what we as individuals must do to reform instead of more grandiose gestures that would only cause short-term fixes like electing a new president for example.",
+  "date": "2025-06-21",
+  "image": "/images/blog/actual-reformation.webp",
+  "tags": [
+   "politics",
+   "philosophy"
+  ],
+  "stage": "evergreen",
+  "words": 3195,
+  "min": 16,
+  "heads": [
+   "The limits of top-down change",
+   "Why electoral politics alone falls short",
+   "What actually creates change: a more nuanced history",
+   "Personal reformation: where to start",
+   "Collective reformation: building power that counts",
+   "Sustaining the work: avoiding burnout",
+   "The electoral question: when and how to engage",
+   "The hard truth",
+   "Conclusion",
+   "Sources and further reading"
+  ]
+ },
+ {
+  "slug": "strikes-work",
+  "title": "Strikes Work",
+  "description": "Withholding labor is the most effective leverage workers have, which is exactly why so much effort goes into making strikes feel impossible.",
+  "date": "2025-06-16",
+  "image": "/images/blog/strikes-work.webp",
+  "tags": [
+   "labor",
+   "organizing",
+   "economics"
+  ],
+  "series": "Labor and Organizing",
+  "seriesOrder": 2,
+  "stage": "seedling",
+  "words": 1182,
+  "min": 6,
+  "heads": [
+   "The question answers itself",
+   "The basic math",
+   "Why you think strikes don't work",
+   "The mechanics of a strike",
+   "Historical clarity",
+   "The modern resurgence",
+   "Harder to organize is not the same as doesn't work",
+   "The path forward"
+  ]
+ },
+ {
+  "slug": "your-workplace-could-be-organized",
+  "title": "Your Workplace Could Be Organized",
+  "description": "What a union drive actually looks like, which is less dramatic and more possible than the picket-line version in your head.",
+  "date": "2025-06-09",
+  "image": "/images/blog/your-workplace-could-be-organized.webp",
+  "tags": [
+   "labor",
+   "organizing",
+   "work"
+  ],
+  "series": "Labor and Organizing",
+  "seriesOrder": 3,
+  "stage": "budding",
+  "words": 1372,
+  "min": 7,
+  "heads": [
+   "Mostly it's talking to people",
+   "What organizing actually looks like",
+   "The committee",
+   "The slow build",
+   "What management does",
+   "The vote",
+   "Why it's possible",
+   "The fear",
+   "So"
+  ]
+ },
+ {
+  "slug": "gig-economy-old-exploitation",
+  "title": "The Gig Economy Is Just Old Exploitation",
+  "description": "Uber didn't invent precarity. It rebranded it. Piece-work with an app, dressed up as innovation.",
+  "date": "2025-06-02",
+  "image": "/images/blog/gig-economy-old-exploitation.webp",
+  "tags": [
+   "labor",
+   "economics"
+  ],
+  "series": "Labor and Organizing",
+  "seriesOrder": 1,
+  "stage": "seedling",
+  "words": 1166,
+  "min": 6,
+  "heads": [
+   "Innovation in marketing only",
+   "The piece-work parallel",
+   "The \"independent contractor\" fiction",
+   "The flexibility myth",
+   "Who benefits",
+   "The app is a distraction",
+   "The regulatory response",
+   "What's actually new",
+   "The path forward"
+  ]
+ },
+ {
+  "slug": "against-productivity-time",
+  "title": "Against Productivity Time",
+  "description": "Clock-discipline is a three-hundred-year-old invention that we now mistake for a law of nature.",
+  "date": "2025-05-26",
+  "image": "/images/blog/against-productivity-time.webp",
+  "tags": [
+   "productivity",
+   "philosophy",
+   "work"
+  ],
+  "stage": "seedling",
+  "words": 1015,
+  "min": 5,
+  "heads": [
+   "The clock is a weapon",
+   "How we got here",
+   "The tyranny nobody questions",
+   "What gets lost",
+   "Other ways exist",
+   "The productivity paradox",
+   "Who benefits?",
+   "Toward a different relationship",
+   "The real question"
+  ]
+ },
+ {
+  "slug": "seasonal-living-isnt-nostalgia",
+  "title": "Seasonal Living Isn't Nostalgia",
+  "description": "Your body knows what season it is. Industrial society pretends it doesn't matter. It does.",
+  "date": "2025-05-19",
+  "image": "/images/blog/seasonal-living-isnt-nostalgia.webp",
+  "tags": [
+   "environment",
+   "culture"
+  ],
+  "stage": "seedling",
+  "words": 1261,
+  "min": 6,
+  "heads": [
+   "Your body already knows",
+   "The industrial override",
+   "The exhaustion epidemic",
+   "What seasonal living actually means",
+   "The counter-arguments",
+   "The light problem",
+   "Against artificial consistency",
+   "The deeper issue",
+   "Practical steps",
+   "Not nostalgia"
+  ]
+ },
+ {
+  "slug": "code-playground-demo",
+  "title": "Code Walkthrough: React, CSS animations, and state management",
+  "description": "A few working examples for React components, CSS animations, and state, written to be copied and broken.",
+  "date": "2025-01-24",
+  "image": "/images/blog/code-playground-demo.webp",
+  "tags": [
+   "technology",
+   "design"
+  ],
+  "stage": "budding",
+  "words": 906,
+  "min": 5,
+  "heads": [
+   "React example: building a counter",
+   "CSS animation example",
+   "Interactive state management",
+   "Understanding React lifecycle with console logging",
+   "Wrapping up"
+  ]
+ },
+ {
+  "slug": "how-i-built-this-site",
+  "title": "How I Built This Site",
+  "description": "The architecture behind lscaturchio.xyz as I built it in January 2025, with notes on which parts have since been replaced.",
+  "date": "2025-01-19",
+  "updated": "2026-12-08",
+  "image": "/images/blog/how-i-built-this-site.webp",
+  "tags": [
+   "technology",
+   "AI",
+   "design"
+  ],
+  "stage": "budding",
+  "words": 2205,
+  "min": 11,
+  "heads": [
+   "Why I built this",
+   "Architecture overview",
+   "Key features & implementation",
+   "Your content here",
+   "Project structure",
+   "Lessons learned",
+   "Performance breakdown",
+   "Open source & transparency",
+   "Tech stack deep dive",
+   "Future improvements",
+   "Resources & credits",
+   "Conclusion"
+  ]
+ },
+ {
+  "slug": "fanged-noumena",
+  "title": "Nick Land: The Philosopher Who Became Explicitly Racist",
+  "description": "Nick Land went from calling for feminist guerrilla war to advocating 'hyper-racism,' and the innovations of his early work don't excuse what he became.",
+  "date": "2025-01-15",
+  "image": "/images/blog/fanged-noumena.webp",
+  "tags": [
+   "philosophy",
+   "technology"
+  ],
+  "stage": "evergreen",
+  "words": 3200,
+  "min": 16,
+  "heads": [
+   "The philosopher who \"didn't survive\" his own thought experiment",
+   "The CCRU never officially existed — and never officially ended",
+   "Deleuze stripped of vitalism, fused with Schopenhauer's death drive",
+   "Accelerationism: who coined it and what it actually means",
+   "Hyperstition: fictions that make themselves real",
+   "The Dark Enlightenment: Land's neo-reactionary turn",
+   "The arc from feminist guerrilla warfare to neo-reaction",
+   "Mark Fisher: from student to divergent intellectual heir",
+   "From jungle to Hyperdub: Land's musical afterlife",
+   "*Fanged Noumena*: the anthology that created a cult following",
+   "The documented record: what Land has actually written",
+   "The central tension, and where I come down",
+   "Timeline",
+   "Key concepts reference",
+   "Further reading"
+  ]
+ },
+ {
+  "slug": "art-technology",
+  "title": "When Machines Learned to See: A Century of Art and Technology in Conflict",
+  "description": "From the camera obscura controversy to AI lawsuits in 2025, each wave of technological disruption has forced artists to confront what is irreplaceably human about creative expression.",
+  "date": "2025-01-10",
+  "image": "/images/blog/art-technology.webp",
+  "tags": [
+   "technology",
+   "AI",
+   "history"
+  ],
+  "stage": "evergreen",
+  "words": 4036,
+  "min": 20,
+  "heads": [
+   "The \"painting is dead\" myth and what actually happened",
+   "The women who taught machines to dream",
+   "August 2022: the moment everything accelerated",
+   "The artists strike back: a legal reckoning",
+   "The $69 million JPG and the hangover that followed",
+   "David Hockney at 72, drawing on glass",
+   "Inside the immersive empire of teamLab",
+   "The man who makes buildings dream",
+   "Trevor Paglen: photographing what shouldn't exist",
+   "The aura problem: can digital art be authentic?",
+   "The democratization paradox: everyone can create, no one can rest",
+   "Where we stand in early 2026",
+   "The pattern holds — but faster",
+   "Key figures reference",
+   "Timeline"
+  ]
+ },
+ {
+  "slug": "building-rag-systems",
+  "title": "Building RAG Systems in Production",
+  "description": "Simple RAG fails in production. Notes on what actually fixed it: hybrid retrieval, reranking, contextual chunking, and measuring before adding anything.",
+  "date": "2025-01-10",
+  "image": "/images/blog/building-rag-systems.webp",
+  "tags": [
+   "AI"
+  ],
+  "series": "AI Engineering",
+  "seriesOrder": 1,
+  "stage": "evergreen",
+  "words": 1919,
+  "min": 10,
+  "heads": [
+   "Where RAG comes from",
+   "The embedding model decides your ceiling",
+   "Vector databases: pick by constraint, not by hype",
+   "Chunking is where retrieval quality actually lives",
+   "Rerank. Just rerank.",
+   "The architectures worth knowing",
+   "Evaluation, or: how you find out you're wrong",
+   "What the production systems actually do",
+   "Frameworks",
+   "Long context doesn't kill RAG, and agents don't replace it",
+   "What I'd actually do"
+  ]
+ },
+ {
+  "slug": "digital-minimalism-beyond-basics",
+  "title": "Digital Minimalism Beyond the Hype",
+  "description": "What the peer-reviewed evidence on intentional technology use actually supports, what it oversimplifies, and where it's still uncertain.",
+  "date": "2025-01-10",
+  "image": "/images/blog/digital-minimalism-beyond-basics.webp",
+  "tags": [
+   "attention",
+   "productivity"
+  ],
+  "series": "The Attention Economy",
+  "seriesOrder": 5,
+  "stage": "evergreen",
+  "words": 2680,
+  "min": 13,
+  "heads": [
+   "The attention economy: what research confirms",
+   "Screen time and mental health: the real numbers",
+   "Deep work: strong empirical foundation",
+   "Notifications: the evidence is clear",
+   "What actually works: evidence-based interventions",
+   "A framework based on evidence",
+   "What research doesn't support",
+   "Practical implementation",
+   "The honest case for intentional technology use",
+   "Key effect sizes reference",
+   "Sources"
+  ]
+ },
+ {
+  "slug": "future-of-work",
+  "title": "The Automation Apocalypse That Wasn't (And What's Actually Happening)",
+  "description": "Oxford predicted 47% of jobs at risk, and since then 16 million jobs were added; here is what the data on AI and automation actually shows.",
+  "date": "2025-01-10",
+  "image": "/images/blog/future-of-work.webp",
+  "tags": [
+   "policy"
+  ],
+  "series": "AI and Society",
+  "seriesOrder": 1,
+  "stage": "evergreen",
+  "words": 2580,
+  "min": 13,
+  "heads": [
+   "Predictions crumbled against reality",
+   "White-collar work enters the danger zone",
+   "The autonomous vehicle mirage finally clears",
+   "Robots are everywhere yet workers are scarce",
+   "The geography of economic bifurcation",
+   "The reskilling mirage and what actually works",
+   "Cash payments didn't make people lazy",
+   "The labor movement's unexpected resurgence",
+   "The centaur model: humans + AI beats either alone",
+   "Policy diverges as AI accelerates",
+   "Where experts diverge",
+   "The unfinished story"
+  ]
+ },
+ {
+  "slug": "impractical-majors",
+  "title": "The Empirical Case for 'Impractical' Majors",
+  "description": "Philosophy majors now have lower unemployment than computer science graduates, and the salary gap reverses by age 40.",
+  "date": "2025-01-10",
+  "image": "/images/blog/impractical-majors.webp",
+  "tags": [
+   "education",
+   "economics",
+   "philosophy"
+  ],
+  "stage": "evergreen",
+  "words": 2017,
+  "min": 10,
+  "heads": [
+   "The unemployment myth collapses under scrutiny",
+   "Most jobs don't actually require specific majors",
+   "Technical skills depreciate faster than ever",
+   "AI threatens routine technical work more than creative roles",
+   "Steve Jobs' calligraphy story is true, with nuance",
+   "Cognitive diversity drives measurable innovation gains",
+   "Tech ethics failures reveal the cost of narrow training",
+   "Philosophy majors outperform on standardized reasoning tests",
+   "What employers actually want contradicts the vocational narrative",
+   "Conclusion"
+  ]
+ },
+ {
+  "slug": "simulation-hypothesis",
+  "title": "Bostrom's Simulation Argument Is Less Than You Think",
+  "description": "Bostrom's trilemma is logically valid and empirically empty, and the real question is whether 'simulated' is even a meaningful category.",
+  "date": "2025-01-10",
+  "image": "/images/blog/simulation-hypothesis.webp",
+  "tags": [
+   "philosophy"
+  ],
+  "series": "Philosophy of Mind",
+  "seriesOrder": 2,
+  "stage": "evergreen",
+  "words": 1936,
+  "min": 10,
+  "heads": [
+   "The trilemma structure",
+   "The computational assumptions: 10^36 FLOPS",
+   "The tests that found nothing",
+   "The deeper problem: is \"simulated\" even meaningful?",
+   "What Bostrom's critics get wrong",
+   "What Bostrom's proponents get wrong",
+   "The actually useful question",
+   "Where this leaves you",
+   "Quick reference"
+  ]
+ },
+ {
+  "slug": "understanding-ego",
+  "title": "The Psychology of Self-Deception: What Research Shows About Ego",
+  "description": "Self-enhancement bias averages d=0.86, the Dunning-Kruger effect is misunderstood, and Terror Management Theory explains why ego threats feel like survival threats.",
+  "date": "2025-01-10",
+  "image": "/images/blog/understanding-ego.webp",
+  "tags": [
+   "psychology"
+  ],
+  "stage": "evergreen",
+  "words": 2479,
+  "min": 12,
+  "heads": [
+   "Psychology's definition of \"ego\"",
+   "Self-enhancement bias: the numbers",
+   "The Dunning-Kruger effect is misunderstood",
+   "Terror Management Theory: why ego threats feel existential",
+   "The Default Mode Network: ego in the brain",
+   "Narcissism: when ego becomes pathological",
+   "Practical implications: what actually works",
+   "The evolutionary perspective",
+   "Conclusion: ego as tool, not enemy",
+   "Key effect sizes reference",
+   "Sources"
+  ]
+ },
+ {
+  "slug": "cyber-animism",
+  "date": "2024-10-24",
+  "title": "Software is Magic: Understanding Consciousness Through Computational Patterns",
+  "description": "What it means to say your mind is software running on biological hardware, and why animists may have been pointing at something real.",
+  "image": "/images/blog/cyber-animism.webp",
+  "tags": [
+   "AI",
+   "philosophy"
+  ],
+  "series": "Philosophy of Mind",
+  "seriesOrder": 1,
+  "stage": "budding",
+  "words": 1941,
+  "min": 10,
+  "heads": [
+   "Software has a strange ontological status",
+   "Your mind is literally software",
+   "Money shows how patterns become real",
+   "Natural boundaries follow software patterns",
+   "Consciousness might be a learning algorithm",
+   "Societies are agents too",
+   "Framework limitations",
+   "Why this matters",
+   "The spirits were real all along"
+  ]
+ },
+ {
+  "slug": "privacy-in-age-of-ai",
+  "title": "Privacy in the Age of AI",
+  "description": "Better AI usually wants more of your data, but the tradeoff isn't as fixed as it looks. What you can actually do about it, as a user and as a builder.",
+  "date": "2024-01-23",
+  "image": "/images/blog/privacy-in-age-of-ai.webp",
+  "tags": [
+   "AI",
+   "technology"
+  ],
+  "series": "AI and Society",
+  "seriesOrder": 2,
+  "stage": "budding",
+  "words": 1565,
+  "min": 8,
+  "heads": [
+   "The privacy paradox",
+   "Understanding the risks",
+   "Practical privacy strategies",
+   "Building privacy-respecting AI",
+   "The bigger picture",
+   "What you can actually do"
+  ]
+ }
+]
