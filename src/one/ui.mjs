@@ -22,7 +22,6 @@ body{background:var(--bg);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,
 html:has(body.night){background:#07150e;color-scheme:dark}html:has(body.solid){background:#184e35}
 .thread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;max-width:none}
 .thread path,.mini path,.spell path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}.thread .tie{opacity:.62}
-main,header,footer{position:relative;z-index:1}
 h1,h2,h3,.hand{font-family:Hand,cursive;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
 h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t3);line-height:1.12}
 p{text-wrap:pretty}.soft{color:var(--soft)}.small{font-size:var(--small)}

@@ -1,5 +1,5 @@
-import fs from 'node:fs';import * as H from './one/home.mjs';
-const out={'index.html':H.eye,'wheel.html':H.wheelHome,'hand.html':H.handHome,
+import fs from 'node:fs';import * as H from './one/home.mjs';import * as G from './one/pages.mjs';
+const out={'index.html':H.eye,'wheel.html':H.wheelHome,'hand.html':H.handHome,'writing.html':G.writing,'essay.html':G.essay,'projects.html':G.projects,'case.html':G.kase,'garden.html':G.garden,'about.html':G.about,'experience.html':G.experience,'ask.html':G.ask,
 // contact sheet used to look at drafts: ?p=page&w=width&y=offset&z=zoom&w2=...
 'v.html':`<!doctype html><meta name=robots content=noindex><title>view</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#8a8a8a}div{position:absolute;top:0;overflow:hidden;transform-origin:0 0}iframe{border:0;display:block;background:#fff}vercel-live-feedback{display:none!important}</style><body><script>
 const q=new URLSearchParams(location.search);const host=document.body.appendChild(document.createElement('main')),root=host.attachShadow({mode:'closed'});root.innerHTML='<style>div{position:absolute;top:0;overflow:hidden;transform-origin:0 0}iframe{border:0;display:block;background:#fff}</style>';let x=0,yy=0,mh=0;const z=+(q.get('z')||1),g=+(q.get('g')||12);
