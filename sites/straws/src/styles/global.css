@@ -629,7 +629,7 @@ button.pile:not([disabled]):focus-visible .pile-label {
 }
 
 /* Below the breakpoint the flanking piles would squeeze the card, so they
-   collapse to the masthead tally and the labels alone. */
+   move under it. */
 @media (width < 46rem) {
   .table {
     grid-template-columns: 1fr 1fr;
@@ -649,6 +649,7 @@ button.pile:not([disabled]):focus-visible .pile-label {
 
   /* The straws and the two piles sit in one row under the card. */
   .pile-column {
+    align-self: end;
     align-items: end;
     justify-self: start;
     flex-direction: row;
