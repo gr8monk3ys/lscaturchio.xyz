@@ -33,7 +33,7 @@ function eye(mins,{open=1,lashes=22,w=1,h=.5,iris=.385,pupil=.125,x0=-1.6,x1=1.6
  o.push(clip([-iris+dx,dy]));for(let i=0;i<=60;i++){const a=Math.PI+TAU*i/60*1.5;o.push(clip([Math.cos(a)*pupil+dx*1.18,Math.sin(a)*pupil+dy*1.18]))}
  o.push(clip([iris+dx,dy]),[w,0],[x1,0]);return o}
 // Rays round a ring, one per essay, for the dial on the writing page.
-function dial(vals,{r=1,min=.05,max=.2}={}){const o=[],N=vals.length,mx=Math.max(...vals),lo=Math.min(...vals);for(let i=0;i<N;i++){const a0=-TAU/4+TAU*(i-.5)/N,d=TAU/N,L=min+(max-min)*(vals[i]-lo)/((mx-lo)||1);for(let k=0;k<8;k++){const s=k/8,a=a0+d*s,R=r-L*Math.pow(Math.sin(Math.PI*s),.55);o.push([Math.cos(a)*R,Math.sin(a)*R])}}o.push(o[0]);return o}
+function dial(vals,{r=1,min=.05,max=.2}={}){const o=[],N=vals.length,mx=Math.max(...vals),lo=Math.min(...vals),d=TAU/N,w=Math.min(d,TAU/40),pt=(a,R)=>o.push([Math.cos(a)*R,Math.sin(a)*R]);for(let i=0;i<N;i++){const c=-TAU/4+d*i,L=min+(max-min)*(vals[i]-lo)/((mx-lo)||1),g=(d-w)/2,n=Math.ceil(g/.03);for(let k=0;k<n;k++)pt(c-d/2+g*k/n,r);for(let k=0;k<8;k++)pt(c-w/2+w*k/8,r-L*Math.pow(Math.sin(Math.PI*k/8),.55));for(let k=0;k<n;k++)pt(c+w/2+g*k/n,r)}o.push(o[0]);return o}
 // The open hand, after the medieval memory hands that kept a lesson on every joint. Joints run tip, middle, base.
 function hand(){const F=[[-.455,.0,-.69,-.62,.098],[-.20,-.13,-.315,-1.0,.108],[.075,-.17,.075,-1.15,.112],[.345,-.10,.45,-.99,.108]],c=[[-.30,1.8],[-.31,1.35],[-.335,1.12],[-.45,.86],[-.555,.56],[-.59,.26]],joints=[];
  for(const[bx,by,tx,ty,w]of F){const d=Math.hypot(tx-bx,ty-by),ux=(tx-bx)/d,uy=(ty-by)/d,nx=uy,ny=-ux,p=(s,k)=>[bx+ux*d*s+nx*w*k,by+uy*d*s+ny*w*k];
