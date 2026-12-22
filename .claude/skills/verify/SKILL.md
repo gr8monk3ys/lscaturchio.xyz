@@ -44,5 +44,5 @@ Paste each command and its output line under `## Evidence` in the PR. Add screen
 
 ```bash
 kill $(lsof -ti tcp:3110)
-rm -f AGENTS.md   # `next dev` writes it at the repo root; never commit it
+git diff --stat AGENTS.md   # tracked guide; `next dev` may rewrite its nextjs-agent-rules block. Never delete the file
 ```
