@@ -94,8 +94,14 @@ jobs:
           cache-dependency-path: sites/straws/package-lock.json
       - run: npm ci
       - run: npm run build
+      # The WebKit download has stalled until the job timed out, twice, so a
+      # stalled one is dropped and tried again. It takes about 30s when well.
       - name: Install the browser
-        run: npx playwright install --with-deps ${{ matrix.engine }}
+        run: |
+          for try in 1 2 3; do
+            timeout 120 npx playwright install --with-deps ${{ matrix.engine }} && exit 0
+          done
+          exit 1
       - name: Drive the 3D table
         run: sh scripts/verify-e2e.sh scripts/verify-3d.js
         env:
