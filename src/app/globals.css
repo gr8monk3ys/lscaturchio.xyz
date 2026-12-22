@@ -1209,7 +1209,8 @@ html.lenis body {
    * nothing to arm: a heading wholly inside the viewport is wholly written. */
   @supports (animation-timeline: view()) {
     /* The sigil at the foot draws itself as it is scrolled to, the long
-     * strokes first, and is whole once it is wholly on screen. */
+     * strokes first. It is whole 14rem after it has fully entered; the footer
+     * below it is taller than that, so the end of the page always gets there. */
     .sigil {
       view-timeline-name: --sigil;
     }
@@ -1217,19 +1218,19 @@ html.lenis body {
     .sigil > * {
       animation: sigil-stroke linear both;
       animation-timeline: --sigil;
-      animation-range: entry 55% entry 100%;
+      animation-range: entry 100% entry calc(100% + 12rem);
     }
 
     .sigil > :nth-child(-n + 2) {
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 40% entry calc(100% + 6rem);
     }
 
     .sigil > :nth-child(n + 4):nth-child(-n + 5) {
-      animation-range: entry 30% entry 90%;
+      animation-range: entry 80% entry calc(100% + 10rem);
     }
 
     .sigil > :nth-child(n + 11) {
-      animation-range: entry 85% entry 100%;
+      animation-range: entry calc(100% + 11rem) entry calc(100% + 14rem);
     }
 
     /* Section headings only. A card title is an h2 too, and a card that
