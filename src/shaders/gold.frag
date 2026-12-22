@@ -8,6 +8,8 @@ uniform float uZ;                       // scroll: rises through the panel
 uniform vec2 uK;                        // ring centre in screen heights
 uniform float uG;                       // ring radius
 uniform float uTime;
+uniform float uSky;                     // room light
+uniform vec4 uB[10];                    // an essay's own disc: kind, radius, count, size (kind 0 = none)
 uniform float uE[88];                   // reading time of each essay, 0..1
 out vec4 o;
 #define P2 6.2831853
@@ -19,6 +21,12 @@ float groove(float d,float w){return -exp(-d*d/(w*w));}
 float H(vec2 p){
   float r=length(p),a=atan(p.x,p.y)/P2+.5,h=0.,g=uG;
   float st=smoothstep(0.,.12,uO*2.6-r/g);if(st<=0.)return 0.;
+  if(uB[0].x>0.){for(int i=0;i<10;i++){vec4 b=uB[i];if(b.x<.5)break;float R=b.y,n=b.z,c=(fract(a*n)-.5)/n*P2*r;
+      if(b.x<1.5)h+=.014*cup(length(vec2(c,r-R)),b.w);
+      else if(b.x<2.5)h+=.012*groove(r-R,b.w);
+      else if(b.x<3.5){vec2 q=vec2(c,r-R);float qa=atan(q.x,q.y)/P2+.5,ql=length(q),m=(fract(qa*6.)-.5)/6.*P2*ql;h+=.014*cup(length(vec2(m,ql-b.w*2.2)),b.w)+.014*cup(ql,b.w);}
+      else{float l=b.w,s=.021;if(r<R&&r>R-l)h+=.012*cup(length(vec2(c,(fract((R-r)/s)-.5)*s)),.0085);}}
+    return h*st;}
   #define RING(R,N,S,D) {float n=float(N),c=(fract(a*n)-.5)/n*P2*r;h+=D*cup(length(vec2(c,r-R)),S);}
   if(r<g*1.2){
     RING(g*.745,132,g*.0085,.010)
@@ -47,16 +55,16 @@ void main(){
   // leaves are laid square by square and never sit quite level
   float L=.163;vec2 lq=p/L+vec2(.02*fb(p*4.),.0),li=floor(lq),lf=fract(lq);vec2 tilt=(vec2(h1(li),h1(li+9.))-.5)*.05;
   float ed=min(min(lf.x,1.-lf.x),min(lf.y,1.-lf.y))*L;
-  vec2 und=vec2(fb(p*3.+3.)-.5,fb(p*3.+17.)-.5)*.30+vec2(ns(p*46.)-.5,ns(p*46.+5.)-.5)*.03+vec2(ns(p*210.)-.5,ns(p*210.+5.)-.5)*.035;
+  vec2 und=vec2(fb(p*3.+3.)-.5,fb(p*3.+17.)-.5)*.30+vec2(ns(p*46.)-.5,ns(p*46.+5.)-.5)*.03+vec2(ns(p*210.)-.5,ns(p*210.+5.)-.5)*.02;
   vec3 n=normalize(vec3(-vec2(nx,ny)*.62+tilt+und,1.));
   vec3 v=normalize(vec3(-uv*.62,1.4));vec3 r=reflect(-v,n);
   vec3 au=vec3(1.,.655,.215);
-  vec3 col=env(normalize(r+vec3(ns(p*300.)-.5,ns(p*300.+3.)-.5,0)*.05));
+  vec3 col=uSky*env(normalize(r+vec3(ns(p*300.)-.5,ns(p*300.+3.)-.5,0)*.05));
   // candles
   for(int i=0;i<3;i++){float f=float(i);vec2 cp=i==0?vec2(uM.x*uR.x/uR.y*.5,uM.y*.5):vec2((f*2.-3.)*uR.x/uR.y*.62,-.62+.1*f);
     float fl=.86+.14*ns(vec2(uTime*5.+f*9.,f));vec3 l=normalize(vec3(cp-uv,i==0?.42:.55));float d=length(cp-uv);
     float s=max(dot(r,l),0.);float k=i==0?1.25:.55;
-    col+=vec3(1.,.74,.42)*fl*k*(pow(s,5.)*.42+pow(s,40.)*1.0+pow(s,420.)*2.6)/(1.+d*d*1.5);}
+    col+=vec3(1.,.74,.42)*fl*k*(pow(s,5.)*.42+pow(s,40.)*1.0+pow(s,300.)*1.5)/(1.+d*d*1.5);}
   col*=au;col=mix(col,col*col*1.25,.35);
   // red bole where the leaf is rubbed through, darker laps between leaves
   float wear=smoothstep(.79,.90,fb(p*5.3+2.)+.10*ns(p*60.)+.10*smoothstep(.004,.0,ed));
