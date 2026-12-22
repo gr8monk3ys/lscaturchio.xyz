@@ -58,7 +58,7 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
 
   return (
     <div
-      className="overflow-hidden border-t-2 border-primary pt-4"
+      className="overflow-hidden border-t border-border pt-4"
     >
       <div className={cn('relative', compact ? 'aspect-video' : 'aspect-16/10')}>
         <Image

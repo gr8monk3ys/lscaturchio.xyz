@@ -15,24 +15,24 @@ import { useEffect } from 'react'
  */
 const paletteCss = `
   :root {
-    --ge-paper: #f6f4ee;
-    --ge-card: #ebe8e0;
-    --ge-ink: #1a1f23;
-    --ge-ink-muted: #4e555f;
-    --ge-hairline: #d9d4c9;
+    --ge-paper: #f6f9f5;
+    --ge-card: #e9f0e9;
+    --ge-ink: #10271b;
+    --ge-ink-muted: #49614f;
+    --ge-hairline: #cad7cf;
     --ge-forest: #184e35;
     --ge-forest-contrast: #ffffff;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ge-paper: #111317;
-      --ge-card: #16181d;
-      --ge-ink: #fafafa;
-      --ge-ink-muted: #abb0ba;
-      --ge-hairline: #292c32;
-      --ge-forest: #42a979;
-      --ge-forest-contrast: #111317;
+      --ge-paper: #113324;
+      --ge-card: #0c291c;
+      --ge-ink: #f2f9f3;
+      --ge-ink-muted: #b4d1be;
+      --ge-hairline: #3c5d4c;
+      --ge-forest: #d3f1dc;
+      --ge-forest-contrast: #113324;
       color-scheme: dark;
     }
   }

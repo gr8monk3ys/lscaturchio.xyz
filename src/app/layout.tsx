@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Metadata } from 'next'
 import { ogCardUrl } from "@/lib/seo";
-import { Public_Sans, Fraunces, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Ysabeau } from "next/font/google";
 import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site-url";
 import { ADSENSE_PUBLISHER_ID } from "@/lib/adsense";
@@ -44,24 +44,15 @@ const handFont = localFont({
   declarations: [{ prop: "size-adjust", value: "125%" }],
 });
 
-// The interface voice: navigation, folios, controls and small labels.
-const bodyFont = Public_Sans({
+// Everything that is read: essays, statements, navigation and labels.
+const bodyFont = Ysabeau({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--site-font-body",
 });
 
-// The reading serif: essays, statements and ledes. Not preloaded: a
-// root-layout preload is paid on every route, and with `swap` the text paints
-// at once in the fallback serif.
-const serifFont = Source_Serif_4({
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-  variable: "--site-font-serif",
-});
-
-// Monospace for code only; folio and metadata labels are set in the body sans.
+// Monospace for code only; labels are set in the body face.
 const monoFont = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -164,7 +155,7 @@ export default async function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} ${handFont.variable} ${serifFont.variable}`}
+      className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} ${handFont.variable}`}
     >
       <head>
         {/* RSS Feed Autodiscovery */}
@@ -184,7 +175,7 @@ export default async function RootLayout({
             token is #184e35, hue 152. This is the colour framing the site in
             mobile browser chrome. */}
         <meta name="theme-color" content="#184e35" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#113324" media="(prefers-color-scheme: dark)" />
 
         {/* PWA Meta Tags */}
         <link rel="manifest" href="/manifest.json" />

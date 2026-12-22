@@ -13,7 +13,7 @@ export function WhoIAm() {
         </Gloss>
       ))}
     >
-      <h2 className="text-section-title">The rest of it.</h2>
+      <h2 data-seal="About" className="text-section-title">The rest of it.</h2>
       <p className="text-statement mt-5 max-w-[34em] text-foreground">
         Southern California. Absurdism, film as a way of thinking, and music made
         at home. I climb, run, and surf badly enough to keep enjoying it.

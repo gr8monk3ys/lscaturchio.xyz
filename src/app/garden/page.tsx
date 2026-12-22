@@ -4,6 +4,7 @@ import { Container } from "@/components/Container";
 import { LinkArrow } from "@/components/ui/link-arrow";
 import { footerColumns, primaryNavigation } from "@/constants/navlinks";
 import { PageHead } from "@/components/ui/page-head";
+import { Labyrinth } from "@/components/ui/seal";
 
 export const metadata = buildPageMetadata({
   title: "Garden",
@@ -92,6 +93,7 @@ export default function GardenPage() {
         <PageHead
           ruleWidth="measure"
           kicker="Garden"
+          figure={<Labyrinth className="size-32" />}
           title="A garden, not a homepage."
           blurb={
             <>

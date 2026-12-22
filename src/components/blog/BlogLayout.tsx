@@ -26,6 +26,7 @@ import { rankThemesForTags } from "@/lib/blog-themes";
 import { getSiteUrl } from "@/lib/site-url";
 import type { BlogPost } from "@/lib/getAllBlogs";
 import { StageBadge } from "@/components/blog/stage-badge";
+import { Seal } from "@/components/ui/seal";
 import { Gloss } from "@/components/ui/spread";
 import { STAGE_LABELS } from "@/lib/blog-stage";
 
@@ -91,7 +92,7 @@ export function BlogLayout({
             rule says to replace with `max-w-prose` when the scale moves. The
             scale moved. This is the site's most-read surface and the rule was
             written for it. */}
-        <div className="mx-auto max-w-xl border-t-2 border-foreground pt-5 xl:mx-0">
+        <div className="mx-auto max-w-xl xl:mx-0">
           {/* The leaf is the essay's own title. Without it the crumb read
                   "Building rag systems" above an h1 saying "Building RAG
                   Systems in Production" — and the same string went into the
@@ -105,6 +106,7 @@ export function BlogLayout({
           {previousPathname && <BackButton />}
           <article>
             <header className="flex flex-col">
+              <Seal word={post.title} className="mb-8 mt-4 size-28 sm:size-32" />
               {/* Date, reading time, tags, stage, views: set apart by space. */}
               <div className="label-mono flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -251,7 +253,7 @@ export function BlogLayout({
             Explore row carry the same facts inline. */}
         <aside
           aria-label="About this essay"
-          className="hidden space-y-6 border-t-2 border-primary pt-5 xl:sticky xl:top-28 xl:block"
+          className="hidden space-y-6 xl:sticky xl:top-28 xl:block"
         >
           <Gloss label="Written by" href="/about">
             Lorenzo Scaturchio, in Los Angeles

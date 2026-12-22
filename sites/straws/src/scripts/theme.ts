@@ -39,7 +39,7 @@ function paint(): void {
   // Night and Paper, the two page grounds in styles/global.css. Written
   // out, not imported: this module is inlined into every page and a hex is
   // shorter than a module. tests/palette.test.mjs holds them to it.
-  meta.content = now === "dark" ? "#111317" : "#f9f8f5";
+  meta.content = now === "dark" ? "#113324" : "#f6f9f5";
 }
 
 btn?.addEventListener("click", () => {

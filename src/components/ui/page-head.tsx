@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Heading } from "@/components/Heading";
 import { Paragraph } from "@/components/Paragraph";
+import { Seal } from "@/components/ui/seal";
 import { cn } from "@/lib/utils";
 
 interface PageHeadProps {
@@ -11,6 +12,8 @@ interface PageHeadProps {
   title: ReactNode;
   /** One-sentence description beneath the title. */
   blurb?: ReactNode;
+  /** The page's drawn figure. By default the seal of its title. */
+  figure?: ReactNode;
   /** Draw the closing hairline. */
   rule?: boolean;
   /**
@@ -35,10 +38,9 @@ interface PageHeadProps {
 }
 
 /**
- * The head of a route, set as the opening of a glossed page: the kicker is the
- * folio in the left column, and the title and blurb open the text column.
- * Below `md` the folio is dropped rather than stacked above the title, where
- * it would read as an eyebrow.
+ * The head of a route: its seal and kicker in the left column, the title and
+ * blurb in the text column. Below `md` the seal opens the page and the kicker
+ * is dropped, since above the title it would read as an eyebrow.
  *
  * The interface is content, not classes. The type scale and rhythm belong to
  * the module so the routes that use it cannot drift apart.
@@ -47,6 +49,7 @@ export function PageHead({
   kicker,
   title,
   blurb,
+  figure = <Seal word={typeof title === "string" ? title : kicker} className="size-20 md:size-24" />,
   rule = true,
   ruleWidth = "full",
   children,
@@ -59,10 +62,11 @@ export function PageHead({
         className
       )}
     >
-      <span className="label-mono hidden border-t-2 border-primary pt-3.5 md:block">
-        {kicker}
-      </span>
-      <div className="min-w-0 border-t-2 border-foreground pt-5">
+      <div className="mb-6 md:mb-0">
+        {figure}
+        <span className="label-mono mt-6 hidden md:block">{kicker}</span>
+      </div>
+      <div className="min-w-0">
         {/* Spacing only. `Heading` supplies `text-page-title` for an h1, and
             any size class named here would replace it: the two live in one
             tailwind-merge group. */}

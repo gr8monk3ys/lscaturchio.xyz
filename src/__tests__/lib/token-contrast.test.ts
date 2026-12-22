@@ -31,8 +31,13 @@ const CSS = fs
     return value;
   });
 
-/** Paper (`--background`, #e5e2d7 since the museum redesign) and night paper, for contrast maths. */
-const BACKGROUNDS = { light: hslToRgb(47, 21, 87), dark: hslToRgb(220, 15, 7.8) };
+/** The page by day and by night, read from the theme, for contrast maths. */
+const BACKGROUNDS = { light: page("day"), dark: page("night") };
+
+function page(mode: "day" | "night"): [number, number, number] {
+  const [, h, s, l] = THEME.match(new RegExp(`--${mode}-page: ([\\d.]+) ([\\d.]+)% ([\\d.]+)%;`)) ?? [];
+  return hslToRgb(Number(h), Number(s), Number(l));
+}
 
 function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   const sn = s / 100;

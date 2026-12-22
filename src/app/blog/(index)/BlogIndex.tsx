@@ -7,6 +7,7 @@ import { getBlogArchiveHref } from "@/lib/blog-archive-href";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Tag } from "lucide-react";
+import { Seal } from "@/components/ui/seal";
 import { Gloss, Spread } from "@/components/ui/spread";
 import type { Metadata } from "next";
 import { toBlogPreview } from "@/lib/blog-data";
@@ -101,6 +102,7 @@ export async function BlogIndex({ tagFilter, stageFilter, requestedPage }: BlogI
       <Spread
         folio={
           <>
+            <Seal word="Writing" className="mb-6" />
             Writing
             <br />
             {spellCount(blogs.length)} essays

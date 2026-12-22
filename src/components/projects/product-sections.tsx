@@ -15,6 +15,7 @@ import type { CaseStudy, CaseStudyMetric, CaseStudyProcessStep } from '@/types/p
 import { Heading } from '../Heading'
 import { Paragraph } from '../Paragraph'
 import { Badge } from '@/components/ui/badge'
+import { Seal } from '@/components/ui/seal'
 import {
   ProjectArchitectureDiagram,
   hasArchitectureDiagram,
@@ -80,6 +81,7 @@ export function HeaderSection({ metrics, product, shared, status }: HeaderSectio
   const statusTone = projectStatusTone(status)
   return (
     <header id="overview" className="space-y-5">
+      <Seal word={product.title} className="mb-8 size-28 sm:size-32" />
       <div className="flex flex-wrap items-center gap-2">
         <div
           className={cn(
