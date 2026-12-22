@@ -72,7 +72,7 @@ export default function BooksPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-14"
-          kicker="Garden · Reading"
+          kicker="Reading"
           title="Books"
           blurb={
             <>

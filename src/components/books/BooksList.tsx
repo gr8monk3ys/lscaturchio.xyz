@@ -32,14 +32,11 @@ function formatYear(year: number): string {
   return year < 0 ? `${Math.abs(year)} BCE` : String(year);
 }
 
-/** A book I gave full marks, as a numbered plate. */
-function PerfectScore({ book, index }: { book: ListedBook; index: number }) {
+/** A book I gave full marks. */
+function PerfectScore({ book }: { book: ListedBook }) {
   return (
     <li className="border-t border-border py-8 first:border-t-0 first:pt-0">
       <div className="flex gap-5 sm:gap-8">
-        <span className="label-mono shrink-0 pt-2 tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </span>
         <div className="min-w-0 flex-1">
           <Link
             href={book.link}
@@ -56,7 +53,7 @@ function PerfectScore({ book, index }: { book: ListedBook; index: number }) {
           </Link>
           <p className="mt-2 text-muted-foreground">{book.author}</p>
           {book.bookshelves.length > 0 ? (
-            <p className="label-mono mt-3">{book.bookshelves.join(" · ").replace(/-/g, " ")}</p>
+            <p className="label-mono mt-3">{book.bookshelves.join(", ").replace(/-/g, " ")}</p>
           ) : null}
         </div>
       </div>
@@ -209,8 +206,8 @@ export function BooksList({
             </p>
           </div>
           <ol>
-            {perfectScores.map((book, index) => (
-              <PerfectScore key={book.id} book={book} index={index} />
+            {perfectScores.map((book) => (
+              <PerfectScore key={book.id} book={book} />
             ))}
           </ol>
         </section>

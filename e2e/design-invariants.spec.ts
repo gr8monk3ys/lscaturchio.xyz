@@ -269,7 +269,7 @@ test.describe('design invariants, in the DOM', () => {
     // came from consolidating two competing stage filters into one, and it
     // made this test click the reset link and wait for a param that was never
     // coming.
-    const firstStage = stageFilter.getByRole('link', { name: /^(SEEDLING|BUDDING|EVERGREEN)/ }).first()
+    const firstStage = stageFilter.getByRole('link', { name: /^(Seedling|Budding|Evergreen)/ }).first()
     const label = (await firstStage.textContent())?.trim() ?? ''
 
     // `waitForURL`, not `waitForLoadState('networkidle')`: this is a client-side
@@ -304,7 +304,7 @@ test.describe('design invariants, in the DOM', () => {
     // At least one stage badge must be present, or the signal is still hidden.
     const staged = await page
       .locator('a[href^="/blog/"]')
-      .filter({ hasText: /SEEDLING|BUDDING|EVERGREEN/ })
+      .filter({ hasText: /Seedling|Budding|Evergreen/ })
       .count()
     expect(staged, 'no row shows a stage').toBeGreaterThan(0)
   })

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Layers } from "lucide-react";
+import { Layers } from "lucide-react";
 
 import { Container } from "@/components/Container";
 import { Heading } from "@/components/Heading";
@@ -55,7 +55,7 @@ export default async function TopicHubPage({ params }: Props) {
             <Link href="/topics" className="hover:text-foreground transition-colors">
               Topics
             </Link>
-            <ArrowRight className="h-4 w-4" />
+            <span aria-hidden>/</span>
             <span className="text-foreground">{hub.title}</span>
           </div>
 

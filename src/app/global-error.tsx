@@ -59,11 +59,9 @@ const paletteCss = `
     padding: 32px;
   }
   .ge-label {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--ge-ink-muted);
     font-feature-settings: 'tnum' 1;
     margin: 0;
@@ -86,8 +84,8 @@ const paletteCss = `
     margin: 24px 0;
   }
   .ge-digest {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
     color: var(--ge-ink-muted);
     word-break: break-all;
     margin: 0 0 24px;
@@ -116,10 +114,8 @@ const paletteCss = `
   }
   .ge-cta:hover { filter: brightness(1.05); }
   .ge-link {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
     color: var(--ge-ink-muted);
     background: none;
     border: 0;

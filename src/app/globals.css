@@ -164,20 +164,19 @@
  * dates, tags, catalogue numbers. */
 @utility label-mono {
   /* The folio voice. The name predates the glossed page, when labels were set
-   * in Plex Mono; they are now the tracked interface sans, and mono is kept for
-   * code. */
+   * in Plex Mono. They are now the interface sans in sentence case: no
+   * capitals and no tracking, so a label reads as words. Mono is for code. */
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
   color: hsl(var(--muted-foreground));
   font-feature-settings: 'tnum' 1;
 }
 
 /* A wall label that is also a tap target.
  *
- * `label-mono` is 0.72rem with no padding, so its line box is ~19px tall. That
+ * `label-mono` is 0.875rem with no padding, so its line box is ~20px tall. That
  * is correct for a caption and wrong for a link: a browser audit found 32
  * standalone controls at 19px, well under WCAG 2.5.8's 24px floor, every one of
  * them a wall label doing double duty as a link. Raising them one component at
@@ -298,10 +297,8 @@
   display: block;
   margin-bottom: 0.25rem;
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.4;
   color: hsl(var(--gloss));
   font-feature-settings: 'tnum' 1;
@@ -783,7 +780,7 @@
 
   /* Focus, as a default rather than an opt-in.
    *
-   * DESIGN.md:297 specifies one focus treatment — "a 2px Forest Ink outline
+   * DESIGN.md:299 specifies one focus treatment — "a 2px Forest Ink outline
    * offset 2px" — and it was written three times, each scoped to a utility
    * (cta-primary, cta-secondary, neu-button). Everything else fell through to
    * Chrome's UA ring: `outline: rgb(0, 95, 204) auto 1px`. A measurement put
@@ -814,7 +811,7 @@
    * vocabularies — a 2px line at a 2px gap, and a 4px radius-following halo —
    * both in the right ink and therefore both looking deliberate. The ring
    * stacks are gone; the only remaining suppressions are `#main-content` above
-   * and the masthead ask field, which DESIGN.md:315 gives its own indicator.
+   * and the masthead ask field, which DESIGN.md:317 gives its own indicator.
    * `src/__tests__/lib/design-drift.test.ts` holds the door shut. */
   /* The ring is already Forest Ink before it is ever shown.
    *

@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import { StageBadge } from "@/components/blog/stage-badge";
 
 describe("StageBadge", () => {
-  it("renders the uppercase stage label when set", () => {
+  it("renders the stage label when set", () => {
     render(<StageBadge stage="evergreen" />);
-    expect(screen.getByText("EVERGREEN")).toBeInTheDocument();
+    expect(screen.getByText("Evergreen")).toBeInTheDocument();
   });
 
   it("renders nothing when stage is undefined", () => {

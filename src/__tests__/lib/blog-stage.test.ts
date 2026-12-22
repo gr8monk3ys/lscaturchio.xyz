@@ -40,10 +40,10 @@ describe("filterByStage", () => {
 });
 
 describe("STAGE_LABELS / BLOG_STAGES", () => {
-  it("has an uppercase label for every stage in order", () => {
+  it("has a sentence-case label for every stage in order", () => {
     expect(BLOG_STAGES).toEqual(["seedling", "budding", "evergreen"]);
     for (const stage of BLOG_STAGES) {
-      expect(STAGE_LABELS[stage].label).toBe(stage.toUpperCase());
+      expect(STAGE_LABELS[stage].label).toBe(stage.charAt(0).toUpperCase() + stage.slice(1));
       expect(STAGE_LABELS[stage].blurb.length).toBeGreaterThan(0);
     }
   });

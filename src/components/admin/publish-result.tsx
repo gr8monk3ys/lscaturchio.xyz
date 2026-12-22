@@ -30,7 +30,7 @@ export function PublishResult({ result }: { result: PublishState }) {
         </a>
         {result.viewPath && (
           <>
-            {" · "}
+            {" "}
             <a href={result.viewPath} className="underline">
               View page
             </a>

@@ -44,7 +44,7 @@ export default async function StatsPage() {
         <div className="max-w-6xl mx-auto">
           <PageHead
             className="mb-12"
-            kicker="Garden · Metrics"
+            kicker="Metrics"
             title="Site Statistics"
             blurb={
               <>

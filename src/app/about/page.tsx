@@ -7,7 +7,6 @@ import { Interests } from "@/components/about/Interests";
 import { ResumeDownloadButton } from "@/components/ui/resume-download-button";
 import { Music } from "@/components/about/Music";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export const metadata = buildPageMetadata({
   title: "About",
@@ -48,15 +47,14 @@ export default function AboutPage() {
             className="group flex items-center gap-4 py-6 md:pr-8"
           >
             <div className="flex-1">
-              <span className="label-mono block">Garden · Reading</span>
+              <span className="label-mono block">Reading</span>
               <h3 className="mt-2 text-card-title text-foreground group-hover:text-primary transition-colors">
                 Books
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-lede text-muted-foreground">
                 What I am reading, what I finished, and the ones I gave full marks
               </p>
             </div>
-            <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-[transform,color]" />
           </Link>
 
           <Link
@@ -64,15 +62,14 @@ export default function AboutPage() {
             className="group flex items-center gap-4 py-6 md:pl-8"
           >
             <div className="flex-1">
-              <span className="label-mono block">Garden · Cinema</span>
+              <span className="label-mono block">Cinema</span>
               <h3 className="mt-2 text-card-title text-foreground group-hover:text-primary transition-colors">
                 Films
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-lede text-muted-foreground">
                 Logged as I watch them, synced from Letterboxd
               </p>
             </div>
-            <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-[transform,color]" />
           </Link>
         </div>
         </section>

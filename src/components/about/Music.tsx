@@ -99,7 +99,7 @@ export function Music() {
                   {album.title}
                 </h3>
                 <p className="label-mono mt-2">
-                  {album.artist} · {album.year}
+                  {album.artist}, {album.year}
                 </p>
               </m.div>
             ))}

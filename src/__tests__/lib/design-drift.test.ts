@@ -115,13 +115,13 @@ const RULES: Rule[] = [
   {
     id: "inline-css-type-ramp",
     because:
-      "The type ramp is 4.9 / 3.2 / 2.25 / 1.25 / 1 / 0.72rem, and every rule that guards it reads Tailwind `text-*` classes. `global-error.tsx` cannot use them: it renders outside the root layout, so it hand-inlines a stylesheet in a template literal — and every existing type rule scanned the file and matched nothing in it. It had drifted to `0.75rem` for a mono label and `0.875rem` for a button DESIGN.md specifies as `typography.body`. Not allowed, and not caught: invisible, which is the more expensive kind of wrong.",
+      "The type ramp is 4.9 / 3.2 / 2.25 / 1.25 / 1 / 0.875rem, and every rule that guards it reads Tailwind `text-*` classes. `global-error.tsx` cannot use them: it renders outside the root layout, so it hand-inlines a stylesheet in a template literal — and every existing type rule scanned the file and matched nothing in it. It once drifted to `0.75rem` for a label. Not allowed, and not caught: invisible, which is the more expensive kind of wrong.",
     test: new RegExp(
       // The `\s*` lives INSIDE the lookahead deliberately. Outside it, the
       // quantifier backtracks to zero width and re-tests the assertion at the
       // space, where no ramp value can match — so the negative lookahead
       // succeeds and the rule flags every font-size on the ramp as drift.
-      String.raw`font-size:(?!\s*(?:0\.72rem|1rem|1\.25rem|2\.25rem|3\.2rem|4\.9rem` +
+      String.raw`font-size:(?!\s*(?:0\.875rem|1rem|1\.25rem|2\.25rem|3\.2rem|4\.9rem` +
         String.raw`|clamp\(2\.4rem, 5\.2vw, 4\.9rem\)` +
         String.raw`|clamp\(1\.9rem, 3\.6vw, 3\.2rem\)` +
         String.raw`|clamp\(1\.55rem, 2\.4vw, 2\.25rem\))\s*(?:[;}]|$))`
@@ -142,7 +142,7 @@ const RULES: Rule[] = [
   {
     id: "heading-in-label-voice",
     because:
-      "DESIGN.md: mono \"is the label beside the work, never headings or body copy\", and the Serif Speaks rule gives headings to Fraunces. 26 h2/h3 elements were set in `label-mono` — 11.52px uppercase #606976, quieter and smaller than the body they introduced, and on /colophon pixel-identical to the field labels nested inside them. An inverted hierarchy on the three pages that explain the work. DESIGN.md:325's \"any new section should introduce itself with one\" means a label ABOVE the heading, not instead of it.",
+      "DESIGN.md: mono \"is the label beside the work, never headings or body copy\", and the Serif Speaks rule gives headings to Fraunces. 26 h2/h3 elements were set in `label-mono` — 11.52px uppercase #606976, quieter and smaller than the body they introduced, and on /colophon pixel-identical to the field labels nested inside them. An inverted hierarchy on the three pages that explain the work. DESIGN.md:327's \"any new section should introduce itself with one\" means a label ABOVE the heading, not instead of it.",
     test: /<h[1-6][^>]*className="[^"]*\blabel-mono\b/,
   },
   {
@@ -166,7 +166,7 @@ const RULES: Rule[] = [
   {
     id: "focus-opt-out",
     because:
-      "DESIGN.md:297 specifies one focus treatment and `globals.css` now implements it globally. `focus:outline-hidden` sets `outline-style: none` from @layer utilities, which beats the @layer base rule regardless of specificity — so any element carrying it silently leaves the default and needs its own indicator. A measurement of 120 tab stops found 53 on a Tailwind ring and 66 on the outline: two vocabularies where the document names one. This rule is only writable now that the default exists; before, it would have been guarding an absence.",
+      "DESIGN.md:299 specifies one focus treatment and `globals.css` now implements it globally. `focus:outline-hidden` sets `outline-style: none` from @layer utilities, which beats the @layer base rule regardless of specificity — so any element carrying it silently leaves the default and needs its own indicator. A measurement of 120 tab stops found 53 on a Tailwind ring and 66 on the outline: two vocabularies where the document names one. This rule is only writable now that the default exists; before, it would have been guarding an absence.",
     test: /focus(?:-visible)?:(?:outline-hidden|outline-none|ring-\d)/,
   },
   {
@@ -223,6 +223,25 @@ const RULES: Rule[] = [
       "Navigation destinations live in src/constants/navlinks.tsx, which is the only module the `gives every destination exactly one name` rule collects from. The command palette declared its own eight — so /blog was \"Blog\" beside the navs' \"Writing\", /chat was \"AI Chat\" beside \"Chat\", and /professional was unreachable although both navs promote it. That rule was written after exactly this bug and could not see it, because the third navigation was out of *scope* rather than allowed. A literal route in router.push is how a module starts keeping its own vocabulary; template pushes (filters, slugs) are fine.",
     test: /router\.push\(\s*['"]\//,
   },
+  {
+    id: "capitals-for-labels",
+    because:
+      "Labels are sentence case in the interface sans (`label-mono`). Small tracked capitals sat on 203 elements, so every page read as a template before it read as mine.",
+    test: /\buppercase\b(?! ["'`])/,
+  },
+  {
+    id: "middot-separator",
+    because:
+      "Facts in a row are set apart by a comma or by space, not by a `·`. A row of dots is where a sentence should have been.",
+    test: /·/,
+  },
+  {
+    id: "arrow-after-link",
+    because:
+      "A link is underlined; it does not also need `→`. `LinkArrow` draws the one glyph that says something: this click leaves the site.",
+    test: /→/,
+    appliesTo: (line) => !/<kbd/.test(line),
+  },
 ];
 
 /** Each entry needs a reason. If you cannot write one, fix the code instead. */
@@ -243,13 +262,13 @@ const ALLOWED: Array<{ file: string; rule: string; reason: string }> = [
     file: "src/components/ui/footer-section.tsx",
     rule: "heading-in-label-voice",
     reason:
-      "DESIGN.md:322 specifies the footer's column headings in wall-label mono, and the Wall Label Rule agrees: a column name is metadata, not a section heading. The only heading on the site the label voice is documented to own.",
+      "DESIGN.md:324 specifies the footer's column headings in wall-label mono, and the Wall Label Rule agrees: a column name is metadata, not a section heading. The only heading on the site the label voice is documented to own.",
   },
   {
     file: "src/components/home/hero-ask.tsx",
     rule: "focus-opt-out",
     reason:
-      "DESIGN.md:315 specifies the underline field's focus outright: \"Focus turns the rule Forest Ink with no ring.\" It is the one control the document gives its own treatment. Worth revisiting — a 1px border colour change is the weakest indicator on the site, and WCAG 2.4.11 wants more area than 672px of hairline — but that is a change to the design system, not drift from it.",
+      "DESIGN.md:317 specifies the underline field's focus outright: \"Focus turns the rule Forest Ink with no ring.\" It is the one control the document gives its own treatment. Worth revisiting — a 1px border colour change is the weakest indicator on the site, and WCAG 2.4.11 wants more area than 672px of hairline — but that is a change to the design system, not drift from it.",
   },
   {
     file: "src/app/layout.tsx",

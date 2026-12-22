@@ -94,14 +94,13 @@ export function ChatPageClient({
             <span>Reading</span>
             <Link
               href={`/blog/${contextSlug}`}
-              className="normal-case tracking-normal text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+              className="text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
               {contextTitle || contextSlug}
             </Link>
-            <span aria-hidden className="text-foreground/25">·</span>
             <Link
               href={`/blog/${contextSlug}`}
-              className="normal-case tracking-normal text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+              className="text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
               <span aria-hidden="true">←</span> Back to the essay
             </Link>
@@ -133,7 +132,7 @@ export function ChatPageClient({
                     onClick={() => void send(message.failedQuery ?? "")}
                     className="label-mono mt-3 block text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                   >
-                    Try again <span aria-hidden="true">→</span>
+                    Try again
                   </button>
                 )}
               </ChatBubbleMessage>
@@ -186,11 +185,11 @@ export function ChatPageClient({
           />
           <div className="flex items-center justify-between gap-3 pb-3">
             {isLoading ? (
-              <span className="label-mono normal-case tracking-normal" aria-live="polite">
+              <span className="label-mono" aria-live="polite">
                 Reading the essays…
               </span>
             ) : (
-              <span className="label-mono normal-case tracking-normal">Enter to send</span>
+              <span className="label-mono">Enter to send</span>
             )}
             <Button
               type="submit"

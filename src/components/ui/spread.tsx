@@ -59,7 +59,7 @@ export function Gloss({ n, label, children, href, external }: GlossProps) {
   const body = (
     <>
       <span className="gloss-label">
-        {n !== undefined && <span>{n} · </span>}
+        {n !== undefined && <span>{n}. </span>}
         {label}
       </span>
       {children}

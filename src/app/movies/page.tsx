@@ -26,7 +26,7 @@ export default function MoviesPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-14"
-          kicker="Garden · Watching"
+          kicker="Watching"
           title="Movies"
           blurb={
             <>

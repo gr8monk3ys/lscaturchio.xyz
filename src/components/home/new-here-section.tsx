@@ -25,7 +25,8 @@ interface NewHereSectionProps {
 
 interface Step {
   href: string;
-  label: string;
+  /** Only when the title alone does not say why this row is here. */
+  label?: string;
   title: string;
   blurb: string;
   cta: string;
@@ -89,8 +90,7 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
       ? { slug: lastRead.slug, title: lastRead.title, progress: lastReadProgress }
       : null;
 
-  // Three doorways in reading order: the work, then the person, then what is
-  // current. Rows on the paper, not a tray of cards.
+  // Three doorways: the writing, the person, and what is current. Rows on the paper, not a tray of cards.
   const steps: Step[] = [
     resumable
       ? {
@@ -103,7 +103,6 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
         }
       : {
           href: "/blog",
-          label: "Start with the writing",
           title: "Mostly arguments",
           blurb: `${spellCount(essayCount)} ${pluralize(
             essayCount,
@@ -114,14 +113,13 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
     recommendedHub
       ? {
           href: `/topics/${recommendedHub.slug}`,
-          label: "Then the thread",
+          label: "The thread you were on",
           title: recommendedHub.title,
           blurb: recommendedHub.description,
           cta: "Follow it",
         }
       : {
           href: "/about",
-          label: "Then the person",
           title: "Who is writing this",
           blurb:
             "An engineer and writer in Los Angeles who builds AI tools that show their sources.",
@@ -129,7 +127,6 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
         },
     {
       href: "/now",
-      label: "Then what is current",
       title: "What I'm doing now",
       blurb: "Reading, watching, and building, each line honestly dated.",
       cta: "See now",
@@ -145,7 +142,7 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
           <ol className="space-y-4">
             {popularPosts.map((post, index) => (
               <li key={post.slug}>
-                <Gloss label={`Most read · ${index + 1}`} href={`/blog/${post.slug}`}>
+                <Gloss label={["Most read", "Second", "Third"][index] ?? "Also read"} href={`/blog/${post.slug}`}>
                   {post.title}
                 </Gloss>
               </li>
@@ -156,46 +153,36 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
     >
       <h2 className="text-section-title">New here? Start with these.</h2>
 
-      {/* Numbered, because the order is the advice. */}
-      <LedgerRows items={steps} numbered className="mt-8 space-y-8">
-        {(step, entryNumber) => (
+      <LedgerRows items={steps} className="mt-8 space-y-8">
+        {(step) => (
           <li key={step.href}>
-            <Link
-              href={step.href}
-              prefetch={false}
-              className="group grid items-baseline gap-x-5 gap-y-1 sm:grid-cols-[2rem_1fr]"
-            >
-              <span className="text-card-title text-primary tabular-nums" aria-hidden>
-                {entryNumber}
+            <Link href={step.href} prefetch={false} className="group block">
+              {step.label && <span className="label-mono block">{step.label}</span>}
+              <span className="block text-card-title decoration-primary decoration-1 underline-offset-4 group-hover:underline">
+                {step.title}
               </span>
-              <span className="min-w-0">
-                <span className="label-mono block">{step.label}</span>
-                <span className="mt-1 block text-card-title decoration-primary decoration-1 underline-offset-4 group-hover:underline">
-                  {step.title}
-                </span>
-                <span className="text-lede mt-1 block text-muted-foreground">{step.blurb}</span>
+              <span className="text-lede mt-1 block text-muted-foreground">{step.blurb}</span>
 
-                {typeof step.progress === "number" && (
-                  <span className="mt-3 block max-w-xs">
+              {typeof step.progress === "number" && (
+                <span className="mt-3 block max-w-xs">
+                  <span
+                    className="block h-0.5 w-full bg-rule/25"
+                    role="img"
+                    aria-label={`Reading progress ${step.progress} percent`}
+                  >
                     <span
-                      className="block h-0.5 w-full bg-rule/25"
-                      role="img"
-                      aria-label={`Reading progress ${step.progress} percent`}
-                    >
-                      <span
-                        className="block h-0.5 bg-primary"
-                        style={{ width: `${step.progress}%` }}
-                      />
-                    </span>
-                    <span className="label-mono mt-1.5 block tabular-nums">
-                      {step.progress}% read
-                    </span>
+                      className="block h-0.5 bg-primary"
+                      style={{ width: `${step.progress}%` }}
+                    />
                   </span>
-                )}
-
-                <span className="label-mono mt-3 inline-block text-foreground underline-offset-4 transition-colors group-hover:text-primary group-hover:underline">
-                  {step.cta} <span aria-hidden="true">→</span>
+                  <span className="label-mono mt-1.5 block tabular-nums">
+                    {step.progress}% read
+                  </span>
                 </span>
+              )}
+
+              <span className="label-mono mt-2 inline-block text-primary underline decoration-1 underline-offset-4 transition-colors group-hover:text-foreground">
+                {step.cta}
               </span>
             </Link>
           </li>

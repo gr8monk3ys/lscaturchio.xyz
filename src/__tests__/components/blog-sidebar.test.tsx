@@ -224,7 +224,7 @@ describe('EssayContentsInline', () => {
     mountEssay('<h2>One</h2><h2>Two</h2><h3>Three</h3>');
     render(<EssayContentsInline slug="essay" />);
 
-    expect(screen.getByText(/On this page · 3 sections/)).toBeInTheDocument();
+    expect(screen.getByText(/On this page, 3 sections/)).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Table of contents' })).toBeInTheDocument();
   });
 });

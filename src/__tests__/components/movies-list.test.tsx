@@ -56,13 +56,12 @@ describe('MoviesList', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('renders the pinned favourites as a numbered list with review text', () => {
+  it('renders the pinned favourites with review text', () => {
     renderList();
 
     const favSection = screen.getByRole('heading', { name: 'The Four' }).closest('section');
     expect(favSection).not.toBeNull();
-    expect(screen.getByText('01')).toBeInTheDocument();
-    expect(screen.getByText('02')).toBeInTheDocument();
+    expect(screen.queryByText('01')).not.toBeInTheDocument();
     expect(screen.getByText(/It MOVED me\./)).toBeInTheDocument();
   });
 

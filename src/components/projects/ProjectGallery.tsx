@@ -120,7 +120,7 @@ export function ProjectGallery({ projects }: { projects: Product[] }): React.Rea
             card still previews it; the copy simply stops naming a gesture the
             reader hasn't got. */}
         <div className="label-mono hidden can-hover:block">
-          Hover to preview · press <span className="text-foreground">B</span> to keyboard-browse
+          Hover to preview, or press <span className="text-foreground">B</span> to keyboard-browse
         </div>
         <button
           type="button"
@@ -173,7 +173,7 @@ export function ProjectGallery({ projects }: { projects: Product[] }): React.Rea
             live region, which meant assistive tech met an unnamed panel whose
             contents silently changed. A preview of content that is already
             announced is decoration. */}
-        <aside aria-hidden="true" className="hidden lg:block">
+        <aside aria-label="Selected project" className="hidden lg:block">
           <div className="sticky top-24">
             <ProjectRail project={active} />
           </div>
@@ -263,14 +263,14 @@ function ProjectGalleryCard({
           </h2>
         </m.div>
 
-        <p className="label-mono mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <p className="label-mono mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-foreground">{project.title}</span>
           {[
             ...(project.categories || []).slice(0, 1).map((c) => PROJECT_CATEGORY_LABELS[c]),
             ...(project.status ? [PROJECT_STATUS_LABELS[project.status]] : []),
           ].map((bit) => (
             <span key={bit} className="text-muted-foreground">
-              · {bit}
+              {bit}
             </span>
           ))}
         </p>

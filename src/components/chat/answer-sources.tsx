@@ -31,7 +31,7 @@ export function AnswerSources({
           key={source.url}
           href={source.url}
           prefetch={false}
-          className="label-mono label-link normal-case tracking-normal text-start text-muted-foreground ink-underline transition-colors hover:text-primary"
+          className="label-mono label-link text-start text-muted-foreground ink-underline transition-colors hover:text-primary"
         >
           {source.title}
         </Link>

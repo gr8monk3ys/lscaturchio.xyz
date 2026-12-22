@@ -106,8 +106,6 @@ const handleGet = async (request: NextRequest): Promise<NextResponse> => {
                 color: GREEN,
                 fontSize: '16px',
                 fontWeight: 700,
-                textTransform: 'uppercase',
-                letterSpacing: '1.6px',
               }}
             >
               {label}

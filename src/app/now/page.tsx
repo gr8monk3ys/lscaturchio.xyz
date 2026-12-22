@@ -33,7 +33,7 @@ export default async function NowPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-12"
-          kicker="Garden · Now"
+          kicker="Now"
           title={<>What I&apos;m doing now</>}
           blurb={
             <>
@@ -42,7 +42,7 @@ export default async function NowPage() {
                 href="https://nownownow.com/about"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
               >
                 nownownow.com
               </a>
@@ -99,8 +99,8 @@ export default async function NowPage() {
           <section className="mb-16">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-section-title">Reading</h2>
-              <Link href="/books" className="label-mono label-link hover:text-primary">
-                All books <span aria-hidden="true">→</span>
+              <Link href="/books" className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground">
+                All books
               </Link>
             </div>
             <ul className="divide-y divide-border border-y border-border">
@@ -126,8 +126,8 @@ export default async function NowPage() {
           <section className="mb-16">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-section-title">Last watched</h2>
-              <Link href="/movies" className="label-mono label-link hover:text-primary">
-                All films <span aria-hidden="true">→</span>
+              <Link href="/movies" className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground">
+                All films
               </Link>
             </div>
             <ul className="divide-y divide-border border-y border-border">
@@ -163,8 +163,8 @@ export default async function NowPage() {
           <section className="mb-16">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-section-title">Writing</h2>
-              <Link href="/blog" className="label-mono label-link hover:text-primary">
-                All posts <span aria-hidden="true">→</span>
+              <Link href="/blog" className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground">
+                All posts
               </Link>
             </div>
             <ul className="divide-y divide-border border-y border-border">
@@ -174,7 +174,7 @@ export default async function NowPage() {
                     {post.title}
                   </Link>
                   {post.description ? (
-                    <p className="mt-1 text-sm text-muted-foreground">{post.description}</p>
+                    <p className="mt-1 text-lede text-muted-foreground">{post.description}</p>
                   ) : null}
                 </li>
               ))}
@@ -190,7 +190,7 @@ export default async function NowPage() {
           <ul className="space-y-3 text-muted-foreground">
             {nowData.thinkingAbout.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-primary mt-1">→</span>
+                <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-primary" />
                 <span>{item}</span>
               </li>
             ))}
@@ -205,7 +205,7 @@ export default async function NowPage() {
               href="https://sive.rs/nowff"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
             >
               /now page movement
             </a>

@@ -143,7 +143,7 @@ export function AskDrawer() {
               }}
               onBlur={() => setConfirmingReset(false)}
               aria-label="Confirm discarding this conversation"
-              className="label-mono inline-flex h-9 items-center justify-center px-2 normal-case tracking-normal text-primary transition-colors"
+              className="label-mono inline-flex h-9 items-center justify-center px-2 text-primary transition-colors"
             >
               Discard?
             </button>
@@ -228,7 +228,7 @@ export function AskDrawer() {
                       onClick={() => void send(message.failedQuery ?? "")}
                       className="label-mono label-link mt-3 text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                     >
-                      Try again <span aria-hidden="true">→</span>
+                      Try again
                     </button>
                   )}
                 </ChatBubbleMessage>
@@ -270,7 +270,7 @@ export function AskDrawer() {
             placeholder="Ask about the writing…"
             /* No focus classes: the global `:focus-visible` in globals.css
                draws the outline. The wrapper's `focus-within:border-primary`
-               stays as a second, ambient cue — DESIGN.md:315 grants the
+               stays as a second, ambient cue — DESIGN.md:317 grants the
                no-ring underline treatment to the masthead ask field by name,
                and this is a different component, so it takes the house
                indicator like everything else. */

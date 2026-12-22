@@ -143,7 +143,7 @@ export default function GardenPage() {
                   <h2 className="text-card-title text-foreground group-hover:text-primary">
                     {plot.title}
                   </h2>
-                  <span className="mt-1 block max-w-prose text-sm text-muted-foreground">
+                  <span className="mt-1 block max-w-prose text-lede text-muted-foreground">
                     {plot.blurb}
                   </span>
                 </span>
@@ -158,7 +158,7 @@ export default function GardenPage() {
 
         <section className="mt-14" aria-labelledby="garden-more">
           <span id="garden-more" className="label-mono block">
-            Also growing · {MORE.length} more pages
+            Also growing: {MORE.length} more pages
           </span>
           {/* `min-h-11` on phones: these fourteen links measured 15px tall,
               well under WCAG 2.5.8's 24px floor and the smallest tap targets
@@ -169,7 +169,7 @@ export default function GardenPage() {
                 <Link
                   href={item.href}
                   prefetch={false}
-                  className="label-mono label-link inline-flex items-center normal-case tracking-normal text-foreground ink-underline transition-colors hover:text-primary"
+                  className="label-mono label-link inline-flex items-center text-foreground ink-underline transition-colors hover:text-primary"
                 >
                   {item.name}
                 </Link>

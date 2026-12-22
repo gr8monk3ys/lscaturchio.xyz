@@ -28,7 +28,7 @@ export function filterByStage<T extends { stage?: BlogStage }>(
 }
 
 export const STAGE_LABELS: Record<BlogStage, { label: string; blurb: string }> = {
-  seedling: { label: "SEEDLING", blurb: "Rough notes, still forming." },
-  budding: { label: "BUDDING", blurb: "Developing, partially revised." },
-  evergreen: { label: "EVERGREEN", blurb: "Considered finished and maintained." },
+  seedling: { label: "Seedling", blurb: "Rough notes, still forming." },
+  budding: { label: "Budding", blurb: "Developing, partially revised." },
+  evergreen: { label: "Evergreen", blurb: "Considered finished and maintained." },
 };

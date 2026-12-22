@@ -20,7 +20,7 @@ function DiagramShell({
     <div className={cn("rounded-2xl border border-border/50 bg-card/50 p-6", className)}>
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="label-mono">
             {title}
           </div>
           {subtitle ? (
@@ -220,7 +220,7 @@ function FraudStreamDiagram() {
       subtitle="Transactions scored in-stream, masked before they are ever stored."
     >
       <SvgBase viewBox="0 0 980 240">
-        <Box x={24} y={78} w={190} h={86} title="Sources" subtitle="Mobile · POS · Online" />
+        <Box x={24} y={78} w={190} h={86} title="Sources" subtitle="Mobile, POS, online" />
         <Box x={240} y={78} w={190} h={86} title="Kafka" subtitle="Avro + Schema Registry" />
         <Box x={456} y={36} w={230} h={86} title="Spark Streaming" subtitle="Features + quality" tone="primary" />
         <Box x={456} y={150} w={230} h={70} title="Detection" subtitle="8 patterns, sub-second" />

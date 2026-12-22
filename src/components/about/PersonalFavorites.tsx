@@ -37,7 +37,7 @@ export function PersonalFavorites() {
   };
 
   return (
-    <section className="w-full px-4 md:px-6 py-12 lg:py-24">
+    <section className="w-full py-12 lg:py-24">
       <div className="w-full max-w-6xl mx-auto" ref={containerRef}>
         <m.div
           variants={containerVariants}
@@ -49,7 +49,7 @@ export function PersonalFavorites() {
             <span className="label-mono block">The essentials</span>
             <div className="flex gap-2 flex-col">
               <h2 className="text-section-title">
-                Personal Favorites
+                Personal favorites
               </h2>
               <p className="text-lg max-w-prose text-muted-foreground">
                 The small things that make me who I am.
@@ -57,12 +57,12 @@ export function PersonalFavorites() {
             </div>
           </m.div>
 
-          <div className="grid grid-cols-1 divide-border border-y border-border sm:grid-cols-2 sm:divide-x">
+          <div className="grid grid-cols-1 divide-border divide-y border-y border-border sm:grid-cols-2 sm:gap-x-12 sm:divide-y-0 sm:border-b-0">
             {favorites.map((favorite) => (
               <m.div
                 key={favorite.label}
                 variants={itemVariants}
-                className="px-5 py-6"
+                className="py-5 sm:border-b sm:border-border"
               >
                 <p className="label-mono">
                   {favorite.label}

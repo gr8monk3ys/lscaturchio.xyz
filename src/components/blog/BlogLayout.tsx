@@ -105,42 +105,20 @@ export function BlogLayout({
           {previousPathname && <BackButton />}
           <article>
             <header className="flex flex-col">
-              {/* Wall-label meta line: date · reading time · tags · views */}
-              {/* Every separator travels with the item *after* it.
-                  These used to be standalone flex children, so a `·` could be
-                  the last thing on a wrapped line: at 390px this row rendered
-                  "FEBRUARY 11, 2026 · 7 MIN · PHILOSOPHY · ATTENTION ·" and
-                  broke, leaving the dot hanging. The tag loop already got this
-                  right by keeping each tag with its own trailing dot; the three
-                  group separators did not. A leading separator cannot orphan,
-                  because it has something glued to its right. */}
-              <div className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {/* Date, reading time, tags, stage, views: set apart by space. */}
+              <div className="label-mono flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <span className="inline-flex items-center gap-x-3">
-                  <span aria-hidden className="text-foreground/25">·</span>
-                  <span>{post.readingTimeMinutes} min</span>
-                </span>
-                {post.tags.length > 0 && (
-                  <>
-                    {post.tags.map((tag) => (
-                      <span key={tag} className="inline-flex items-center gap-x-3">
-                        <span aria-hidden className="text-foreground/25">·</span>
-                        <Link
-                          href={`/tag/${encodeURIComponent(tag)}`}
-                          className="label-link transition-colors hover:text-primary"
-                        >
-                          {tag}
-                        </Link>
-                      </span>
-                    ))}
-                  </>
-                )}
-                {post.stage && (
-                  <span className="inline-flex items-center gap-x-3">
-                    <span aria-hidden className="text-foreground/25">·</span>
-                    <StageBadge stage={post.stage} />
-                  </span>
-                )}
+                <span>{post.readingTimeMinutes} min</span>
+                {post.tags.map((tag) => (
+                  <Link
+                    key={tag}
+                    href={`/tag/${encodeURIComponent(tag)}`}
+                    className="label-link transition-colors hover:text-primary"
+                  >
+                    {tag}
+                  </Link>
+                ))}
+                {post.stage && <StageBadge stage={post.stage} />}
                 <ViewCounter slug={slug} />
               </div>
 
@@ -158,16 +136,14 @@ export function BlogLayout({
 
               {/* Byline as a wall label: the reader who arrived mid-essay
                   should leave knowing who wrote it without hunting. */}
-              <p className="label-mono mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 xl:hidden">
+              <p className="label-mono mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 xl:hidden">
                 <span className="text-foreground">Lorenzo Scaturchio</span>
-                <span aria-hidden className="text-foreground/25">·</span>
                 <span>Los Angeles</span>
-                <span aria-hidden className="text-foreground/25">·</span>
                 <Link
                   href="/about"
                   className="label-link text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                 >
-                  About the author <span aria-hidden="true">→</span>
+                  About the author
                 </Link>
               </p>
 
@@ -225,21 +201,18 @@ export function BlogLayout({
                 before the first sentence of this one, on a header that already
                 pushed the essay past the first screen. It is server-rendered,
                 so it is also the way onward when the related-essays request
-                below fails or JavaScript is off. Separators stay `·`, like the
-                byline row, so two hubs read as two destinations. */}
+                below fails or JavaScript is off. */}
             {relatedHubs.length > 0 && (
-              <p className="label-mono mt-12 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="label-mono mt-12 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="text-foreground/70">Explore</span>
                 {relatedHubs.map((hub) => (
-                  <span key={hub.slug} className="inline-flex items-center gap-x-3">
-                    <span aria-hidden className="text-foreground/25">·</span>
-                    <Link
+                  <Link
+                      key={hub.slug}
                       href={`/topics/${hub.slug}`}
                       className="label-link text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                     >
                       {hub.title}
                     </Link>
-                  </span>
                 ))}
               </p>
             )}

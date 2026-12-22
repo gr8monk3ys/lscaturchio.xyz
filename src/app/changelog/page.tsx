@@ -100,8 +100,8 @@ export default async function ChangelogPage() {
                         <h4 className="font-medium leading-tight">{item.title}</h4>
                         <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
                         {item.tags?.length ? (
-                          <p className="label-mono mt-3 normal-case tracking-normal text-muted-foreground">
-                            {item.tags.join("  ·  ")}
+                          <p className="label-mono mt-3 text-muted-foreground">
+                            {item.tags.join(", ")}
                           </p>
                         ) : null}
                       </li>

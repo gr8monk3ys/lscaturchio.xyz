@@ -56,7 +56,7 @@ export function SeriesNavigation({
     <section className="mt-8 border-t border-border pt-6" aria-label="Series">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="label-mono">
-          Series · <span>{`Part ${currentOrder} of ${seriesPosts.length}`}</span>
+          {`Part ${currentOrder} of ${seriesPosts.length}`}
         </span>
         <h3 className="text-card-title">
           {seriesName} Series
@@ -100,7 +100,7 @@ export function SeriesNavigation({
             >
               <span aria-hidden="true" className="text-muted-foreground">← </span>
               <span className="sr-only">Previous</span>
-              <span aria-hidden className="normal-case tracking-normal">Previous · {prevPost.title}</span>
+              <span aria-hidden>Previous: {prevPost.title}</span>
             </Link>
           ) : (
             <span />
@@ -111,8 +111,7 @@ export function SeriesNavigation({
               className="label-mono label-link min-w-0 text-right text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
               <span className="sr-only">Next</span>
-              <span aria-hidden className="normal-case tracking-normal">Next · {nextPost.title}</span>
-              <span aria-hidden="true" className="text-muted-foreground"> →</span>
+              <span aria-hidden>Next: {nextPost.title}</span>
             </Link>
           )}
         </div>

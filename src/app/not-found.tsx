@@ -20,7 +20,7 @@ export default function NotFound() {
   return (
     <Container className="flex min-h-[72vh] items-center">
       <div className="w-full max-w-2xl">
-        <span className="label-mono block">Gallery · Error 404</span>
+        <span className="label-mono block">Error 404</span>
 
         <h1 className="mt-5 text-display">
           This room is empty.

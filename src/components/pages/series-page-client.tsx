@@ -29,7 +29,7 @@ export function SeriesPageClient({ allSeries }: { allSeries: Series[] }) {
         <div className="max-w-6xl mx-auto">
           {/* Header — gallery masthead */}
           <header className="mb-12">
-            <span className="label-mono block">Garden · Series</span>
+            <span className="label-mono block">Series</span>
             <h1 className="mt-4 text-page-title">
               Blog Series
             </h1>
@@ -60,7 +60,7 @@ export function SeriesPageClient({ allSeries }: { allSeries: Series[] }) {
       <div className="max-w-6xl mx-auto">
           {/* Header — gallery masthead */}
           <header className="mb-12">
-            <span className="label-mono block">Garden · Series</span>
+            <span className="label-mono block">Series</span>
             <h1 className="mt-4 text-page-title">
               Blog Series
             </h1>
@@ -81,7 +81,7 @@ export function SeriesPageClient({ allSeries }: { allSeries: Series[] }) {
                   <p className="label-mono mt-2">
                     {series.totalPosts}{" "}
                     {series.totalPosts === 1 ? "part" : "parts"}
-                    {"  ·  "}
+                    {", "}
                     {series.totalReadingTime} min total
                   </p>
                 </div>
@@ -97,7 +97,7 @@ export function SeriesPageClient({ allSeries }: { allSeries: Series[] }) {
                       {/* Post Number */}
                       <div className="shrink-0">
                         <span className="text-section-title tabular-nums text-muted-foreground group-hover:text-primary transition-colors">
-                          {String(post.seriesOrder).padStart(2, "0")}
+                          {post.seriesOrder}
                         </span>
                       </div>
 

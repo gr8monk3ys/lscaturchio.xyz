@@ -36,10 +36,10 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   "ai-ml": "AI/ML",
-  "web-apps": "Web Apps",
+  "web-apps": "Web apps",
   tools: "Tools",
-  "open-source": "Open Source",
-  "data-science": "Data Science",
+  "open-source": "Open source",
+  "data-science": "Data science",
   games: "Games",
 };
 

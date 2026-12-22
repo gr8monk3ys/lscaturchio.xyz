@@ -79,10 +79,10 @@ typography:
     letterSpacing: "normal"
   label:
     fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.72rem"
-    fontWeight: 600
+    fontSize: "0.875rem"
+    fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: "0.14em"
+    letterSpacing: "normal"
   note-ref: { fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif", fontSize: "0.62em", fontWeight: 700 }
 rounded:
   none: "0px"
@@ -172,7 +172,7 @@ The system is set against three things it replaced or refused. It is not the rul
 - One paper ground, warm off-white (#f6f4ee) under a fixed 3.5% noise grain; night is the same page at hue 220.
 - Three columns per spread (folio, text, margin), each opened by one 2px top rule; no boxes.
 - The hand is the brand: page titles, section titles and every margin gloss are in Lorenzo Hand, in Forest Ink.
-- A book serif (Source Serif 4) for statements, ledes and essays; Public Sans for the interface and the tracked folio labels.
+- A book serif (Source Serif 4) for statements, ledes and essays; Public Sans for the interface and the folio labels, in sentence case.
 - Glosses hang on a 1px ochre rule (#795a25) and are pointed at by superscript note numbers in the text.
 - Flat: no decorative shadow anywhere; hover is colour, not lift.
 
@@ -214,7 +214,7 @@ A warm, low-chroma paper palette with one green ink for the hand and for links, 
 **Body Font:** Public Sans (with ui-sans-serif, system-ui fallback): the interface voice; navigation, controls, folios, labels and note numbers.
 **Mono Font:** IBM Plex Mono, for code only. The `label-mono` utility keeps its old name but is set in Public Sans.
 
-**Character:** A hand that speaks, a book serif that reads, and a plain tracked sans that files. The handwriting carries the personality and is the only decorative element; the serif makes the text column feel like a printed page; the sans stays small and out of the way.
+**Character:** A hand that speaks, a book serif that reads, and a plain sans that files. The handwriting carries the personality and is the only decorative element; the serif makes the text column feel like a printed page; the sans stays small and out of the way.
 
 ### Hierarchy
 - **Display** (Lorenzo Hand, clamp(2.4rem, 5.2vw, 4.9rem), 1.1, -0.035em): the home greeting only, in Forest Ink, written in line by line.
@@ -225,7 +225,7 @@ A warm, low-chroma paper palette with one green ink for the hand and for links, 
 - **Statement** (Source Serif 4 400, clamp(1.2rem, 1.55vw, 1.45rem), 1.55, `text-wrap: pretty`): the paragraphs a spread opens on and the blurb under a page title, capped near 34em.
 - **Lede** (Source Serif 4 400, 1.125rem, 1.6): a row's description under its title, clamped to two or three lines.
 - **Body** (Public Sans 400, 1rem, 1.65): interface copy. Essays set in Source Serif 4 at `prose-lg`, headings in the hand.
-- **Label** (Public Sans 600, 0.72rem, 0.14em tracking, uppercase, tabular numerals): folios, dates, counts, field labels, footer column names. Ink Muted; Gloss Ochre when it heads a gloss.
+- **Label** (Public Sans 500, 0.875rem, sentence case, no tracking, tabular numerals): folios, dates, counts, field labels, footer column names. Ink Muted; Gloss Ochre when it heads a gloss.
 - **Note ref** (Public Sans 700, 0.62em, superscript, Forest Ink): the number in the text that links to `#gloss-n`.
 
 ### Named Rules
@@ -252,9 +252,11 @@ The page head (`PageHead`) is the same grammar at the top of an index route: the
 
 The home page and the footer sit in an 84rem frame with clamp(1.25rem, 4vw, 4.5rem) inline padding; other routes use the shared widths in `lib/page-width.ts` (42 / 56 / 72rem). The fixed header is 80px, full-bleed, closed by a Hairline; below `md` a 64px mobile bar replaces it. Breakpoints are Tailwind's defaults (sm 640, md 768, lg 1024, xl 1280, 2xl 1536).
 
-Lists are stacked rows, not tiles: a label line (date · minutes · topic), a hand title, a serif lede, separated by space or a hairline. Right-to-left scripts and long translations are a product commitment: rows flex-wrap, text never takes a fixed width, and every spread collapses to one column.
+Lists are stacked rows, not tiles: a label line (date, minutes, topic), a hand title, a serif lede, separated by space or a hairline. Right-to-left scripts and long translations are a product commitment: rows flex-wrap, text never takes a fixed width, and every spread collapses to one column.
 
 ### Named Rules
+**The Marked-Up Picture Rule.** On the home page a project's picture fills the text column, and its figures are handwritten in the margin level with it, with one drawn ochre arrow from the first note to the picture (`lg` and up). It is the one flourish; it is not repeated on other pages.
+
 **The Margin Is the Receipt Rule.** The margin column holds evidence and asides for the text beside it: a portrait, a source, the essay's stage, the thread it belongs to, what I am building or reading. It is not a sidebar of navigation or promotion.
 
 **The Measure Rule.** Running text caps at 65–75 characters per line, measured with the DOM rather than inferred from the unit. The essay column is `max-w-xl` (576px), measured at p50 66–69 / p90 71–73 / max 76 characters across two essays. `ch` units overshoot in a proportional face; check a measure with per-character `Range` rects. Labels and captions are exempt.
@@ -382,15 +384,17 @@ menu, menu-bar, drawer, lightbox, palette, grain, skip-link. A numeric `z-*` on 
 - **Do** open each column with its one 2px top rule (Forest Ink over folio and margin, Ink over text) and use 1px Hairline for everything else.
 - **Do** put sources, status and asides in the margin as `Gloss` notes, and point at them from the text with `NoteRef` only when the gloss is rendered.
 - **Do** set titles and glosses in Lorenzo Hand in Forest Ink, prose in Source Serif 4 (`text-statement`, `text-lede`, essays), and the interface in Public Sans.
-- **Do** set dates, counts, folios and column names in the label voice (Public Sans 600, 0.72rem, 0.14em, uppercase, tabular).
+- **Do** set dates, counts, folios and column names in the label voice (Public Sans 500, 0.875rem, sentence case, tabular).
 - **Do** build lists as stacked rows: label line, hand title, serif lede.
 - **Do** keep night the same edition: tokens only, inks lifted, page at hue 220.
 - **Do** collapse to one column below `md`, flex-wrap label rows, and avoid fixed text widths.
 
 ### Don't:
+- **Don't** set a label in capitals or track it out, join facts with a `·`, or number rows whose order means nothing. `design-drift.test.ts` fails the first two.
+- **Don't** put an arrow after a link. A link is underlined; only `LinkArrow`'s `↗` says something, that the click leaves the site. The drawn arrows from a margin note to a picture are handwriting, not controls, and live on the home page's case studies only.
 - **Don't** box content: no cards, tiles, plates or ruled cell grids; structure is columns, rules and space.
 - **Don't** add shadows to content at rest or on hover, or reintroduce neumorphic, inset or glassy card surfaces.
-- **Don't** stack a small uppercase label above a heading as an eyebrow; the folio column names the section, and below `md` it is dropped.
+- **Don't** stack a small label above a heading as an eyebrow; the folio column names the section, and below `md` it is dropped.
 - **Don't** use Gloss Ochre for anything but margin-note apparatus, or add a third accent; the signal colours are for status only.
 - **Don't** set the handwriting in body copy, controls or labels, or set prose in Public Sans.
 - **Don't** fill the margin with navigation, promotion or decoration; it holds receipts.

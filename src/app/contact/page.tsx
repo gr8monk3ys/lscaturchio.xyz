@@ -90,7 +90,7 @@ export default function Contact() {
           ].map((row) => (
             <li key={row.label} className="py-5">
               <h2 className="text-card-title">{row.label}</h2>
-              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{row.blurb}</p>
+              <p className="text-lede mt-1 max-w-2xl text-muted-foreground">{row.blurb}</p>
             </li>
           ))}
         </ul>
@@ -98,7 +98,7 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-section-title">Fastest way to get a useful reply</h2>
-            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <ul className="mt-4 space-y-3 text-lede text-muted-foreground">
               <li>Describe the outcome you want, not just the tool you want to use.</li>
               <li>Mention the data, systems, or constraints that make the problem real.</li>
               <li>Include timing if there is a real decision deadline.</li>
@@ -108,11 +108,11 @@ export default function Contact() {
 
           <div>
             <h2 className="text-section-title">Response expectations</h2>
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-4 text-lede text-muted-foreground">
               I usually reply within one to two business days. Remote worldwide. If something is
               urgent, say why and when the decision needs to happen.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-4 text-lede text-muted-foreground">
               Prefer async? Send a short brief and I&apos;ll tell you what I would do first, what I
               would de-risk, and whether the scope makes sense before you commit to a bigger build.
             </p>

@@ -65,12 +65,7 @@ export function EssayRows({ posts }: { posts: BlogPreview[] }) {
                 click. */}
             <span className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
-              {post.stage && (
-                <>
-                  <span aria-hidden className="text-foreground/25">·</span>
-                  <StageBadge stage={post.stage} />
-                </>
-              )}
+              {post.stage && <StageBadge stage={post.stage} />}
             </span>
 
             {/* An `h3` on the ramp, not a `<span>` at body size. The heading
@@ -85,7 +80,7 @@ export function EssayRows({ posts }: { posts: BlogPreview[] }) {
 
             {/* `max-w-prose`, per the Measure Rule: this ran the full 1152px,
                 measured at 121 characters per line at 1440px. */}
-            <span className="mt-1 block max-w-prose text-sm text-muted-foreground line-clamp-2">
+            <span className="mt-1 block max-w-prose text-lede text-muted-foreground line-clamp-2">
               {post.description}
             </span>
           </Link>

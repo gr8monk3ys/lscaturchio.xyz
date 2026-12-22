@@ -109,7 +109,7 @@ function Footer() {
 
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border py-6 text-center md:flex-row">
         <p className="label-mono">
-          © {currentYear} · Los Angeles · A garden, not a homepage
+          © {currentYear} Los Angeles. A garden, not a homepage.
         </p>
         {/* Named, like the other eight landmarks on the page. A landmark
             list that reads Primary, Writing, Work, Garden, About,

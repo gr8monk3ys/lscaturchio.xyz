@@ -81,7 +81,7 @@ export function Interests() {
             <span className="label-mono block">What I love</span>
             <div className="flex gap-2 flex-col">
               <h2 className="text-section-title">
-                Interests & Hobbies
+                Interests and hobbies
               </h2>
               <p className="max-w-2xl text-lg">
                 A glimpse into what keeps me curious and motivated beyond the code.
@@ -103,7 +103,7 @@ export function Interests() {
                   {interest.description}
                 </p>
                 <p className="label-mono mt-4">
-                  {interest.tags.join("  ·  ")}
+                  {interest.tags.join(", ")}
                 </p>
               </m.div>
             ))}
