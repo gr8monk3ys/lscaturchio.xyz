@@ -145,26 +145,35 @@ for (const engine of ENGINES) {
     }
     const sizes = await page.evaluate(() => [...window.__sizes]);
     check("tilting the card does not rebuild its paper", sizes.length === 1, sizes.join(" "));
-    const perFrame = await page.evaluate(
-      (ms) =>
-        new Promise((done) => {
-          // First frame of the turn to the last one inside it. A slow
-          // machine's last frame can land after the turn, when the hidden
-          // face is brought up to date, and that is not a turning frame.
-          const seen = [];
-          const t0 = performance.now();
-          document.getElementById("card").click();
-          const tick = () => {
-            if (performance.now() - t0 < ms) {
-              seen.push(window.__draws);
-              requestAnimationFrame(tick);
-            } else done((seen.at(-1) - seen[0]) / Math.max(1, seen.length - 1));
-          };
-          requestAnimationFrame(tick);
-        }),
-      FLIP_MS - 40
-    );
-    check("a turn paints only the face you can see", perFrame <= 1.35, `${perFrame.toFixed(2)} paints a frame`);
+    // Turn by turn until there are enough turning frames to judge: a slow
+    // machine draws only two or three in one turn.
+    let frames = 0;
+    let paints = 0;
+    for (let turn = 0; turn < 8 && frames < 8; turn++) {
+      const [f, p] = await page.evaluate(
+        (ms) =>
+          new Promise((done) => {
+            // First frame of the turn to the last one inside it. A slow
+            // machine's last frame can land after the turn, when the hidden
+            // face is brought up to date, and that is not a turning frame.
+            const seen = [];
+            const t0 = performance.now();
+            document.getElementById("card").click();
+            const tick = () => {
+              if (performance.now() - t0 < ms) {
+                seen.push(window.__draws);
+                requestAnimationFrame(tick);
+              } else done(seen.length ? [seen.length - 1, seen.at(-1) - seen[0]] : [0, 0]);
+            };
+            requestAnimationFrame(tick);
+          }),
+        FLIP_MS - 40
+      );
+      frames += f;
+      paints += p;
+      await page.waitForTimeout(SETTLE);
+    }
+    check("a turn paints only the face you can see", frames > 0 && paints > 0 && paints / frames <= 1.35, `${paints} paints in ${frames} frames`);
     await page.waitForTimeout(SETTLE);
     await page.setViewportSize({ width: 500, height: 640 });
     await page.waitForTimeout(500);
@@ -213,7 +222,9 @@ for (const engine of ENGINES) {
       Math.max(0, ...s.slice(1).map(([t, a], i) => {
         let d = Math.abs(a - s[i][1]);
         if (d > 180) d = 360 - d;
-        return d / Math.max(1, (t - s[i][0]) / 16.7);
+        // The page's step for a frame shows in the next frame's reading, so a
+        // long frame may be the one before.
+        return d / Math.max(1, (t - s[i][0]) / 16.7, i ? (s[i][0] - s[i - 1][0]) / 16.7 : 0);
       }));
     await page.mouse.move(b.x + b.width / 2, b.y + 60);
     await page.waitForTimeout(400);
@@ -221,7 +232,8 @@ for (const engine of ENGINES) {
     await page.waitForTimeout(40);
     await page.mouse.move(b.x + b.width - 6, b.y + b.height / 2);
     const enter = jump(await rec);
-    check("the card leans toward the pointer, it does not snap", enter < 2, `${enter.toFixed(2)} degrees in a frame`);
+    if (enter === 0) note(`${engine}: no mouse on this host, so there is no lean to measure`);
+    else check("the card leans toward the pointer, it does not snap", enter < 2, `${enter.toFixed(2)} degrees in a frame`);
     await page.waitForTimeout(300);
     rec = record(FLIP_MS + 160);
     await page.waitForTimeout(30);
