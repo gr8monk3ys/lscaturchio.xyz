@@ -49,7 +49,7 @@ footer{background:var(--forest);color:#e4efe7;position:relative;z-index:3;paddin
 @media(max-width:60rem){.lay{display:block;margin-top:0}header nav{display:none}.menu{display:block;border:1.5px solid var(--forest);background:none;height:2.75rem;padding:0 1rem;font-weight:500;color:var(--forest)}
  .disc{height:25rem;overflow:hidden;margin-top:1.6rem}.pin{position:relative;height:25rem;min-height:0}.pin .wheel{width:50rem;right:-25rem}.thread{left:0}.thread::before{left:4px}
  .hero{min-height:0;padding:1.4rem 0 0;display:block}.col{padding:0 1.25rem}section{padding:4rem 0}h1{font-size:3.15rem}.col.top{order:-1}.pj .b{grid-template-columns:1fr;gap:1rem}.me{grid-template-columns:1fr}footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}
- .phone-first{display:contents}}
+ .ask input{font-size:1.4rem;letter-spacing:-.04em}.ask button{padding:0 1.1rem}}
 `;
 const themeColor={technology:'var(--azur)',money:'#b67f0e',philosophy:'var(--forest)'};
 const footer=`<footer><div class="g"><div><p class="hand">Lorenzo Scaturchio</p><p>Los Angeles</p></div>${C.footer.map(([h,l])=>`<div><b>${h}</b><ul>${l.map(x=>`<li><a href="#">${x}</a></li>`).join('')}</ul></div>`).join('')}</div></footer>`;
