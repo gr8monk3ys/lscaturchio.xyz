@@ -288,7 +288,7 @@ baseline stays current.
 ## Deployment Notes
 
 - Production deploys target Vercel from `main`
-- CI runs lint, knip, type-check, unit tests with coverage thresholds, Playwright e2e, build, and Lighthouse; CodeQL scans on pushes to `main` and monthly
+- CI runs lint, knip, type-check, unit tests with coverage thresholds, Playwright e2e, build, and Lighthouse; CodeQL default setup also scans weekly
 - Post-deploy smoke and the scheduled uptime probe are separate safety nets:
   the smoke job only runs on push to `main`, so a dependency that rots
   *between* deploys is invisible to it (see Monitoring below)
