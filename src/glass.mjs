@@ -31,7 +31,7 @@ const css=`@font-face{font-family:Ysabeau;src:url(fonts/ysabeau-latin-wght-norma
 body{background:var(--stone);color:var(--on);font:450 1.25rem/1.5 var(--body)}
 header{height:4.75rem;display:flex;align-items:center;gap:2.2rem;padding:0 clamp(1.25rem,5vw,5rem);background:var(--stone-2)}header .hand{font-size:1.5rem;text-decoration:none;margin-right:auto;white-space:nowrap}header nav{display:flex;gap:1.6rem}header nav a{text-decoration:none;font-weight:600;font-size:1.125rem}header nav a:hover{text-decoration:underline;text-underline-offset:.3em}.menu{display:none}
 .win{position:relative;background:radial-gradient(90% 80% at 50% 45%,#55655f,var(--stone-2) 85%);padding:clamp(2.2rem,5vh,3.6rem) clamp(1.25rem,5vw,5rem) 0}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3rem,5.4vw,5.6rem);align-items:end;max-width:84rem;margin:0 auto;height:min(76vh,43rem);font-size:clamp(3rem,6.5vw,6.35rem);line-height:1}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3rem,5.4vw,5.6rem);align-items:end;max-width:84rem;margin:0 auto;height:min(76vh,43rem);font-size:clamp(2.6rem,5.35vw,5.5rem);line-height:1;white-space:nowrap}
 .w{display:block;position:relative;height:84%;border:9px solid var(--lead);border-bottom-width:12px;border-radius:50vw 50vw 0 0;overflow:hidden;background:url(glass/hero.svg) center bottom/auto 118%;color:var(--forest);text-align:center}
 .w:nth-child(1){background-position:0 100%}.w:nth-child(3){background-position:100% 100%}.w:nth-child(2){height:100%}
 .w b{display:block;font-weight:700;position:absolute;left:0;right:0;bottom:7.6rem;background:linear-gradient(100deg,#e3f3e8,#fbfffb 50%,#dcefe2);border-block:9px solid var(--lead);padding:1.7rem 0 1.2rem}

@@ -5,11 +5,11 @@ const css=`@font-face{font-family:Vollkorn;src:url(fonts/vollkorn-latin-wght-nor
 body{background:var(--panel-2);color:var(--on);font:420 1.1875rem/1.55 var(--body)}
 .au{position:relative;isolation:isolate;background:var(--gold)}.au>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 header{display:flex;align-items:center;gap:1.8rem;padding:1.15rem clamp(1.25rem,3vw,2.75rem);background:var(--panel-2)}header .hand{font-size:1.5rem;color:var(--gold-hi);text-decoration:none;margin-right:auto;white-space:nowrap}header nav{display:flex;gap:1.7rem}header nav a{text-decoration:none;font-weight:500}header nav a:hover{text-decoration:underline;text-underline-offset:.3em}.menu{display:none}
-.altar{padding:clamp(1rem,1.6vw,1.6rem);perspective:2200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);gap:clamp(1rem,1.6vw,1.6rem);min-height:calc(100vh - 4.4rem)}
+.altar{padding:clamp(1rem,1.6vw,1.6rem);perspective:2200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.45fr) minmax(0,1fr);gap:clamp(1rem,1.6vw,1.6rem);min-height:min(calc(100vh - 4.4rem),58rem)}
 .wing{background:linear-gradient(170deg,#1d5a3e,var(--panel) 40%,#12402b);padding:clamp(1.4rem,2.1vw,2.2rem);display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(8,28,18,.6),inset 0 3px 14px rgba(5,22,14,.55)}
 .field{position:relative;display:grid;place-items:center;text-align:center;min-height:34rem}
-h1{font-size:clamp(3.6rem,7.2vw,7rem);line-height:.98;color:var(--ink);text-shadow:0 1px 0 rgba(255,236,170,.75)}h1 span{display:block}
-.st{font-size:clamp(1.2rem,1.52vw,1.5rem);line-height:1.46}.st a,.lk{color:var(--gold-hi);text-underline-offset:.22em;text-decoration-thickness:1.5px}
+h1{font-size:clamp(3.6rem,6.9vw,6.9rem);line-height:.98;color:var(--ink);text-shadow:0 1px 0 rgba(255,236,170,.75)}h1 span{display:block}
+.st{font-size:clamp(1.25rem,1.62vw,1.7rem);line-height:1.44}.st a,.lk{color:var(--gold-hi);text-underline-offset:.22em;text-decoration-thickness:1.5px}
 .low{margin-top:auto;padding-top:2rem}
 .ask label{font-size:2rem;color:var(--gold-hi);display:block}.ask input{width:100%;border:0;border-bottom:2px solid var(--gold);background:rgba(6,28,18,.45);color:#fff;height:3.4rem;padding:0 .9rem;margin-top:.9rem;font-size:1.125rem;outline-offset:3px}.ask input::placeholder{color:var(--on-2);opacity:1}.ask button{margin-top:.8rem;border:0;background:var(--gold);color:var(--ink);font-weight:700;height:3rem;padding:0 1.6rem}.ask input:focus-visible,.ask button:focus-visible,a:focus-visible{outline:3px solid var(--gold-hi)}
 .qs li{margin-top:.5rem}.qs a{color:var(--on-2);text-underline-offset:.25em}
@@ -39,11 +39,11 @@ void main(){vec2 q=vec2(u.x,1.-u.y)*R,e=1./R;vec2 t=vec2(u.x,1.-u.y);
  float a=texture2D(H,t-vec2(e.x,0)).r,b=texture2D(H,t+vec2(e.x,0)).r,c=texture2D(H,t-vec2(0,e.y)).r,d=texture2D(H,t+vec2(0,e.y)).r;
  vec2 sq=q/(D*150.);vec2 id=floor(sq);vec2 fr=fract(sq);float edge=min(min(fr.x,1.-fr.x),min(fr.y,1.-fr.y));
  vec2 lean=(vec2(h(id),h(id+7.))-.5)*.05;vec2 w=vec2(n(q/(D*70.)),n(q/(D*70.)+40.))-.5;
- vec3 N=normalize(vec3((a-b)*2.6+lean.x+w.x*.13+(n(q/(D*2.2))-.5)*.05,(c-d)*2.6+lean.y+w.y*.13+(n(q/(D*2.2)+9.)-.5)*.05,1.));
+ vec3 N=normalize(vec3((a-b)*3.3+lean.x+w.x*.13+(n(q/(D*2.2))-.5)*.05,(c-d)*3.3+lean.y+w.y*.13+(n(q/(D*2.2)+9.)-.5)*.05,1.));
  vec2 toL=(L.xy-q)/(D*S);vec3 l=normalize(vec3(toL,L.z)),v=vec3(0,0,1),hv=normalize(l+v);
  float nl=max(dot(N,l),0.),sp=pow(max(dot(N,hv),0.),26.),sh=pow(max(dot(N,hv),0.),190.);
- vec3 deep=vec3(.50,.29,.07),mid=vec3(.86,.62,.21),hi=vec3(1.,.90,.58);
- vec3 col=mix(deep,mid,smoothstep(.12,.86,nl));col=mix(col,hi,sp*.62)+vec3(1.,.95,.75)*sh*.35;
+ vec3 deep=vec3(.50,.29,.07),mid=vec3(.86,.62,.21),hi=vec3(1.,.90,.68);
+ vec3 col=mix(deep,mid,smoothstep(.12,.86,nl));col=mix(col,hi,sp*.62)+vec3(1.,.93,.86)*sh*.28;
  float seam=smoothstep(.018,.0,edge)*.55;col=mix(col,col*vec3(.93,.80,.62),seam);
  float worn=smoothstep(.80,.93,n(q/(D*26.))*.62+n(q/(D*5.))*.38);col=mix(col,vec3(.60,.27,.15),worn*.55);
  gl_FragColor=vec4(col,1.);}\`));
@@ -56,7 +56,7 @@ function tool(w,h,d){const c=mk(w*d,h*d),x=c.getContext('2d');x.fillStyle='#8080
  const petals=(cx,cy,R,n,r)=>{for(let i=0;i<n;i++){const a=i/n*2*Math.PI,X=cx+Math.cos(a)*R,Y=cy+Math.sin(a)*R;for(let j=0;j<6;j++){const b=a+j/6*2*Math.PI;dot(X+Math.cos(b)*r*2.1,Y+Math.sin(b)*r*2.1,r)}dot(X,Y,r*1.1)}};
  return{c,dot,ring,line,petals,w,h,d}}
 const rnd=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
-function hero(T,c){const f=document.querySelector('.field').getBoundingClientRect(),b=c.getBoundingClientRect(),cx=f.left-b.left+f.width/2,cy=f.top-b.top+f.height/2,R=Math.min(f.width*.44,f.height*.44);
+function hero(T,c){const f=document.querySelector('.field').getBoundingClientRect(),b=c.getBoundingClientRect(),cx=f.left-b.left+f.width/2,cy=f.top-b.top+f.height/2,R=Math.min(f.width*.42,f.height*.40);
  const k=R/330;T.line(cx,cy,R);T.ring(cx,cy,R+9*k,2.6*k,8*k);T.petals(cx,cy,R+30*k,Math.round(44),3.1*k);T.ring(cx,cy,R+51*k,2.6*k,8*k);T.line(cx,cy,R+60*k);T.ring(cx,cy,R+70*k,5*k,15*k);
  const n=88;for(let i=0;i<n;i++){const a=i/n*2*Math.PI-Math.PI/2,E=window.MINS[i],l=(30+E*17)*k;for(let r=0;r<l;r+=8.5*k){const Q=R+92*k+r;T.dot(cx+Math.cos(a)*Q,cy+Math.sin(a)*Q,(3.1-1.5*r/l)*k)}T.dot(cx+Math.cos(a)*(R+92*k+l+6*k),cy+Math.sin(a)*(R+92*k+l+6*k),4.4*k)}
  for(let r=R+520*k;r<Math.max(T.w,T.h);r+=46)T.ring(cx,cy,r,1.7,13,(r%2))}
@@ -70,12 +70,12 @@ const lat=(()=>{const a=new Float32Array(65536);for(let i=0;i<65536;i++)a[i]=hs(
 const ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const a=lat[(i&255)|(j&255)<<8],b=lat[(i+1&255)|(j&255)<<8],c=lat[(i&255)|(j+1&255)<<8],d=lat[(i+1&255)|(j+1&255)<<8];return(a+(b-a)*f)*(1-g)+(c+(d-c)*f)*g};
 const ss=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
 function slow(o,X,Y,Z,S){const T=o.T,W=T.c.width,Hh=T.c.height,D=T.d,src=T.c.getContext('2d').getImageData(0,0,W,Hh).data,out=o.x.createImageData(W,Hh),O=out.data;
- for(let y=0;y<Hh;y++){const up=Math.max(0,y-1)*W,dn=Math.min(Hh-1,y+1)*W,r0=y*W,sy=y/(D*150),jy=Math.floor(sy),fy=sy-jy;for(let x=0;x<W;x++){const xl=x?x-1:0,xr=x<W-1?x+1:x;const gx=(src[(r0+xl)*4]-src[(r0+xr)*4])/255*2.6,gy=(src[(up+x)*4]-src[(dn+x)*4])/255*2.6;
+ for(let y=0;y<Hh;y++){const up=Math.max(0,y-1)*W,dn=Math.min(Hh-1,y+1)*W,r0=y*W,sy=y/(D*150),jy=Math.floor(sy),fy=sy-jy;for(let x=0;x<W;x++){const xl=x?x-1:0,xr=x<W-1?x+1:x;const gx=(src[(r0+xl)*4]-src[(r0+xr)*4])/255*3.3,gy=(src[(up+x)*4]-src[(dn+x)*4])/255*3.3;
   const sx=x/(D*150),jx=Math.floor(sx),fx=sx-jx,e=Math.min(fx,1-fx,fy,1-fy),q=(jx*13+jy*7)&255,k=(jy*31+jx*5)&255;
   let nx=gx+(lat[q]-.5)*.05+(ns(x/(D*70),y/(D*70))-.5)*.13+(ns(x/(D*2.2),y/(D*2.2))-.5)*.05,ny=gy+(lat[k+256]-.5)*.05+(ns(x/(D*70)+40,y/(D*70)+40)-.5)*.13+(ns(x/(D*2.2)+9,y/(D*2.2)+9)-.5)*.05;const m=1/Math.sqrt(nx*nx+ny*ny+1);
   let lx=(X-x)/(D*S),ly=(Y-y)/(D*S);const lm=1/Math.sqrt(lx*lx+ly*ly+Z*Z);lx*=lm;ly*=lm;const lz=Z*lm;const hm=1/Math.sqrt(lx*lx+ly*ly+(lz+1)*(lz+1));
   const nl=Math.max(0,(nx*lx+ny*ly+lz)*m),nh=Math.max(0,(nx*lx+ny*ly+lz+1)*m*hm),l=Math.log(nh+1e-9),sp=Math.exp(l*26),sh=Math.exp(l*190),t=ss(.12,.86,nl);
-  let r=.50+.36*t,g=.29+.33*t,b=.07+.14*t;const u=sp*.62;r+=(1-r)*u+sh*.35;g+=(.90-g)*u+sh*.33;b+=(.58-b)*u+sh*.26;const sm=ss(.018,0,e)*.55;r*=1-.07*sm;g*=1-.2*sm;b*=1-.38*sm;
+  let r=.50+.36*t,g=.29+.33*t,b=.07+.14*t;const u=sp*.62;r+=(1-r)*u+sh*.28;g+=(.90-g)*u+sh*.26;b+=(.68-b)*u+sh*.30;const sm=ss(.018,0,e)*.55;r*=1-.07*sm;g*=1-.2*sm;b*=1-.38*sm;
   const w=ss(.80,.93,ns(x/(D*26),y/(D*26))*.62+ns(x/(D*5),y/(D*5))*.38)*.55;r+=(.60-r)*w;g+=(.27-g)*w;b+=(.15-b)*w;const i=(r0+x)*4;O[i]=r*255;O[i+1]=g*255;O[i+2]=b*255;O[i+3]=255}}
  o.x.putImageData(out,0,0)}
 let mx=null,my=null;

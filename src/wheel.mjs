@@ -32,7 +32,7 @@ header .hand{font-size:1.5rem;color:var(--forest);text-decoration:none;margin-ri
 .ring.drag{transition:none;cursor:grabbing}
 text.hand{fill:#eaf3ec;font-size:27px;letter-spacing:-.4px}text.i{font-size:31px;fill:#e6edf9}.sp{opacity:.62;transition:opacity .5s}.sp.on{opacity:1}.sp.on text{fill:#fff}
 .scale path{stroke:var(--forest);stroke-width:3.2}.scale .t-technology{stroke:var(--azur)}.scale .t-money{stroke:#b67f0e}
-section{padding:7rem 0}.hero{min-height:100vh;padding:9.5rem 0 4rem;display:flex;flex-direction:column;justify-content:center}
+section{padding:7rem 0}.hero{min-height:min(100vh,58rem);padding:9.5rem 0 4rem;display:flex;flex-direction:column;justify-content:center}
 h1{font-size:clamp(3rem,6.1vw,5.6rem);color:var(--forest)}h1 span{display:block}
 .st{font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.5;margin-top:1.6rem;max-width:33em}.st a,.lk{color:var(--forest);text-underline-offset:.22em;text-decoration-thickness:1.5px;font-weight:500}
 .ask{margin-top:2.4rem;max-width:36rem}.ask label{display:block;font-weight:500;color:var(--ink-2);font-size:1.0625rem}
