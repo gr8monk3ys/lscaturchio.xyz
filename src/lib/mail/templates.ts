@@ -31,12 +31,12 @@ export function renderWelcomeEmail(unsubscribeToken: string): RenderedMail {
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
-    <body style="font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #1a1f23; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <body style="font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #10271b; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="background: #184e35; padding: 30px; border-radius: 10px 10px 0 0; text-align: center;">
         <h1 style="color: white; margin: 0; font-size: 25px;">Welcome to My Newsletter!</h1>
       </div>
 
-      <div style="background: #f6f4ee; padding: 30px; border-radius: 0 0 10px 10px;">
+      <div style="background: #f6f9f5; padding: 30px; border-radius: 0 0 10px 10px;">
         <p>Hey there!</p>
 
         <p>Thanks for subscribing to my newsletter. I'm excited to have you join the community!</p>
@@ -57,11 +57,11 @@ export function renderWelcomeEmail(unsubscribeToken: string): RenderedMail {
 
         <p>Cheers,<br>Lorenzo</p>
 
-        <hr style="border: none; border-top: 1px solid #d9d4c9; margin: 30px 0;">
+        <hr style="border: none; border-top: 1px solid #cad7cf; margin: 30px 0;">
 
-        <p style="font-size: 12px; color: #4e555f; text-align: center;">
+        <p style="font-size: 12px; color: #49614f; text-align: center;">
           You're receiving this email because you subscribed to my newsletter.<br>
-          <a href="${unsubscribeHref}" style="color: #4e555f;">Unsubscribe</a>
+          <a href="${unsubscribeHref}" style="color: #49614f;">Unsubscribe</a>
         </p>
       </div>
     </body>

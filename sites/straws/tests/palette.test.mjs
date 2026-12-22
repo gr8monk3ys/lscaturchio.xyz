@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { theme, UNTIL_RESTYLE } from "../scripts/theme.js";
+import { theme } from "../scripts/theme.js";
 import { NIGHT, PAPER } from "../src/deck/palette.ts";
 
 const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
@@ -74,10 +74,9 @@ const DARK = Object.fromEntries(Object.keys(ROLES).map((p) => [p, resolve(blocks
 for (const [name, declared, mode] of blocks) {
   test(`${name} of global.css takes its colours from the theme`, () => {
     for (const [prop, role] of Object.entries(ROLES)) {
-      const old = mode === "day" && UNTIL_RESTYLE[prop];
       assert.equal(
         declared[prop],
-        old || `hsl(var(--${mode}-${role}))`,
+        `hsl(var(--${mode}-${role}))`,
         `${prop} in ${name} should be the theme's ${mode}-${role}`
       );
     }
@@ -112,8 +111,7 @@ test("every shadow and scrim in global.css is thinned ink, night, black or white
 });
 
 test("every text colour clears AA on the page and on card stock, in both palettes", () => {
-  // Moss on Paper is the tight one (4.52:1). A palette edit that takes it
-  // under 4.5 has to fail here, not in a reader's eyes.
+  // A palette edit that takes one under 4.5 has to fail here, not in a reader's eyes.
   const lum = (hex) => {
     const [r, g, b] = [1, 3, 5]
       .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

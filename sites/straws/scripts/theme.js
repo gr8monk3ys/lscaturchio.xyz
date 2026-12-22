@@ -1,6 +1,6 @@
 /*
  * The shared theme (../../theme/theme.css) as hex, for the checks that hold
- * this site to it: { "--day-page": "#f6f4ee", "--night-page": "#111317", ... }
+ * this site to it: { "--day-page": "#f6f9f5", "--night-page": "#113324", ... }
  */
 import fs from "node:fs";
 
@@ -19,15 +19,3 @@ export const theme = Object.fromEntries(
     hex(Number(h), Number(s), Number(l)),
   ])
 );
-
-// The daytime colours this site still wears from before it joined the theme,
-// each with its value. The next restyle empties this list; do not add to it.
-export const UNTIL_RESTYLE = {
-  "--bg": "#f9f8f5",
-  "--card": "#fbfaf9",
-  "--muted": "#606976",
-  "--line": "#e2dbd5",
-  "--rule": "#e2dbd5",
-  "--edge-face": "#eeece7",
-  "--moss": "#397f5e", // the theme has no day moss yet
-};

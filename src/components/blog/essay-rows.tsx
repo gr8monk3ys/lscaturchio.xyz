@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { BlogPreview } from "@/lib/blog-data";
 import { formatDate } from "@/lib/formatDate";
+import { Seal } from "@/components/ui/seal";
 import { StageBadge } from "@/components/blog/stage-badge";
 
 /**
@@ -56,33 +57,37 @@ export function EssayRows({ posts }: { posts: BlogPreview[] }) {
         // list, so rows off-screen skip layout and paint until scrolled near.
         // `auto 8rem` reserves an estimate, then remembers the real height.
         <li key={post.slug} className="[content-visibility:auto] [contain-intrinsic-size:auto_8rem]">
-          <Link href={`/blog/${post.slug}`} prefetch={false} className="group block py-4">
-            {/* The wall label the row pattern asks for. Every essay authors a
-                stage, and the index used to show none of them — a seedling and
-                an evergreen looked identical, which is the one thing
-                writing-style.md says the label is for: "the label is the
-                honesty". The reader saw it only after committing to the
-                click. */}
-            <span className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              {post.stage && <StageBadge stage={post.stage} />}
-            </span>
+          <Link href={`/blog/${post.slug}`} prefetch={false} className="group grid py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-5">
+            {/* The essay's own seal, the same line its page opens on. */}
+            <Seal word={post.title} className="mt-1 hidden size-14 sm:block" />
+            <div className="min-w-0">
+              {/* The wall label the row pattern asks for. Every essay authors a
+                  stage, and the index used to show none of them — a seedling and
+                  an evergreen looked identical, which is the one thing
+                  writing-style.md says the label is for: "the label is the
+                  honesty". The reader saw it only after committing to the
+                  click. */}
+              <span className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1">
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.stage && <StageBadge stage={post.stage} />}
+              </span>
 
-            {/* An `h3` on the ramp, not a `<span>` at body size. The heading
-                outline of this index was H1 plus five H2s and nothing else:
-                the titles were `<span>`s, so the heading rotor could not reach
-                a single essay, and sighted readers got them at 16px Instrument
-                Sans — body copy, in the body voice, for the one element the
-                page exists to let you choose between. */}
-            <h3 className="text-card-title mt-2 text-foreground group-hover:text-primary">
-              {post.title}
-            </h3>
+              {/* An `h3` on the ramp, not a `<span>` at body size. The heading
+                  outline of this index was H1 plus five H2s and nothing else:
+                  the titles were `<span>`s, so the heading rotor could not reach
+                  a single essay, and sighted readers got them at 16px Instrument
+                  Sans — body copy, in the body voice, for the one element the
+                  page exists to let you choose between. */}
+              <h3 className="text-card-title mt-2 text-foreground group-hover:text-primary">
+                {post.title}
+              </h3>
 
-            {/* `max-w-prose`, per the Measure Rule: this ran the full 1152px,
-                measured at 121 characters per line at 1440px. */}
-            <span className="mt-1 block max-w-prose text-lede text-muted-foreground line-clamp-2">
-              {post.description}
-            </span>
+              {/* `max-w-prose`, per the Measure Rule: this ran the full 1152px,
+                  measured at 121 characters per line at 1440px. */}
+              <span className="mt-1 block max-w-prose text-lede text-muted-foreground line-clamp-2">
+                {post.description}
+              </span>
+            </div>
           </Link>
         </li>
       ))}

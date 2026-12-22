@@ -41,7 +41,7 @@ export function WhatIThink({ posts }: { posts: BlogPreview[] }) {
         </>
       }
     >
-      <h2 className="text-section-title">Essays, technology first.</h2>
+      <h2 data-seal="Writing" className="text-section-title">Essays, technology first.</h2>
       <p className="text-statement mt-5 max-w-[34em] text-foreground">
         {`${spellCount(posts.length)} ${pluralize(posts.length, "essay")}, grouped by what they are actually about. Technology leads here; the archive also argues about politics, philosophy and money.`}
       </p>
@@ -65,7 +65,7 @@ export function WhatIThink({ posts }: { posts: BlogPreview[] }) {
                       <time dateTime={post.date}>{formatDate(post.date)}</time>
                       {post.stage && <StageBadge stage={post.stage} />}
                     </span>
-                    <h4 className="mt-1 text-card-title text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">
+                    <h4 data-seal={post.title} className="mt-1 text-card-title text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">
                       {post.title}
                     </h4>
                     <span className="text-lede mt-1 block text-muted-foreground line-clamp-2">

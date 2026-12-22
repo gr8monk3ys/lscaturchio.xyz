@@ -149,7 +149,7 @@ export function BlogSidebar({ slug }: { slug: string }) {
       aria-label="Article sidebar"
     >
       {headings.length > 0 && (
-        <nav className="border-t-2 border-primary pt-5" aria-label="Table of contents">
+        <nav aria-label="Table of contents">
           <span className="label-mono mb-4 block">On this page</span>
           <ContentsList headings={headings} activeId={activeId} />
         </nav>

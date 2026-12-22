@@ -210,8 +210,8 @@ function ProjectGalleryCard({
       onMouseEnter={onActivate}
       onFocus={onActivate}
       className={cn(
-        'group block border-t-2 pt-4 transition-colors',
-        isActive ? 'border-primary' : 'border-foreground hover:border-primary'
+        'group block border-t pt-4 transition-colors',
+        isActive ? 'border-primary' : 'border-border hover:border-primary'
       )}
       aria-current={isActive ? 'true' : undefined}
     >

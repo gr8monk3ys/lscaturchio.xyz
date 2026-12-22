@@ -9,25 +9,27 @@
  * one of these colours itself. */
 
 :root {
-  /* The page, card stock one shade off it, and recessed paper. */
-  --day-page: 45 31% 95%;
-  --night-page: 220 15% 8%;
-  --day-card: 45 33% 97%;
-  --night-card: 220 15% 10%;
-  --day-tint: 45 22% 90%;
-  --night-tint: 220 10% 16%;
+  /* The page, card stock one shade off it, and recessed paper: near-white by
+   * day, dark green by night. */
+  --day-page: 105 25% 96.9%;
+  --night-page: 153.5 50% 13.3%;
+  --day-card: 120 50% 99.2%;
+  --night-card: 153.1 54.7% 10.4%;
+  --day-tint: 120 18.9% 92.7%;
+  --night-tint: 152.3 41.1% 18.6%;
 
-  /* Text. Muted by day is 34%: 6.9:1 on the page and 6.1:1 on the tint. */
-  --day-ink: 210 15% 12%;
-  --night-ink: 0 0% 98%;
-  --day-ink-muted: 215 10% 34%;
-  --night-ink-muted: 220 10% 70%;
+  /* Text. Muted is 6.4:1 on the page by day and 8.4:1 by night. */
+  --day-ink: 148.7 41.8% 10.8%;
+  --night-ink: 128.6 36.8% 96.3%;
+  --day-ink-muted: 135 14.1% 33.3%;
+  --night-ink-muted: 140.7 24% 76.3%;
 
   /* Rules and borders. */
-  --day-hairline: 42 18% 82%;
-  --night-hairline: 220 10% 18%;
+  --day-hairline: 143.1 14% 81.8%;
+  --night-hairline: 149.1 21.6% 30%;
 
-  /* Forest Ink, the one accent, lifted at night to stay legible. */
-  --day-green: 152 52% 20%;
-  --night-green: 152 44% 46%;
+  /* Forest Ink, the one accent: the pen. At night the pen is pale and the
+   * paper is green, 11.4:1. */
+  --day-green: 152.2 52.9% 20%;
+  --night-green: 138 51.7% 88.6%;
 }

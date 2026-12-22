@@ -28,8 +28,9 @@
     'Segoe UI Emoji';
   --font-mono:
     var(--site-font-mono), ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
-  /* The reading serif (Source Serif 4): essays, statements and ledes. */
-  --font-serif: var(--site-font-serif), ui-serif, Georgia, 'Times New Roman', serif;
+  /* The reading voice: essays, statements and ledes. The same face as the
+   * interface; the name is kept because the site's classes use it. */
+  --font-serif: var(--font-body);
 
   /* NOTE: do not define --spacing-xs/sm/md/lg/xl/2xl/... tokens here. In
    * Tailwind v4 they generate spacing-suffixed utilities (max-w-2xl, w-lg, …)
@@ -112,11 +113,10 @@
  *   cover the bar like any other chrome.
  * - lightbox: covers everything a reader can open it beside.
  * - palette: the top overlay, because it can be opened from inside any other.
- * - grain: the paper texture, pointer-events none, over all of it on purpose.
- * - skip-link: above even the grain, the first thing a keyboard reaches.
+ * - skip-link: above everything, the first thing a keyboard reaches.
  *
- * `static`, so the variables are emitted even where only CSS (the scrim, the
- * grain) reads them. `overlay layers` in design-drift.test.ts holds the order.
+ * `static`, so the variables are emitted even where only CSS (the scrim)
+ * reads them. `overlay layers` in design-drift.test.ts holds the order.
  */
 @theme static {
   --z-index-float: 40;
@@ -126,7 +126,6 @@
   --z-index-drawer: 64;
   --z-index-lightbox: 68;
   --z-index-palette: 72;
-  --z-index-grain: 80;
   --z-index-skip-link: 200;
 }
 
@@ -226,7 +225,7 @@
  * THE GLOSSED PAGE
  * Every page is set as an annotated edition: a folio column (where you are),
  * the text column (what you read), and a wide margin (sources, asides, the
- * portrait). Structure comes from columns and one top rule per column, never
+ * portrait). Structure comes from columns, space and one drawn line, never
  * from boxes.
  * ============================================================ */
 
@@ -258,8 +257,7 @@
 
 @utility spread-folio {
   display: none;
-  border-top: 2px solid hsl(var(--primary));
-  padding-top: 0.875rem;
+  padding-top: 0.25rem;
 
   @media (min-width: 768px) {
     display: block;
@@ -268,28 +266,54 @@
 
 @utility spread-text {
   min-width: 0;
-  border-top: 2px solid hsl(var(--foreground));
-  padding-top: 1.25rem;
 }
 
 /* Between `md` and `lg` the margin sits under the text, in the text track. */
 @utility spread-margin {
   min-width: 0;
-  border-top: 2px solid hsl(var(--primary));
-  padding-top: 1.25rem;
 
   @media (min-width: 768px) and (max-width: 1023px) {
     grid-column: 2;
   }
 }
 
+/* The home page keeps the letter wheel where the margin would be, so its
+ * spreads are one column and a gloss follows the text it belongs to. */
+@utility beside-wheel {
+  & .spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  & .spread-folio {
+    display: none;
+  }
+
+  & .spread-margin {
+    grid-column: auto;
+  }
+
+  /* What the wheel is spelling, marked in the text too. */
+  & [data-spelling] {
+    color: hsl(var(--primary));
+  }
+}
+
+/* A line drawn with the pen: a seal, the wheel's stroke, the labyrinth. */
+@utility pen-line {
+  fill: none;
+  stroke: hsl(var(--primary));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* A margin note: a small folio label over a line in the author's hand, hung
- * on a 1px rule in the gloss ochre. */
+ * on a 1px rule. */
 @utility gloss {
   display: block;
   border-left: 1px solid hsl(var(--gloss));
   padding-left: 0.875rem;
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 1.45rem;
   line-height: 1.15;
   color: hsl(var(--primary));
@@ -615,9 +639,9 @@
     --foreground: var(--day-ink);
     /* A hairline in the ink colour, kept for the few dividers that need it. */
     --rule: var(--day-ink);
-    /* Gloss ochre: the rule and label of a margin note. 31%, so a 12px label
-       holds 4.5:1 on the page. */
-    --gloss: 38 53% 31%;
+    /* The rule and label of a margin note: muted ink, so green stays the only
+       colour that speaks. */
+    --gloss: var(--day-ink-muted);
     /* Scrim: ink, in both themes, and never `--foreground`.
        A scrim exists to push the page back behind a modal, which means it has
        to be darker than the page in light mode AND in dark mode.
@@ -640,8 +664,8 @@
     --secondary-foreground: 0 0% 100%;
     --muted: var(--day-tint);
     --muted-foreground: var(--day-ink-muted);
-    --accent: 42 30% 88%;
-    --accent-foreground: 215 15% 16%;
+    --accent: 125 18% 89%;
+    --accent-foreground: var(--day-ink);
     /* 38%, not shadcn's 60.2%. At 60.2% this is #ef4444, which measures
        3.58:1 on Paper — under the 4.5:1 body-text floor, and the site renders
        it as body copy (form validation, search failures). 38% measures
@@ -649,7 +673,7 @@
     --destructive: 0 72% 38%;
     --destructive-foreground: 0 0% 98%;
     --border: var(--day-hairline);
-    --input: 42 15% 74%;
+    --input: 140 12% 66%;
     --ring: var(--day-green);
     --radius: 0.75rem;
 
@@ -688,21 +712,21 @@
   .dark {
     --background: var(--night-page);
     --foreground: var(--night-ink);
-    --rule: 220 10% 46%;
-    --gloss: 38 55% 62%;
+    --rule: 145 18% 55%;
+    --gloss: var(--night-ink-muted);
     --scrim-alpha: 0.55;
     --card: var(--night-card);
     --card-foreground: var(--night-ink);
     --popover: var(--night-card);
     --popover-foreground: var(--night-ink);
     --primary: var(--night-green);
-    --primary-foreground: 220 15% 8%;
-    --secondary: 152 38% 32%;
-    --secondary-foreground: 220 15% 8%;
+    --primary-foreground: var(--night-page);
+    --secondary: 152 30% 62%;
+    --secondary-foreground: var(--night-page);
     --muted: var(--night-tint);
     --muted-foreground: var(--night-ink-muted);
-    --accent: 210 16% 16%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 152 38% 21%;
+    --accent-foreground: var(--night-ink);
     /* Lighter at night, like every other token here. This was 30.6% — the
        unmodified shadcn default — which made it the only token that got
        *darker* in dark mode while --primary lifted 20%→46% and
@@ -712,7 +736,7 @@
     --destructive: 0 70% 70%;
     --destructive-foreground: 0 0% 98%;
     --border: var(--night-hairline);
-    --input: 220 10% 18%;
+    --input: 147 18% 45%;
     --ring: var(--night-green);
 
     /* Status colors - dark mode variants */
@@ -741,6 +765,9 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     line-height: 1.65;
+    /* Ysabeau's x-height is 0.42em; the sizes on this site were set for faces
+       near 0.5. This draws it at the size those numbers mean. */
+    font-size-adjust: 0.48;
     overflow-x: clip;
   }
 
@@ -759,8 +786,15 @@
     letter-spacing: -0.02em;
     line-height: 1.1;
     font-optical-sizing: auto;
+    font-size-adjust: none;
     /* No one-word last lines on a heading (Web Interface Guidelines). */
     text-wrap: balance;
+  }
+
+  .font-display,
+  .font-mono,
+  :is(code, kbd, pre, samp) {
+    font-size-adjust: none;
   }
 
   /* Taps act immediately: no double-tap-to-zoom delay on controls, and a
@@ -916,18 +950,6 @@
   ::selection {
     background: hsl(var(--primary) / 0.22);
     color: hsl(var(--foreground));
-  }
-
-  /* Paper grain: a fixed, near-invisible noise field that keeps large flat
-   * areas from reading as sterile screen-white. Pure CSS, no asset request. */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-index-grain);
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -1136,7 +1158,23 @@ html.lenis body {
   max-width: 100%;
 }
 
+@keyframes line-draw {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* The line is drawn as the page opens. `pathLength` is 1 on every pen line,
+   * and the dashes exist only while it runs, so a line that never animates is
+   * a whole line. */
+  .pen-line {
+    animation: line-draw 1.8s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+
   /* The page's one h1, each time the page opens. */
   main h1:not(:has(.ink-line)) {
     animation: ink-write 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;

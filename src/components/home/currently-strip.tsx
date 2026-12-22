@@ -15,8 +15,8 @@ interface CurrentlyGlossesProps {
  * What I'm up to, as margin notes. The last film is fetched live from
  * Letterboxd's RSS (hourly), falling back to the committed CSV; reading,
  * latest essay, and latest repo come from the same sources as the garden
- * pages. Every note is optional: missing data drops the note, so the margin
- * degrades to the portrait rather than showing placeholders.
+ * pages. Every note is optional: missing data drops the note, so the group
+ * gets shorter rather than showing placeholders.
  */
 export async function CurrentlyGlosses({
   latestPost,
@@ -28,7 +28,7 @@ export async function CurrentlyGlosses({
   const lastWatch = (await getLiveLastWatch()) ?? getLetterboxdLibrary().recentWatches(1)[0];
 
   return (
-    <div className="space-y-5">
+    <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
       {latestRepo && (
         <Gloss n={buildingNote} label="Building" href={latestRepo.href} external>
           {latestRepo.title}
