@@ -52,7 +52,7 @@ void main(){
       float sp=smoothstep(.36,.33,d);                          // splayed reveal
       float e=.004;vec2 n=vec2(win(p+vec2(e,0))-win(p-vec2(e,0)),win(p+vec2(0,e))-win(p-vec2(0,e)))/(2.*e);
       float facing=clamp(.5-.62*n.x*sign(uS.x)*min(abs(uS.x)*2.,1.)-.42*n.y,0.,1.);
-      vec3 rev=mix(vec3(.5,.62,.55),vec3(.98,1.,.95),facing)*(.16+.95*facing)*mix(1.,s.x,.45)*day*(.35+.65*smoothstep(.36,.0,d));
+      vec3 rev=mix(vec3(.26,.40,.33),vec3(.72,.86,.74),facing)*(.12+.66*facing)*mix(1.,s.x,.45)*day*(.35+.65*smoothstep(.36,.0,d));
       vec3 wall=s.x*(vec3(.010,.019,.016)+spill*.75*exp(-d*2.1)*day+vec3(.030,.056,.043)*exp(-p.y*1.1)*day);
       wall*=mix(1.,.55,smoothstep(.33,.36,d)*smoothstep(.52,.36,d));
       col=mix(wall,rev*max(uP,.0),sp);
@@ -71,11 +71,11 @@ void main(){
     col+=(tr(m+rn*(.3+z*.2),3.2+z*.35))*fr*s.y*(.55+.6*fb(f*5.))*day*1.7*mix(1.,.6,uD);
   }
   // the air: dust lit by the same panes
-  vec3 air=vec3(0);const int N=30;float jt=h1(gl_FragCoord.xy+fract(uTime)*61.);
+  vec3 air=vec3(0);const int N=36;float jt=fract(52.9829189*fract(dot(gl_FragCoord.xy+fract(uTime*7.)*5.588*8.,vec2(.06711056,.00583715))));
   for(int i=0;i<N;i++){float a=(float(i)+jt)/float(N);vec3 q=uC+rd*t*a;if(q.z<.02)continue;
     vec2 w=vec2(q.x-uS.x*q.z,q.y+uS.y*q.z);
     float dust=.55+.75*ns(q.xy*1.3+vec2(uTime*.05,-uTime*.03)+q.z*.7);
-    air+=tr(w,3.4+q.z*.42)*dust;}
+    air+=tr(w,4.1+q.z*.36)*dust;}
   col+=air/float(N)*t*.15*day*vec3(.9,1.,.93);
   float vg=smoothstep(1.35,.35,length((uv-vec2(.5,.56))*vec2(1.05,.95)));col*=mix(.55,1.,vg);
   col*=uQ;col=col*(1.+col*.12)/(1.+col*.62);col=pow(max(col,0.),vec3(1./2.12));
