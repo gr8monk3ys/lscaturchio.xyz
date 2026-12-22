@@ -9,7 +9,7 @@ export const lib=strip(src('figures.js')).replace(/if\(typeof module.*\n?/,'')+s
 export const mini=(t,s=44,w=.11)=>`<svg class="mini" width="${s}" height="${s}" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="${F.dOf(F.seal(t,{turn:.09,ring:.15,bar:.2}),2)}" stroke-width="${w}"/></svg>`;
 export const at=(kind,cls='',more='')=>`<i class="at ${cls}" data-line="${esc(kind)}" ${more}></i>`;
 // Letters stand outside the wheel so the seal never covers them.
-export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><circle r="1.0" class="rim"/><circle r="${F.RV}" class="rim"/>${Object.entries(F.LET).map(([k,[x,y]])=>{const m=F.VOW.includes(k)?1.26:1.17;return`<text data-l="${k}" x="${(x*m).toFixed(3)}" y="${(y*m+.035).toFixed(3)}">${k}</text>`}).join('')}</svg></div>`;
+export const wheel=(id,cls='')=>`<div class="wheel ${cls}" id="${id}" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><circle r="1.0" class="rim"/><circle r="${F.RV}" class="rim"/>${Object.entries(F.LET).map(([k,[x,y]])=>{const m=F.VOW.includes(k)?1.26:1.2;return`<text data-l="${k}" x="${(x*m).toFixed(3)}" y="${(y*m+.035).toFixed(3)}">${k}</text>`}).join('')}</svg></div>`;
 export const css=`
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
