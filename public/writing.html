@@ -11,14 +11,14 @@ html.still{scrollbar-width:none}html.still vercel-live-feedback{display:none!imp
 
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:Ysa;src:url(fonts/ysabeau-latin-wght-italic.woff2);font-weight:1 1000;font-style:italic;font-display:swap}
-:root{--vh:100svh;--paper:#e8dbbc;--sheet:#f0e6cd;--ink:#1f1a10;--green:#184e35;
---bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#4d432c;--hair:#6b572f55;
+:root{--vh:100svh;--paper:#f6f9f5;--sheet:#fcfefc;--ink:#10271b;--green:#184e35;--h:var(--green);
+--bg:var(--paper);--fg:var(--ink);--line:var(--green);--soft:#49614f;--hair:#184e3533;
 --t1:clamp(46px,6.4vw,104px);--t2:clamp(34px,3.7vw,58px);--t3:clamp(25px,2vw,31px);--body:clamp(18px,1.32vw,20px);--small:17px;--pad:clamp(20px,4.5vw,72px)}
-.leaf{background:#c9b27a2e;border-block:1px solid #6b572f66;box-shadow:inset 0 4px 0 -3px #6b572f66,inset 0 -4px 0 -3px #6b572f66}
-body{background:linear-gradient(90deg,#8a642a3d,#8a642a14 3%,#0000 9%,#0000 91%,#8a642a14 97%,#8a642a3d),linear-gradient(#8a642a38,#0000 180px),url(img/vellum.webp) 50% 0/1200px var(--paper);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,sans-serif;position:relative;font-feature-settings:"onum"}
+.leaf{background:#184e350b;border-block:1px solid var(--hair)}
+body{background:var(--paper);color:var(--fg);font:480 var(--body)/1.55 Ysa,Candara,sans-serif;position:relative;font-feature-settings:"onum"}
 html{background:var(--paper)}
-html.dark{color-scheme:dark;--paper:#113324;--sheet:#0c261b;--ink:#efe4c9;--green:#e6d8b4;--soft:#bfc7a8;--hair:#e6d8b43d}
-html.dark h2,html.dark .t{color:#a9d3b4}html.dark body{background:linear-gradient(90deg,#04120c80,#04120c22 3%,#0000 9%,#0000 91%,#04120c22 97%,#04120c80),linear-gradient(#04120c70,#0000 180px),url(img/vellum-dark.webp) 50% 0/1200px var(--paper)}html.dark .leaf{background:#04120c4d;border-color:#e6d8b455;box-shadow:inset 0 4px 0 -3px #e6d8b455,inset 0 -4px 0 -3px #e6d8b455}
+html.dark{color-scheme:dark;--paper:#113324;--sheet:#0c291c;--ink:#f2f9f3;--green:#d3f1dc;--h:#d3f1dc;--soft:#b4d1be;--hair:#d3f1dc38}
+html.dark .leaf{background:#07150e40}
 .thread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;max-width:none}
 .thread path,.mini path,.spell path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}.thread .tie{opacity:.62}
 h1,h2,h3,.hand{font-family:Hand,cursive;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}

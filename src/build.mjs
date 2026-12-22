@@ -1,5 +1,5 @@
 import fs from 'node:fs';import * as H from './one/home.mjs';import * as G from './one/pages.mjs';import * as S from './one/sites.mjs';
-const out={'index.html':H.handHome,'wheel.html':H.wheelHome,'writing.html':G.writing,'essay.html':G.essay,'projects.html':G.projects,'case.html':G.kase,'garden.html':G.garden,'about.html':G.about,'experience.html':G.experience,'ask.html':G.ask,'discord.html':S.discord,'straws.html':S.straws,
+const out={'index.html':H.wheelHome,'writing.html':G.writing,'essay.html':G.essay,'projects.html':G.projects,'case.html':G.kase,'garden.html':G.garden,'about.html':G.about,'experience.html':G.experience,'ask.html':G.ask,'discord.html':S.discord,'straws.html':S.straws,
 // contact sheet used to look at drafts: ?p=page&w=width&y=offset&z=zoom&w2=...
 'w.html':`<!doctype html><meta name=robots content=noindex><title>wait</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#8a8a8a}vercel-live-feedback{display:none!important}</style><body><script>
 const q=new URLSearchParams(location.search),z=+(q.get('z')||.64),X=q.get('x')||'',VW=1900,VH=980,root=document.body.appendChild(document.createElement('main')).attachShadow({mode:'closed'});let S=[],n=0;
