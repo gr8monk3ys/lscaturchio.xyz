@@ -6,7 +6,7 @@ const tokens=`:root{--paper:#f5f7f4;--ink:#12241b;--ink-2:#47584f;--forest:#184e
 const fonts=`@font-face{font-family:'Alegreya Sans';src:url(fonts/alegreya-sans-latin-400-normal.woff2);font-weight:400}@font-face{font-family:'Alegreya Sans';src:url(fonts/alegreya-sans-latin-400-italic.woff2);font-weight:400;font-style:italic}@font-face{font-family:'Alegreya Sans';src:url(fonts/alegreya-sans-latin-500-normal.woff2);font-weight:500}@font-face{font-family:'Alegreya Sans';src:url(fonts/alegreya-sans-latin-700-normal.woff2);font-weight:700}`;
 const pt=(r,a)=>[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)];
 function star(n,k,r){const p=[];for(let i=0;i<n;i++){p.push(`M${pt(r,i/n*2*Math.PI).join(' ')}L${pt(r,(i+k)/n*2*Math.PI).join(' ')}`)}return p.join('')}
-function spokes(list,x,cls,size){return list.map((t,i)=>`<g transform="rotate(${(i*360/list.length).toFixed(3)})" class="sp" data-i="${i}"><text x="${x}" y="-9" class="hand ${cls}">${esc(t)}</text></g>`).join('')}
+function spokes(list,x,cls,size){return list.map((t,i)=>`<g transform="rotate(${(i*360/list.length).toFixed(3)})" class="sp" data-i="${i}"><text x="${x}" y="-9" class="hand ${cls}"${cls==='o'&&t.length>17?` style="font-size:${(size*17.5/t.length).toFixed(1)}px"`:''}>${esc(t)}</text></g>`).join('')}
 function dividers(n,r1,r2){let d='';for(let i=0;i<n;i++){const a=(i+.5)/n*2*Math.PI;d+=`M${pt(r1,a).join(' ')}L${pt(r2,a).join(' ')}`}return d}
 function scale(){ // one tick per essay, newest at the thread, length = reading minutes
   const n=C.count;let s='';C.essays.forEach((e,i)=>{const a=(180+i*360/n)*Math.PI/180;const l=8+Math.min(e.min,20)*1.9;s+=`<path class="t-${e.theme}" d="M${pt(556,a).join(' ')}L${pt(556+l,a).join(' ')}"/>`});return s}
