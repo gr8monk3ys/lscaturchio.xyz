@@ -98,12 +98,13 @@ function build(){segs=[];svg.replaceChildren();const H=document.body.scrollHeigh
 const G=(P,w,c,e)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',dOf(P));p.style.strokeWidth=w;if(c)p.setAttribute('class',c);svg.append(p);const L=len(P);segs.push({p,P,L,from:total,e});total+=L};total=0;let prev=null,heroEnd=0;const W=innerWidth<720?.85:1;
 for(const e of $$('[data-line]')){if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;const P=figure(e);if(prev&&!('jump' in e.dataset)){const c=[prev,...bez(prev,P[0]),P[0]];G(c,1.1*W,'tie')}
 if(P.length>1)G(P,(+e.dataset.w||2.4)*W,e.dataset.c||'',e);prev=P[P.length-1];if('hero' in e.dataset)heroEnd=total}
-introLen=heroEnd;Y=[];let y=-1e9;for(const s of segs){let l=s.from,q=s.P[0];for(const p of s.P){l+=Math.hypot(p[0]-q[0],p[1]-q[1]);q=p;if(p[1]>y){y=p[1];Y.push([y,l])}}}
+introLen=heroEnd;Y=[];let y=-1e9;for(const s of segs){let l=s.from,q=s.P[0];for(const p of s.P){l+=Math.hypot(p[0]-q[0],p[1]-q[1]);q=p;if(p[1]>y){y=p[1];Y.push([y,l])}}
+if(s.e&&s.P.length>1){const v=s.P.map(p=>p[1]),t=Math.min(...v),m=t+(Math.max(...v)-t)*.35;if(s.P[0][1]>m){while(Y.length&&Y[Y.length-1][0]>=m)Y.pop();Y.push([m,s.from+s.L]);y=m}}}
 drawn=-1;frame(performance.now())}
 const reach=()=>{const y=scrollY+innerHeight*.72;if(scrollY+innerHeight>=document.body.scrollHeight-4)return total;let a=0,b=Y.length-1;while(a<b){const m=(a+b+1)>>1;Y[m][0]<=y?a=m:b=m-1}return Y.length?Y[a][1]:0};
 function show(l){for(const s of segs){const v=Math.max(0,Math.min(s.L,l-s.from));if(v===s.v)continue;s.v=v;if(v>=s.L){s.p.style.strokeDasharray='none';s.p.style.visibility=''}else if(v<=0)s.p.style.visibility='hidden';else{s.p.style.visibility='';s.p.style.strokeDasharray=v+' '+(s.L+20)}if(s.e)s.e.classList.toggle('on',v>=s.L*.98)}}
 let cur=0,run=false,D=+(document.body.dataset.intro||2600);
-function frame(t){if(still||window.ONE.all){show(1e9);return}t0||=t;const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,hero=introLen*e,to=k<1?hero:Math.max(introLen,reach());cur=k<1?hero:cur+(to-cur)*.12;if(Math.abs(to-cur)<1)cur=to;show(cur);if(k<1||cur!==to){run=true;requestAnimationFrame(frame)}else run=false}
+function frame(t){if(still||window.ONE.all){show(1e9);return}t0||=t;const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,hero=introLen*e,to=k<1?hero:Math.max(introLen,reach());cur=k<1?hero:cur+(to-cur)*.08;if(Math.abs(to-cur)<1)cur=to;show(cur);if(k<1||cur!==to){run=true;requestAnimationFrame(frame)}else run=false}
 const kick=()=>{if(!run&&!still){run=true;requestAnimationFrame(frame)}};addEventListener('scroll',kick,{passive:true});
 let bw=0,bh=0,tm;const re=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(innerWidth!==bw||document.body.scrollHeight!==bh){bw=innerWidth;bh=document.body.scrollHeight;build()}},60)};
 addEventListener('resize',re);new ResizeObserver(re).observe(document.body);document.fonts.ready.then(()=>{build();bw=innerWidth;bh=document.body.scrollHeight});ONE.build=build;

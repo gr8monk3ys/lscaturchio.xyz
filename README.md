@@ -1,10 +1,11 @@
-# Style drafts for lscaturchio.xyz (never merge)
+# One line: drafts for lscaturchio.xyz (never merge)
 
-Static drafts of three visual directions, on their own branch with no shared history. `node src/build.mjs` writes `public/`.
-This branch exists only to look at the drafts in a real browser; the live site is built from `main`.
+Static drafts on their own branch with no shared history, to look at in a real browser. The live site is built from `main`.
+`node src/build.mjs` writes `public/`.
 
-- `glass.html` Abbey light: 12th-century Cistercian abbey windows (Obazine). 88 panes, one per essay.
-- `gold.html` Struck gold: 14th-century Sienese gold-ground panels with punched halos.
-- `line.html` One line: Claude Mellan's 1649 single-spiral engraving technique, applied to his own portrait.
+- Home, three takes: `index.html` (the eye), `wheel.html` (the wheel), `hand.html` (the hand)
+- Inside: `writing`, `essay`, `projects`, `case`, `garden`, `about`, `experience`, `ask`
+- `src/one/figures.js` draws the shapes, `thread.js` joins them into one line per page.
 
-Fonts: Lorenzo Hand (his own), Ysabeau, Vollkorn, EB Garamond (SIL Open Font License). All artwork is generated here from code or is his own; the sources above gave technique, not images.
+Add `?still` to see a page with no motion. Links to pages that were not drawn go nowhere. The Ask answer is an example built from sentences in his essays.
+Fonts: Lorenzo Hand (his own), Ysabeau (SIL Open Font License). All artwork is generated here from code; the photos and screenshots are his own.
