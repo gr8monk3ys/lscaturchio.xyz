@@ -148,14 +148,17 @@ for (const engine of ENGINES) {
     const perFrame = await page.evaluate(
       (ms) =>
         new Promise((done) => {
-          const from = window.__draws;
-          let frames = 0;
+          // First frame of the turn to the last one inside it. A slow
+          // machine's last frame can land after the turn, when the hidden
+          // face is brought up to date, and that is not a turning frame.
+          const seen = [];
           const t0 = performance.now();
           document.getElementById("card").click();
           const tick = () => {
-            frames++;
-            if (performance.now() - t0 < ms) requestAnimationFrame(tick);
-            else done((window.__draws - from) / frames);
+            if (performance.now() - t0 < ms) {
+              seen.push(window.__draws);
+              requestAnimationFrame(tick);
+            } else done((seen.at(-1) - seen[0]) / Math.max(1, seen.length - 1));
           };
           requestAnimationFrame(tick);
         }),
@@ -193,13 +196,15 @@ for (const engine of ENGINES) {
             const out = [];
             const el = document.getElementById("card-inner");
             const t0 = performance.now();
-            const tick = () => {
+            // The frame's own time, which is what the page animates by; the
+            // time a callback happens to run is late by whatever ran first.
+            const tick = (now) => {
               const m = new DOMMatrix(getComputedStyle(el).transform);
-              out.push([performance.now() - t0, (Math.atan2(-m.m13, m.m11) * 180) / Math.PI]);
+              out.push([now, (Math.atan2(-m.m13, m.m11) * 180) / Math.PI]);
               if (performance.now() - t0 < dur) requestAnimationFrame(tick);
               else done(out);
             };
-            tick();
+            requestAnimationFrame(tick);
           }),
         ms
       );
