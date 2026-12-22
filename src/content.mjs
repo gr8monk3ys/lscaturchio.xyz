@@ -56,6 +56,7 @@ h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}i
 a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:8px 12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.still{scrollbar-width:none}html.still vercel-live-feedback{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 `;
-export const page = ({title,css,body,js='',cls=''}) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>${base}${css}</style></head><body class="${cls}"><a class="skip" href="#main">Skip to content</a>${body}<script>if(new URLSearchParams(location.search).has('still'))document.documentElement.classList.add('still');${js}</script></body></html>`;
+export const page = ({title,css,body,js='',cls=''}) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>${base}${css}</style></head><body class="${cls}"><a class="skip" href="#main">Skip to content</a>${body}<script>if(new URLSearchParams(location.search).has('still')){document.documentElement.classList.add('still');for(const e of document.body.children)e.setAttribute('aria-hidden','true')}${js}</script></body></html>`;
