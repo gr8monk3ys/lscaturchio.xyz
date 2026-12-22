@@ -1,0 +1,33 @@
+/* The theme every site in this repo is set in: lscaturchio.xyz at the root and
+ * whatever lives under sites/. Change a value here and they all change.
+ *
+ * Plain custom properties, one day and one night value for each role, as
+ * `H S% L%` triples so a site can thin them: hsl(var(--day-ink) / 0.5). Each
+ * site points its own variable names at these and picks its own way of going
+ * dark (a class, an attribute, the media query), so nothing here names a
+ * selector but :root. `src/__tests__/lib/theme.test.ts` fails when a site sets
+ * one of these colours itself. */
+
+:root {
+  /* The page, card stock one shade off it, and recessed paper. */
+  --day-page: 45 31% 95%;
+  --night-page: 220 15% 8%;
+  --day-card: 45 33% 97%;
+  --night-card: 220 15% 10%;
+  --day-tint: 45 22% 90%;
+  --night-tint: 220 10% 16%;
+
+  /* Text. Muted by day is 34%: 6.9:1 on the page and 6.1:1 on the tint. */
+  --day-ink: 210 15% 12%;
+  --night-ink: 0 0% 98%;
+  --day-ink-muted: 215 10% 34%;
+  --night-ink-muted: 220 10% 70%;
+
+  /* Rules and borders. */
+  --day-hairline: 42 18% 82%;
+  --night-hairline: 220 10% 18%;
+
+  /* Forest Ink, the one accent, lifted at night to stay legible. */
+  --day-green: 152 52% 20%;
+  --night-green: 152 44% 46%;
+}

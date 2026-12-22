@@ -20,7 +20,16 @@ import path from "node:path";
  * these are arithmetic rather than review.
  */
 
-const CSS = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf-8");
+const THEME = fs.readFileSync(path.join(process.cwd(), "theme/theme.css"), "utf-8");
+
+/** globals.css with its shared colours read through to their values in theme/theme.css. */
+const CSS = fs
+  .readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf-8")
+  .replace(/var\((--(?:day|night)-[a-z-]+)\)/g, (_, name: string) => {
+    const value = THEME.match(new RegExp(`${name}: ([^;]+);`))?.[1];
+    if (value === undefined) throw new Error(`theme/theme.css declares no ${name}`);
+    return value;
+  });
 
 /** Paper (`--background`, #e5e2d7 since the museum redesign) and night paper, for contrast maths. */
 const BACKGROUNDS = { light: hslToRgb(47, 21, 87), dark: hslToRgb(220, 15, 7.8) };
@@ -213,7 +222,7 @@ describe("DESIGN.md palette", () => {
     expect(
       offenders,
       [
-        "DESIGN.md's `colors:` block must match the tokens in src/app/globals.css.",
+        "DESIGN.md's `colors:` block must match theme/theme.css and src/app/globals.css.",
         "Update the hex in the frontmatter and the prose entry that repeats it.",
         "--accent moved to #d9d4c4 while the document still called it the sand #f5ebe0.",
         "",

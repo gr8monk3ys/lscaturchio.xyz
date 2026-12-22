@@ -16,7 +16,7 @@ import { useEffect } from 'react'
 const paletteCss = `
   :root {
     --ge-paper: #f6f4ee;
-    --ge-card: #ebe9e0;
+    --ge-card: #ebe8e0;
     --ge-ink: #1a1f23;
     --ge-ink-muted: #4e555f;
     --ge-hairline: #d9d4c9;
