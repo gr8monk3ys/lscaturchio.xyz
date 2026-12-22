@@ -69,8 +69,8 @@ describe('LedgerRows', () => {
       </LedgerRows>
     );
     expect(container.querySelector('ol')).not.toBeNull();
-    expect(screen.getByTestId('n-first')).toHaveTextContent('01');
-    expect(screen.getByTestId('n-third')).toHaveTextContent('03');
+    expect(screen.getByTestId('n-first')).toHaveTextContent('1');
+    expect(screen.getByTestId('n-third')).toHaveTextContent('3');
   });
 
   it('gives rows no number and an unordered list when not asked', () => {
@@ -89,17 +89,17 @@ describe('LedgerRows', () => {
     expect(screen.getByTestId('n-first')).toHaveTextContent('');
   });
 
-  it('formats catalogue numbers as zero-padded 1-based ordinals', () => {
-    expect(ordinal(0)).toBe('01');
+  it('numbers entries from 1, without padding', () => {
+    expect(ordinal(0)).toBe('1');
     expect(ordinal(9)).toBe('10');
   });
 });
 
 describe('LedgerChips', () => {
-  it('separates chips with an interpunct, except after the last one', () => {
+  it('separates chips with a slash, except after the last one', () => {
     const { container } = render(<LedgerChips items={['49 tests', 'Never arms auto-merge']} />);
     const chips = [...container.querySelectorAll('li')];
-    expect(chips.map((li) => li.textContent)).toEqual(['49 tests·', 'Never arms auto-merge']);
+    expect(chips.map((li) => li.textContent)).toEqual(['49 tests/', 'Never arms auto-merge']);
     expect(chips[0]?.querySelector('span')?.getAttribute('aria-hidden')).toBe('true');
   });
 
@@ -107,6 +107,6 @@ describe('LedgerChips', () => {
     const { container } = render(
       <LedgerChips items={['Scope, approach, delivery', 'Evals, then rollout']} />
     );
-    expect(container.textContent).toBe('Scope, approach, delivery·Evals, then rollout');
+    expect(container.textContent).toBe('Scope, approach, delivery/Evals, then rollout');
   });
 });

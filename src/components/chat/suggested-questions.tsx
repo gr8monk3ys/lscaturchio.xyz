@@ -47,13 +47,9 @@ export function SuggestedQuestions({
 }: SuggestedQuestionsProps) {
   if (questions.length === 0) return null;
 
-  /* The shared link/button face. `label-mono label-link` is the wall-label
-     link stack the document assigns to this register; `normal-case` and
-     `tracking-normal` undo the utility's uppercase and 0.16em, because these
-     are sentences, not labels — a question set in tracked uppercase is the
-     Wall Label Rule absorbing the content it was meant to caption. */
+  /* The shared link/button face. */
   const face =
-    "label-mono label-link normal-case tracking-normal text-start text-muted-foreground ink-underline transition-colors hover:text-primary";
+    "label-mono label-link text-start text-muted-foreground ink-underline transition-colors hover:text-primary";
 
   return (
     <div className="flex flex-col gap-3">

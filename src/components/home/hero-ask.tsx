@@ -74,7 +74,7 @@ export function HeroAsk() {
             placeholder="What have you changed your mind on?"
             autoComplete="off"
             /* The site's one documented exception to the global focus outline.
-               DESIGN.md:315: "Focus turns the rule Forest Ink with no ring" —
+               DESIGN.md:317: "Focus turns the rule Forest Ink with no ring" —
                so `focus:outline-none` is load-bearing here and nowhere else,
                and it is the reason this line is allowlisted in
                design-drift.test.ts rather than cleaned up with the other 53.
@@ -109,7 +109,7 @@ export function HeroAsk() {
             className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-none p-0 sm:w-auto sm:px-5"
           >
             <span className="hidden sm:inline">Ask</span>
-            <ArrowRight className="h-4 w-4 sm:ml-1.5" />
+            <ArrowRight className="h-4 w-4 sm:hidden" />
           </Button>
         </form>
 
@@ -124,10 +124,9 @@ export function HeroAsk() {
           <Link
             href="/projects"
             prefetch={false}
-            className="label-link inline-flex items-center gap-2 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+            className="label-link inline-flex items-center text-base font-medium text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-foreground"
           >
             Or look at the work
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

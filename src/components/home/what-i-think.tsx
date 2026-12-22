@@ -34,9 +34,9 @@ export function WhatIThink({ posts }: { posts: BlogPreview[] }) {
           <Link
             href="/blog"
             prefetch={false}
-            className="label-mono label-link text-foreground ink-underline hover:text-primary"
+            className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
           >
-            Read everything <span aria-hidden="true">→</span>
+            Read everything
           </Link>
         </>
       }
@@ -60,17 +60,10 @@ export function WhatIThink({ posts }: { posts: BlogPreview[] }) {
                 <li key={post.slug}>
                   <Link href={`/blog/${post.slug}`} prefetch={false} className="group block">
                     {/* The same date and stage the `/blog` rows carry, so an
-                        essay met here reads the same one click later.
-                        Separator glued to the item after it, so it cannot be
-                        orphaned at the end of a wrapped line. */}
+                        essay met here reads the same one click later. */}
                     <span className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1">
                       <time dateTime={post.date}>{formatDate(post.date)}</time>
-                      {post.stage && (
-                        <span className="inline-flex items-center gap-x-3">
-                          <span aria-hidden className="text-foreground/25">·</span>
-                          <StageBadge stage={post.stage} />
-                        </span>
-                      )}
+                      {post.stage && <StageBadge stage={post.stage} />}
                     </span>
                     <h4 className="mt-1 text-card-title text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">
                       {post.title}

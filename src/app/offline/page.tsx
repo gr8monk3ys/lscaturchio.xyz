@@ -17,7 +17,7 @@ export default function OfflinePage() {
   return (
     <Container className="flex min-h-[72vh] items-center">
       <div className="w-full max-w-2xl">
-        <span className="label-mono block">Gallery · No connection</span>
+        <span className="label-mono block">No connection</span>
 
         <h1 className="mt-5 text-display">The lights are still on.</h1>
 

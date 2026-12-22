@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 /**
- * The arrow beside a link, chosen from the link's own destination.
+ * The arrow beside a link that leaves this site. A link that stays draws
+ * nothing: a glyph on every link says nothing about any of them.
  *
  * `↗` is a promise: it means the click leaves this site. The site was making
  * that promise on eight internal routes — every cell of the `/garden` index
@@ -24,8 +25,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
  * module that names `ArrowUpRight`.
  */
 export function LinkArrow({ href, className }: { href: string; className?: string }) {
-  const Arrow = isExternalHref(href) ? ArrowUpRight : ArrowRight;
-  return <Arrow aria-hidden="true" className={className} />;
+  if (!isExternalHref(href)) return null;
+  return <ArrowUpRight aria-hidden="true" className={className} />;
 }
 
 /**

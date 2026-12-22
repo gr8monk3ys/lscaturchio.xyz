@@ -20,7 +20,7 @@ export default function LabPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-12"
-          kicker="Garden · Experiments"
+          kicker="Experiments"
           title="Lab"
           blurb={
             <>
@@ -79,7 +79,7 @@ export default function LabPage() {
                     {experiment.title}
                     <LinkArrow href={experiment.href} className="mt-1 h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                   </h3>
-                  <span className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
+                  <span className="mt-1 max-w-prose text-lede text-muted-foreground">
                     {experiment.description}
                   </span>
                 </a>

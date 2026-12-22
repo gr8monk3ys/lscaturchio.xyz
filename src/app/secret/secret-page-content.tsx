@@ -38,7 +38,7 @@ export function SecretPageContent() {
     <Container className="mt-4">
       <PageHead
         className="mb-14"
-        kicker="Gallery · Back room"
+        kicker="Back room"
         title="You found the back room"
         blurb="Nothing here made it to the main pages, which is the whole reason it is here."
       />
@@ -50,8 +50,7 @@ export function SecretPageContent() {
             <li key={project.name} className="py-5">
               <div className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span>{project.status}</span>
-                <span aria-hidden className="text-foreground/25">·</span>
-                <span>{project.tech.join(" · ")}</span>
+                <span>{project.tech.join(", ")}</span>
               </div>
               <h3 className="mt-2 text-card-title">{project.name}</h3>
               <p className="mt-1 text-muted-foreground">{project.description}</p>
@@ -68,7 +67,7 @@ export function SecretPageContent() {
         <ul className="mt-6 max-w-2xl space-y-3">
           {EASTER_EGG_HINTS.map((hint) => (
             <li key={hint} className="flex gap-3">
-              <span aria-hidden className="text-primary">→</span>
+              <span aria-hidden className="mt-3 h-px w-3 shrink-0 bg-primary" />
               <span>{hint}</span>
             </li>
           ))}

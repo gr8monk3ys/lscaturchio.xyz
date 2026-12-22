@@ -33,14 +33,14 @@ describe("LinkArrow", () => {
     return container.querySelector("svg")?.getAttribute("class") ?? null;
   }
 
-  it("gives an internal route the plain arrow", () => {
-    expect(glyphOf("/books")).toContain("lucide-arrow-right");
+  it("draws nothing for a route on this site", () => {
+    expect(glyphOf("/books")).toBeNull();
   });
 
-  it("gives a same-page anchor the plain arrow", () => {
+  it("draws nothing for a same-page anchor", () => {
     // The worst of the original defects: this scrolls the reader down the page
     // they are already on, and it carried the leaves-the-site glyph.
-    expect(glyphOf("#case-study-verso")).toContain("lucide-arrow-right");
+    expect(glyphOf("#case-study-verso")).toBeNull();
   });
 
   it("gives an off-site destination the up-right arrow", () => {
@@ -52,7 +52,7 @@ describe("LinkArrow", () => {
   });
 
   it("is decorative — the link text carries the accessible name", () => {
-    const { container } = render(<LinkArrow href="/lab" />);
+    const { container } = render(<LinkArrow href="https://example.com" />);
     expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
   });
 });

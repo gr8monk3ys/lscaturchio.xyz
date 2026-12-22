@@ -123,7 +123,7 @@ export function HeaderSection({ metrics, product, shared, status }: HeaderSectio
       {metrics.length > 0 && (
         <div className="grid grid-cols-2 divide-border border-y border-border sm:grid-cols-4 sm:divide-x">
           {metrics.slice(0, 4).map((metric) => (
-            <div key={`${metric.label}-${metric.value}`} className="px-5 py-5 first:pl-0">
+            <div key={`${metric.label}-${metric.value}`} className="py-5 pr-5 sm:px-5 sm:first:pl-0">
               <div className="text-section-title tabular-nums">
                 {metric.value}
               </div>
@@ -217,14 +217,14 @@ export function ProcessSection({ processSteps }: { processSteps: CaseStudyProces
   return (
     <section id="process" className="border-t border-border pt-8">
       <div className="label-mono">Process</div>
-      <ol className="mt-5 relative border-l border-border/60 pl-6 space-y-6">
+      <ol className="mt-5 space-y-6">
         {processSteps.map((step, index) => (
-          <li key={`${step.title}-${step.description}`} className="relative">
-            <span className="label-mono absolute -left-[13px] top-0 inline-flex h-6 w-6 items-center justify-center bg-background tabular-nums text-foreground">
-              {index + 1}
-            </span>
-            <div className="font-semibold">{step.title}</div>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{step.description}</p>
+          <li key={`${step.title}-${step.description}`} className="grid grid-cols-[1.5rem_minmax(0,1fr)]">
+            <span className="tabular-nums text-muted-foreground">{index + 1}.</span>
+            <div>
+              <div className="font-semibold">{step.title}</div>
+              <p className="mt-1 max-w-2xl text-muted-foreground">{step.description}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -306,7 +306,7 @@ export function RelatedProjectsSection({ relatedProjects }: { relatedProjects: P
                 </p>
               </div>
               <span className="label-mono shrink-0 transition-colors group-hover:text-primary">
-                Read <span aria-hidden="true">→</span>
+                Read
               </span>
             </Link>
           </li>

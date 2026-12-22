@@ -21,7 +21,7 @@ export default function PodcastPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-12"
-          kicker="Garden · Audio"
+          kicker="Audio"
           title="Podcast"
           blurb="Audio versions of my writing: AI, technology, philosophy, and building systems that ship cleanly."
         >
@@ -89,7 +89,7 @@ async function Episodes() {
                 </p>
                 {post.tags.length > 0 && (
                   <p className="label-mono mt-3">
-                    {post.tags.slice(0, 5).join("  ·  ")}
+                    {post.tags.slice(0, 5).join(", ")}
                   </p>
                 )}
               </div>

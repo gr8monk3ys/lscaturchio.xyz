@@ -33,7 +33,7 @@ export default async function TopicsPage() {
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-12"
-          kicker="Garden · Topics"
+          kicker="Topics"
           title="Topics"
           blurb="A small set of curated hubs that link related posts and projects."
         />
@@ -51,11 +51,11 @@ export default async function TopicsPage() {
                 </h2>
                 <span className="label-mono shrink-0">{hub.count}</span>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">
+              <p className="text-lede mt-2 text-muted-foreground">
                 {hub.description}
               </p>
               <p className="label-mono mt-4">
-                {hub.tags.slice(0, 4).join("  ·  ")}{hub.tags.length > 4 ? "  ·  …" : ""}
+                {hub.tags.slice(0, 4).join(", ")}{hub.tags.length > 4 ? ", …" : ""}
               </p>
             </Link>
           ))}

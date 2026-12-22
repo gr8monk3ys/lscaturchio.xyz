@@ -48,7 +48,7 @@ export async function CurrentlyGlosses({
         <Gloss label="Last watched" href="/movies">
           {lastWatch.title}
           {lastWatch.year ? ` (${lastWatch.year})` : ""}
-          {lastWatch.rating ? ` · ${lastWatch.rating}★` : ""}
+          {lastWatch.rating ? `, ${lastWatch.rating}★` : ""}
         </Gloss>
       )}
     </div>

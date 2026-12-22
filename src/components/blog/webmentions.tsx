@@ -82,7 +82,7 @@ export function Webmentions({ path }: { path: string }) {
   const summary = (["like", "repost", "reply", "mention"] as const)
     .filter((type) => counts[type] > 0)
     .map((type) => `${counts[type]} ${typeLabel(type, counts[type])}`)
-    .join(" · ");
+    .join(", ");
 
   // With JavaScript disabled, SWR never resolves and `isLoading` stays true
   // forever, so this section closed every essay with a permanent "Checking…".
@@ -101,7 +101,7 @@ export function Webmentions({ path }: { path: string }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="label-mono">From the open web</span>
         {hasAnything && (
-          <span className="label-mono normal-case tracking-normal text-foreground/70">{summary}</span>
+          <span className="label-mono text-foreground/70">{summary}</span>
         )}
       </div>
 

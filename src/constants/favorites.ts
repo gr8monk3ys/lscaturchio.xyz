@@ -9,23 +9,23 @@ export interface PersonalFavorite {
 
 export const PERSONAL_FAVORITES: PersonalFavorite[] = [
   {
-    label: "Favorite Band",
+    label: "Favorite band",
     value: "Arctic Monkeys"
   },
   {
-    label: "Favorite TV Shows",
+    label: "Favorite TV shows",
     value: "One Piece / SpongeBob (tied)"
   },
   {
-    label: "Favorite Comedy Show",
+    label: "Favorite comedy show",
     value: "Portlandia"
   },
   {
-    label: "Favorite City",
+    label: "Favorite city",
     value: "Pasadena, CA"
   },
   {
-    label: "Favorite Coffee",
+    label: "Favorite coffee",
     value: "Rose City Coffee Co."
   },
   {
@@ -33,19 +33,19 @@ export const PERSONAL_FAVORITES: PersonalFavorite[] = [
     value: "Fujifilm XT30 II"
   },
   {
-    label: "Favorite Programming Language",
+    label: "Favorite programming language",
     value: "Python for thinking, TypeScript for shipping"
   },
   {
-    label: "Preferred Internet Policy",
+    label: "Preferred internet policy",
     value: "Open, Free, Neutral"
   },
   {
-    label: "Religious Views",
+    label: "Religious views",
     value: "Agnostic (but love learning about religion)"
   },
   {
-    label: "Weird Skill",
+    label: "Weird skill",
     value: "I can name a film from a single frame"
   },
 ];

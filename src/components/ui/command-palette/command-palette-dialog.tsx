@@ -268,7 +268,7 @@ export function CommandPaletteDialog({
 
                   return (
                     <div key={category} className="mb-2">
-                      <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                      <div className="px-2 py-1.5 label-mono">
                         {getCategoryLabel(category)}
                       </div>
                       {commands.map((command) => {
@@ -340,7 +340,7 @@ export function CommandPaletteDialog({
                     count is a result tally and `role="status"` elsewhere in
                     the list already owns announcing that. */}
                 {!isSearching && commandCount > 0 && (
-                  <span className="label-mono normal-case tracking-normal">
+                  <span className="label-mono">
                     {commandCount} {commandCount === 1 ? 'destination' : 'destinations'}
                   </span>
                 )}

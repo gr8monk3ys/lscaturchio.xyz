@@ -66,9 +66,9 @@ export function FaqSection({ title, description, items, contactInfo }: FaqSectio
               href={contactInfo.contactUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="label-mono label-link mt-4 inline-block text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+              className="label-mono label-link mt-4 inline-block text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-foreground"
             >
-              {contactInfo.buttonText} <span aria-hidden="true">→</span>
+              {contactInfo.buttonText}
             </a>
           </div>
         </div>

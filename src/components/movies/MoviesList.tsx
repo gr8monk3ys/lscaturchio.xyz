@@ -41,14 +41,11 @@ function formatMonth(date: string): string {
   });
 }
 
-/** The four films pinned to the Letterboxd profile, as a numbered plate. */
-function FavoriteFilm({ movie, index }: { movie: LetterboxdMovie; index: number }) {
+/** The four films pinned to the Letterboxd profile. */
+function FavoriteFilm({ movie }: { movie: LetterboxdMovie }) {
   return (
     <li className="border-t border-border py-8 first:border-t-0 first:pt-0">
       <div className="flex gap-5 sm:gap-8">
-        <span className="label-mono shrink-0 pt-2 tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </span>
         <div className="min-w-0 flex-1">
           <Link
             href={movie.link}
@@ -161,8 +158,8 @@ export function MoviesList({
             </p>
           </div>
           <ol>
-            {favorites.map((movie, index) => (
-              <FavoriteFilm key={movie.link} movie={movie} index={index} />
+            {favorites.map((movie) => (
+              <FavoriteFilm key={movie.link} movie={movie} />
             ))}
           </ol>
         </section>

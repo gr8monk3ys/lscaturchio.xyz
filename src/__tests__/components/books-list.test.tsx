@@ -86,12 +86,11 @@ describe('BooksList', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('renders the full-marks books as a numbered list with author and shelves', () => {
+  it('renders the full-marks books with author and shelves', () => {
     renderList();
 
     expect(screen.getByRole('heading', { name: 'Full marks' })).toBeInTheDocument();
-    expect(screen.getByText('01')).toBeInTheDocument();
-    expect(screen.getByText('02')).toBeInTheDocument();
+    expect(screen.queryByText('01')).not.toBeInTheDocument();
     expect(screen.getByText('Viktor E. Frankl')).toBeInTheDocument();
     // Shelf slugs render humanised (dashes stripped) on the plate.
     expect(screen.getAllByText(/books that changed my life/).length).toBeGreaterThan(0);

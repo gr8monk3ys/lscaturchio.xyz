@@ -36,9 +36,9 @@ export function WhoIAm() {
       <Link
         href="/about"
         prefetch={false}
-        className="label-mono label-link mt-8 text-foreground ink-underline hover:text-primary"
+        className="label-mono label-link mt-8 text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
       >
-        More about me <span aria-hidden="true">→</span>
+        More about me
       </Link>
     </Spread>
   );

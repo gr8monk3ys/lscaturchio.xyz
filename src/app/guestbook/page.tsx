@@ -15,7 +15,7 @@ export default function GuestbookPage() {
       <div className="max-w-2xl mx-auto">
         <PageHead
           className="mb-12"
-          kicker="Garden · Guestbook"
+          kicker="Guestbook"
           title="Guestbook"
           blurb={
             <>

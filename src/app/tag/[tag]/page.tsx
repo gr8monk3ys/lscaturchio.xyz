@@ -61,7 +61,7 @@ export default async function TagPage({ params }: Props) {
       <PageHead
         ruleWidth="measure"
         className="mb-12"
-        kicker="Writing · Tag"
+        kicker="Tag"
         title={tag}
         blurb={`${spellCount(filtered.length)} ${pluralize(
           filtered.length,

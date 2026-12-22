@@ -235,8 +235,8 @@ function MobileNavbarContent({ pathname }: { pathname: string }) {
             </div>
 
             <div className="pt-4">
-              <p className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Browse More
+              <p className="label-mono px-1">
+                Browse more
               </p>
             </div>
 

@@ -445,19 +445,19 @@ export function ContactForm() {
             <h3 className="text-card-title mb-4">What helps me reply fast</h3>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-primary mt-1">→</span>
+                <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-primary" />
                 <span>The outcome you want and who the system is for</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-primary mt-1">→</span>
+                <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-primary" />
                 <span>The data sources, tools, or systems already in play</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-primary mt-1">→</span>
+                <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-primary" />
                 <span>The biggest risk, bottleneck, or failure mode you are seeing</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-primary mt-1">→</span>
+                <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-primary" />
                 <span>Timing, budget guardrails, or any decision deadline</span>
               </li>
             </ul>
@@ -471,8 +471,8 @@ export function ContactForm() {
             </p>
             {/* Static, and hidden from assistive tech.
                 This was a 10x10px dot on `animate-pulse`, animating forever.
-                DESIGN.md:372 records that the site ships no skeletons at all,
-                and DESIGN.md:339 states it animates continuously in exactly one
+                DESIGN.md:374 records that the site ships no skeletons at all,
+                and DESIGN.md:341 states it animates continuously in exactly one
                 place. The dot was not waiting for anything; it was decoration
                 that had appointed itself the second perpetual motion on the
                 site, on the page a visitor is most likely to be reading

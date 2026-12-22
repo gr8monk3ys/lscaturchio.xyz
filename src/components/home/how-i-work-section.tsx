@@ -51,13 +51,12 @@ export function HowIWorkSection() {
               01-04 numbering, but this section only ever renders on
               /work-with-me — which opened on 02 and had no 01. */}
           <SectionHeader
-            eyebrow="Process"
             title="How I work"
             description="Not a methodology. Five things I actually do, each one because skipping it cost me something."
           />
 
           <span className="label-mono block">Principles</span>
-          <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+          <ul className="mt-3 space-y-1.5 text-muted-foreground">
             <li>A change that has not been run is a guess.</li>
             <li>State the bet so it can be proven wrong.</li>
             <li>Narrow beats clever when it runs unattended.</li>
@@ -71,36 +70,33 @@ export function HowIWorkSection() {
             <Link
               href="/contact"
               prefetch={false}
-              className="label-mono label-link text-foreground ink-underline hover:text-primary"
+              className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
             >
-              Start a project <span aria-hidden="true">→</span>
+              Start a project
             </Link>
             <Link
               href="/projects"
               prefetch={false}
-              className="label-mono label-link text-foreground ink-underline hover:text-primary"
+              className="label-mono label-link text-primary underline decoration-1 underline-offset-4 hover:text-foreground"
             >
-              See case studies <span aria-hidden="true">→</span>
+              See case studies
             </Link>
           </div>
         </>
       }
     >
-      {/* Process ledger — numbered rows on the paper, divided by hairlines. */}
-      <LedgerRows items={STEPS} numbered className="border-t border-border">
-        {(step, entryNumber) => (
+      {/* Five habits, not five steps: rows on the paper, divided by hairlines. */}
+      <LedgerRows items={STEPS} className="border-t border-border">
+        {(step) => (
           <li
             key={step.id}
             id={`how-i-work-${step.id}`}
             className="scroll-mt-28 border-b border-border py-8"
           >
-            <div className="grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
-              <span className="label-mono text-2xl leading-none tracking-normal text-foreground/60">
-                {entryNumber}
-              </span>
+            <div className="grid">
               <div>
                 <h3 className="text-card-title">{step.title}</h3>
-                <p className="mt-2 max-w-lg text-sm text-muted-foreground">
+                <p className="text-lede mt-2 max-w-lg text-muted-foreground">
                   {step.description}
                 </p>
               </div>

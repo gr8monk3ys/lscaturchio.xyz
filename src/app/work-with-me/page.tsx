@@ -6,7 +6,7 @@ import { FaqSection } from "@/components/services/faq-section";
 import { questions } from "@/constants/questions";
 import { SERVICES } from "@/constants/services";
 import { LinkArrow } from "@/components/ui/link-arrow";
-import { LedgerRows, ordinal } from "@/components/ui/ledger-section";
+import { LedgerRows } from "@/components/ui/ledger-section";
 
 export const metadata: Metadata = {
   title: "Consulting",
@@ -90,9 +90,9 @@ function LedgerList({ items, numbered = false }: { items: string[]; numbered?: b
   return (
     <LedgerRows items={items} numbered={numbered} className="space-y-2.5">
       {(item, entryNumber) => (
-        <li key={item} className="grid grid-cols-[1.75rem_1fr] gap-x-2 text-sm leading-relaxed text-foreground/85">
+        <li key={item} className="grid grid-cols-[1.75rem_1fr] gap-x-2 text-lede text-foreground/85">
           <span className="label-mono pt-1 tabular-nums" aria-hidden>
-            {entryNumber ?? "—"}
+            {entryNumber ? `${entryNumber}.` : <span className="mt-2.5 block h-px w-3 bg-primary" />}
           </span>
           <span>{item}</span>
         </li>
@@ -106,12 +106,12 @@ export default function WorkWithMePage() {
     <Container className="mt-16 lg:mt-24">
       <div className="mx-auto max-w-6xl">
         {/* Masthead: one headline, one thesis, one action. */}
-        <header className="max-w-2xl px-4 sm:px-6 lg:px-8">
-          <span className="label-mono block">Work with me · Remote · Los Angeles</span>
+        <header className="max-w-2xl">
+          <span className="label-mono block">Remote, from Los Angeles</span>
           <h1 className="text-page-title mt-5 text-balance text-foreground">
             Ship the smallest reliable version first.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="text-statement mt-5 max-w-2xl text-muted-foreground">
             I help teams turn vague AI ideas into working systems with clear scope, measured
             quality, and a delivery a team can keep running. The goal is not a demo. The goal is
             something you can trust, evaluate, and keep improving.
@@ -129,9 +129,9 @@ export default function WorkWithMePage() {
             </Link>
             <Link
               href="/contact"
-              className="label-mono label-link text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+              className="label-mono label-link text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-foreground"
             >
-              Or send a brief <span aria-hidden="true">→</span>
+              Or send a brief
             </Link>
           </div>
         </header>
@@ -146,14 +146,14 @@ export default function WorkWithMePage() {
             measurement. */}
         <section aria-label="The engagement" className="mt-14 border-t border-border md:max-w-[45rem]">
           <LedgerRow label="What it costs" id="pricing">
-            <p className="text-sm leading-relaxed text-foreground/85">
+            <p className="text-lede text-foreground/85">
               Engagements start around{" "}
               <strong className="font-semibold text-foreground">$5,000</strong> for a scoped
               first sprint: enough to ship one end-to-end slice with real data and a measurement
               you can argue with. Longer builds and advisory retainers are quoted once the scope
               is real.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-lede text-muted-foreground">
               I don&apos;t quote a number before understanding the constraint, and I&apos;ll say
               so if the smallest useful version costs less than you expected.
             </p>
@@ -180,7 +180,7 @@ export default function WorkWithMePage() {
           </LedgerRow>
 
           <LedgerRow label="In the trades?">
-            <p className="text-sm leading-relaxed text-foreground/85">
+            <p className="text-lede text-foreground/85">
               If you run a construction, HVAC, logistics or manufacturing business,{" "}
               <a
                 href="https://www.vivancedata.com"
@@ -196,7 +196,7 @@ export default function WorkWithMePage() {
           </LedgerRow>
 
           <LedgerRow label="Availability">
-            <p className="text-sm leading-relaxed text-foreground/85">
+            <p className="text-lede text-foreground/85">
               Taking on new consulting and build engagements. Remote-first, with short advisory
               work and hands-on implementation both available.
             </p>
@@ -208,23 +208,19 @@ export default function WorkWithMePage() {
         {/* Services: every service and every facet on the page at once, as
             stacked entries. Nothing to click to find out what is on offer. */}
         <section id="services" className="scroll-mt-28 border-t border-border py-16">
-          <span className="label-mono block">Services</span>
-          <h2 className="text-section-title mt-3">What the work looks like</h2>
+          <h2 className="text-section-title">What the work looks like</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             Scope, approach, and what I actually ship, for each kind of engagement.
           </p>
 
           <div className="mt-10 space-y-14">
-            {SERVICES.map((service, serviceIndex) => (
+            {SERVICES.map((service) => (
               <article
                 key={service.title}
                 className="grid gap-x-8 gap-y-6 border-t border-border pt-8 lg:grid-cols-[minmax(240px,320px)_1fr]"
               >
                 <div className="lg:sticky lg:top-28 lg:self-start">
-                  <span className="label-mono block">
-                    {ordinal(serviceIndex)}
-                  </span>
-                  <h3 className="text-card-title mt-2">{service.title}</h3>
+                  <h3 className="text-card-title">{service.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{service.subtitle}</p>
                 </div>
 
@@ -237,7 +233,7 @@ export default function WorkWithMePage() {
                             run underneath that restated the sentence above it —
                             and the stack one asserted deployment targets the
                             prose never claims. */}
-                        <p className="max-w-lg text-sm leading-relaxed text-foreground/85">
+                        <p className="max-w-lg text-lede text-foreground/85">
                           {tab.content}
                         </p>
                       </dd>
@@ -270,7 +266,7 @@ export default function WorkWithMePage() {
 
         <section id="contact" className="scroll-mt-28 border-t border-border py-12">
           <span className="label-mono block">Prefer async?</span>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-lede text-muted-foreground">
             Send the goal, the user, the data sources, and the constraint that matters most.
             I&apos;ll tell you what I would de-risk first and whether the scope makes sense. Want
             the background first? My skills and work history live on the{" "}

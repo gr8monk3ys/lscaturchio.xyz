@@ -31,7 +31,7 @@ export default async function PhotosPage({
         {/* Header — gallery masthead */}
         <PageHead
           className="mb-12"
-          kicker="Garden · Photography"
+          kicker="Photography"
           title="Photography"
           blurb={
             <>

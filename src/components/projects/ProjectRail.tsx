@@ -8,7 +8,7 @@ import {
   PROJECT_CATEGORY_LABELS,
   projectStatusLabel,
 } from '@/lib/project-catalogue' 
-import { Calendar, ExternalLink, ArrowRight } from 'lucide-react'
+import { Calendar, ExternalLink } from 'lucide-react'
 import { IconBrandGithub } from '@tabler/icons-react'
 import type { Product } from '@/types/products'
 
@@ -91,7 +91,6 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
               {project.status && (
                 <span>{projectStatusLabel(project.status)}</span>
               )}
-              {project.status && when && <span aria-hidden>·</span>}
               {when && (
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
@@ -128,8 +127,8 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
           </div>
 
           {tags.length > 0 && (
-            <p className="label-mono normal-case tracking-normal text-muted-foreground">
-              {tags.slice(0, 3).join('  ·  ')}
+            <p className="label-mono text-muted-foreground">
+              {tags.slice(0, 3).join(", ")}
             </p>
           )}
 
@@ -157,7 +156,6 @@ export function ProjectRail({ project, compact = false }: ProjectRailProps): Rea
               className="inline-flex flex-1 items-center justify-center gap-2 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               View case study
-              <ArrowRight className="h-4 w-4" />
             </Link>
             {project.demoUrl && (
               <a

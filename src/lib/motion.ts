@@ -5,8 +5,6 @@ export {
   LazyMotion,
   m,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from 'framer-motion'
 
 export const loadMotionFeatures = (): Promise<typeof import('framer-motion')['domAnimation']> =>

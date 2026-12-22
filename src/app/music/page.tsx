@@ -21,7 +21,7 @@ export default function MusicPage() {
     <Container size="wide">
       <div className="py-10">
         <PageHead
-          kicker="Garden · Music"
+          kicker="Music"
           title="Music"
           blurb={
             <>

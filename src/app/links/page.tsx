@@ -57,7 +57,7 @@ export default function LinksPage() {
       <div className="max-w-4xl mx-auto pt-4 pb-12">
         <PageHead
           className="mb-12"
-          kicker="Garden · Bookmarks"
+          kicker="Bookmarks"
           title={<>Links &amp; Resources</>}
           blurb={
             <>

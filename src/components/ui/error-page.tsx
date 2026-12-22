@@ -33,7 +33,7 @@ interface ErrorPageProps {
 export function ErrorPage({
   error,
   reset,
-  kicker = 'Gallery · Error',
+  kicker = 'Error',
   // The house voice, which PRODUCT.md says governs error messages as much as
   // essays. The old defaults were the only copy on the site that read like a
   // dialog box.

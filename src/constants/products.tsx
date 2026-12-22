@@ -109,7 +109,7 @@ export const products: Product[] = [
     slug: "verso",
     thesis: "A diary for artworks, not visits",
     homeCard: {
-      kicker: "Consumer App",
+      kicker: "Consumer app",
       blurb:
         "For museum-goers: log each work you stand in front of, even in a basement with no signal, and rate them later that evening. Letterboxd for paintings rather than visits.",
       metrics: ["10k Met works preloaded", "Works offline", "Rate later, in one queue"],
@@ -644,7 +644,7 @@ export const products: Product[] = [
         "Web app, API and a browser extension over the same pipeline",
       ],
       metrics: [
-        { label: "Stages", value: "Research → SEO" },
+        { label: "Stages", value: "Research to SEO" },
         { label: "Providers", value: "3, swappable" },
         { label: "Outputs", value: "Posts + books" },
         { label: "Front end", value: "Next.js" },
@@ -847,7 +847,7 @@ export const products: Product[] = [
       ],
       metrics: [
         { label: "Unit of work", value: "The album" },
-        { label: "Export", value: "MIDI · ChordPro · MusicXML" },
+        { label: "Export", value: "MIDI, ChordPro, MusicXML" },
         { label: "Generates audio", value: "No, deliberately" },
       ],
     },
@@ -868,7 +868,7 @@ export const products: Product[] = [
       kicker: "Games",
       blurb:
         "For players who want a modded Minecraft season without an afternoon of setup: one installer on any platform, a live map, and a server that updates itself overnight.",
-      metrics: ["170 server mods", "Windows · macOS · Linux", "v3.1.0 live"],
+      metrics: ["170 server mods", "Windows, macOS, Linux", "v3.1.0 live"],
       coverSrc: "/images/projects/covers/monkey-smp.webp",
     },
     featured: true,

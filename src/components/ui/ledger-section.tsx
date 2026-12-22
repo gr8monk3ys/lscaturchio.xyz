@@ -4,11 +4,11 @@ import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
 
 /**
- * The catalogue number beside an entry: 1-based, zero-padded, mono-set.
+ * The number beside an entry whose order means something: 1-based.
  * One implementation, so a ledger never invents its own numbering.
  */
 export function ordinal(index: number): string {
-  return String(index + 1).padStart(2, "0");
+  return String(index + 1);
 }
 
 interface LedgerSectionProps {
@@ -124,12 +124,12 @@ interface LedgerChipsProps {
    * classes so the chip run's own flex and gap stay authoritative.
    */
   className?: string;
-  /** Extra classes for each chip (e.g. `normal-case tracking-normal`). */
+  /** Extra classes for each chip. */
   itemClassName?: string;
 }
 
 /**
- * A run of wall labels separated by an interpunct. The separator is load-
+ * A run of wall labels separated by a slash. The separator is load-
  * bearing: several of these phrases contain commas, and a whitespace-only gap
  * left them unparsable as separate items.
  */
@@ -141,7 +141,7 @@ export function LedgerChips({ items, className, itemClassName }: LedgerChipsProp
           {item}
           {index < items.length - 1 && (
             <span aria-hidden className="ml-2 text-foreground/25">
-              ·
+              /
             </span>
           )}
         </li>

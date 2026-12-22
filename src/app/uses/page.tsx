@@ -36,7 +36,7 @@ export default function UsesPage() {
     <Container size="wide">
       <div className="max-w-4xl mx-auto pt-4 pb-12">
         <PageHead
-          kicker="Garden · Setup"
+          kicker="Setup"
           title="What I use"
           blurb={
             <>

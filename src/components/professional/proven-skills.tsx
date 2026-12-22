@@ -43,7 +43,7 @@ export function ProvenSkills() {
         {skills.map((skill) => {
           const named = skill.usedIn.slice(0, NAMED_LIMIT);
           const remaining = skill.usedIn.length - named.length;
-          const evidence = named.map((project) => project.title).join(" · ");
+          const evidence = named.map((project) => project.title).join(", ");
 
           return (
             <li key={skill.name} className="border-b border-border">
@@ -53,7 +53,7 @@ export function ProvenSkills() {
                 className="label-link flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 underline-offset-4 transition-colors hover:text-primary"
               >
                 <span className="text-foreground">{skill.name}</span>
-                <span className="label-mono normal-case tracking-normal">
+                <span className="label-mono">
                   {evidence}
                   {remaining > 0 && ` +${remaining}`}
                 </span>
