@@ -10,6 +10,8 @@
 import { DECK_NAME } from "../config";
 import type { EditionKey } from "../deck/editions";
 import { TABLES } from "../deck/site";
+import Seal from "./Seal.astro";
+import Straws from "./Straws.astro";
 
 interface Props {
   edition: EditionKey;
@@ -26,22 +28,17 @@ const night = table.edition.key === "night";
   <h1 class="sr-only">{night ? `${DECK_NAME}, ${table.edition.name}` : DECK_NAME}: draw a card</h1>
   {/*
     Three columns so the card stays optically centred while the discard
-    pile grows beside it. The left column is the deck's own label; the
+    pile grows beside it. The left column is the deck as five straws: pull
+    one and it deals a card, and one time in five it is the short one. The
     stack itself lives under the card.
   */}
   <div class="table">
-    <aside class="pile pile-deck">
-      <span class="minipile" id="deck-mini" data-layers="6" aria-hidden="true">
-        <span class="minipile-layer"></span>
-        <span class="minipile-layer"></span>
-        <span class="minipile-layer"></span>
-        <span class="minipile-layer"></span>
-        <span class="minipile-layer"></span>
-        <span class="minipile-layer"></span>
-      </span>
+    <button class="pile pile-deck" id="straws" type="button" aria-describedby="straw-desc">
+      <Straws />
+      <span class="sr-only">Pull a straw.</span>
       <span class="pile-count" id="left-count">{table.cards.length}</span>{" "}
       <span class="pile-label" id="left-label">in the deck</span>
-    </aside>
+    </button>
 
     <div class="deck" id="deck" data-edges="3">
       <span class="deck-stack" id="deck-stack" aria-hidden="true">
@@ -61,11 +58,15 @@ const night = table.edition.key === "night";
               <span class="glyph"></span>
               <span class="card-wordmark">{DECK_NAME}{night && <><br />{table.edition.name}</>}</span>
             </span>
+            <Seal />
             <span class="card-text" hidden></span>
+            <span class="card-lot" hidden></span>
           </span>
           <span class="face face-b" id="face-b" aria-hidden="true">
             <span class="card-num" aria-hidden="true"></span>
+            <Seal />
             <span class="card-text"></span>
+            <span class="card-lot" hidden></span>
           </span>
         </span>
       </button>
@@ -83,6 +84,7 @@ const night = table.edition.key === "night";
           <span class="minipile-layer"></span>
           <span class="minipile-layer"></span>
           <span class="minipile-layer"></span>
+          <Seal />
         </span>
         <span class="pile-count" id="drawn-count">0</span>{" "}
         <span class="pile-label">discarded</span>
@@ -110,12 +112,15 @@ const night = table.edition.key === "night";
     Draws the next card from the deck. You can also throw the card aside with
     a drag.
   </span>
+  <span id="straw-desc" class="sr-only">
+    Deals a card. One straw in five is short: that card is yours for ten minutes.
+  </span>
   <div class="hint-slot">
     {/* Two hints, one per kind of input; the stylesheet shows the one
         that applies. Two elements rather than two spans in one, so each
         is a short label on its own. */}
-    <p class="hint hint-touch" id="hint" aria-hidden="true">tap to draw, or throw the card</p>
-    <p class="hint hint-pointer" aria-hidden="true">click, space or throw the card</p>
+    <p class="hint hint-touch" id="hint" aria-hidden="true">tap a card or pull a straw</p>
+    <p class="hint hint-pointer" aria-hidden="true">click, throw, or pull a straw</p>
     <span class="card-actions">
       <button id="keep" class="share" aria-pressed="false">set aside</button>
       <button id="share" class="share">share this card</button>

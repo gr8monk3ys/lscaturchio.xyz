@@ -1,0 +1,35 @@
+---
+/*
+ * The deck: five straws, one of them short, standing in a hand you cannot
+ * see. Each is drawn twice, long and short, so any of the five can turn out
+ * to be the short one. Reached for, the long ones sink until all five are
+ * level (--sink); the box clips what is below the hand. See pullStraw() in
+ * src/scripts/table.ts.
+ */
+const W = 15; // a straw's width
+const SHORT = 128;
+const BASE = 262;
+const straws = [
+  { x: 40, lean: -11, long: 214 },
+  { x: 67, lean: -5.5, long: 232 },
+  { x: 95, lean: 0, long: 238 },
+  { x: 123, lean: 5.5, long: 230 },
+  { x: 150, lean: 11, long: 210 },
+];
+// Up one side, round the open end, back down the other.
+const outline = (length: number) =>
+  `M${-W / 2} 0V${-length}a${W / 2} 3 0 1 1 ${W} 0a${W / 2} 3 0 1 1 ${-W} 0m${W} 0V0`;
+---
+
+<svg class="straws" viewBox="-12 0 214 270" aria-hidden="true">
+  {
+    straws.map(({ x, lean, long }, i) => (
+      <g transform={`translate(${x} ${BASE}) rotate(${lean})`}>
+        <g class:list={["straw", { "is-short": i === 3 }]} style={`--sink:${long - SHORT}px`}>
+          <path class="long" d={outline(long)} />
+          <path class="short" d={outline(SHORT)} />
+        </g>
+      </g>
+    ))
+  }
+</svg>

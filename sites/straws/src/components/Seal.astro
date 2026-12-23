@@ -1,0 +1,12 @@
+---
+/* A card's seal, drawn at build time for a card that never turns. The draw
+   screen's cards leave `text` out: table.ts fills theirs in as it deals. */
+import { SEAL_BOX, sealPath } from "../deck/seal";
+
+interface Props {
+  text?: string;
+}
+const { text } = Astro.props;
+---
+
+<svg class="seal" viewBox={SEAL_BOX} aria-hidden="true" hidden={!text}><path pathLength="1" d={text && sealPath(text)}></path></svg>

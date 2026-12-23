@@ -541,19 +541,19 @@ const pileState = async () =>
     drawn: Number(document.getElementById("drawn-count").textContent),
     tally: Number(document.getElementById("tally-drawn").textContent),
     discardLayers: Number(document.getElementById("discard").dataset.layers),
-    deckLayers: Number(document.getElementById("deck-mini").dataset.layers),
+    straws: document.querySelectorAll("#straws .straw").length,
     bag: JSON.parse(localStorage.getItem("grasping-straws.v1") || '{"bag":[]}').bag.length,
   }));
 const before = await pileState();
 check("counts start at a full deck", before.left === cards.length && before.drawn === 0, JSON.stringify(before));
-check("discard starts empty", before.discardLayers === 0 && before.deckLayers === 6);
+check("discard starts empty, and the deck is five straws", before.discardLayers === 0 && before.straws === 5);
 
 for (let i = 0; i < 6; i++) await drawOnce(pu, false);
 const after = await pileState();
 check("drawn + remaining always equals the deck", after.left + after.drawn === cards.length, JSON.stringify(after));
 check("the tally agrees with the pile counts", after.tally === after.drawn);
 check("remaining count tracks the bag exactly", after.left === after.bag, `${after.left} vs ${after.bag}`);
-check("the discard thickens as the deck thins", after.discardLayers > 0 && after.deckLayers <= 6, JSON.stringify(after));
+check("the discard thickens as the deck thins", after.discardLayers > 0 && (await edgeCount(pu)) <= 3 && after.left < before.left, JSON.stringify(after));
 await pu.screenshot({ path: path.join(SHOTS, "shot-12-table-light.png") });
 
 // --- what the site does not deal never reaches the site --------------------
@@ -1147,8 +1147,10 @@ if (fs.existsSync(path.join(distDir, "index.html"))) {
   // 7 KB held until the polish pass: the card's corner number, the
   // reshuffle and copy announcements and the end-of-cycle label bought 25
   // bytes over it. Half a kilobyte of room, deliberately, not a trend.
-  check("all client JS <= 7.5 KB gzipped (draw + shader + theme + table)", jsGz <= 7680, `${jsGz} B gz`);
-  check("total CSS <= 6 KB gzipped", cssGz <= 6144, `${cssGz} B gz`);
+  // 7.5 KB until the seals (0.7 KB: the letter wheel and the line across it)
+  // and the straws; a turn also learned to queue and the lean to ease.
+  check("all client JS <= 9 KB gzipped (draw + shader + theme + table + seals)", jsGz <= 9216, `${jsGz} B gz`);
+  check("total CSS <= 6.75 KB gzipped", cssGz <= 6912, `${cssGz} B gz`);
   check("/get/ adds <= 3 KB gzipped of CSS, and only to itself", getCssGz > 0 && getCssGz <= 3072, `${getCssGz} B gz`);
   check(
     "no built stylesheet folds a timeline into the animation shorthand (put animation-timeline in a rule of its own, under a different selector)",

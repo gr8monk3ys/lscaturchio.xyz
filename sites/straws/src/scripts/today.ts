@@ -5,6 +5,10 @@
  * in cards.json). No backend, no state — the date is the seed.
  */
 
+// ?today keeps this copy out of a chunk shared with the draw screen, so both
+// scripts stay inlined and the site still ships no script files.
+import { sealPath } from "../deck/seal?today";
+
 type Entry = [id: number, text: string];
 
 // The deck, baked into the page by today.astro (already live cards only,
@@ -69,6 +73,9 @@ function init(): void {
   markEl.hidden = true;
   textEl.hidden = false;
   textEl.textContent = text;
+  const seal = textEl.previousElementSibling as SVGElement;
+  seal.firstElementChild!.setAttribute("d", sealPath(text));
+  seal.removeAttribute("hidden");
   numEl.textContent = "#" + id; // the corner number, as on every face-up card
   dateEl.textContent = now.toLocaleDateString(undefined, {
     day: "numeric",

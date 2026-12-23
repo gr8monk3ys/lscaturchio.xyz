@@ -7,7 +7,7 @@
 
 import { DECK_NAME } from "../config";
 import { liveCards } from "../deck/cards";
-import { openDeck, type Deck } from "../deck/deck";
+import { cryptoRng, openDeck, type Deck } from "../deck/deck";
 import { mountTable } from "./table";
 
 const table = mountTable();
@@ -66,7 +66,11 @@ function toggleAside(): void {
 // Every count on the table is a view of the deck's counts; nothing here is
 // stored separately.
 function showCounts(): void {
-  if (deck) table.showCounts({ ...deck.counts(), edges: deck.edges() });
+  if (!deck) return;
+  const { order } = deck;
+  table.showCounts({ ...deck.counts(), edges: deck.edges() });
+  // The card on top of the discard is the one before the card face up.
+  table.showDiscarded(deck.card(order[order.length - 2] ?? -1)?.text ?? "");
 }
 
 async function openPile(pile: "discarded" | "kept"): Promise<void> {
@@ -77,7 +81,9 @@ async function openPile(pile: "discarded" | "kept"): Promise<void> {
   if (id !== null) turnUp(id, { keepHint: true });
 }
 
-function show(id: number, how: { instant?: boolean; keepHint?: boolean } = {}): void {
+type How = Parameters<typeof table.showCard>[1];
+
+function show(id: number, how?: How): void {
   const card = deck?.card(id);
   if (!card) return;
   history.replaceState(null, "", "#" + id);
@@ -89,24 +95,34 @@ function show(id: number, how: { instant?: boolean; keepHint?: boolean } = {}): 
 // INVERTS: deep-linking to a card already on the shelf once showed "set
 // aside" unpressed, and pressing it removed the card while appearing to add
 // it. Routing every path through here is what makes that unrepeatable.
-function turnUp(id: number, how: { instant?: boolean; keepHint?: boolean } = {}): void {
+function turnUp(id: number, how?: How): void {
   if (!deck?.turnUp(id)) return;
   show(id, how);
   updateKeep();
   saveState();
 }
 
-function draw(): void {
+// One straw in five is short. It changes nothing about the deal: the card says
+// what the short straw means (the Ten Minutes game), and the visitor keeps to it
+// or does not.
+function pull(at: number): void {
+  if (table.busy() || !deck) return;
+  const short = cryptoRng(5) === 0;
+  void table.pullStraw(at, short).then(() => draw(short));
+}
+
+function draw(short = false): void {
   if (table.busy() || !deck) return;
   const dealt = deck.draw();
   if (!dealt) return;
   // The deck reshuffles itself when the bag runs out, so the riffle is
   // self-triggering: no separate reshuffle event to detect.
   if (dealt.reshuffled) table.riffle();
-  show(dealt.card.id);
+  show(dealt.card.id, { short });
   // A reshuffle is announced, not only riffled: the discard has just
   // emptied and a listener would otherwise hear nothing but the next card.
   if (dealt.reshuffled) table.announce("Reshuffled. " + dealt.card.text);
+  if (short) table.announce("Short straw. Ten minutes with this one, no second draw. " + dealt.card.text);
   showCounts();
   updateKeep();
   saveState();
@@ -168,7 +184,7 @@ async function init(): Promise<void> {
     if (id !== deck?.last) turnUp(id, { keepHint: true });
   });
 
-  table.listen({ draw, toggleAside, openPile, share: shareCard });
+  table.listen({ draw: () => draw(), pull, toggleAside, openPile, share: shareCard });
 }
 
 init();

@@ -56,6 +56,14 @@ _Avoid_: current card, last card, selected card
 Make a card the face-up card without dealing it: from a pile, or by following a share link. The bag and the discard are unchanged.
 _Avoid_: reveal, select, open
 
+**Seal**:
+The one unbroken line drawn on a card from its own text: consonants on the outer ring, vowels on the inner, letter to letter from a small circle to a bar. Two cards share a seal only if they share their words.
+_Avoid_: sigil, logo, icon
+
+**Straw**:
+One of the five standing where the deck is. Pulling one is another way to deal; one pull in five is the short straw, which asks for ten minutes with that card and no second draw. It changes nothing about the deal.
+_Avoid_: stick, option
+
 ### The shelf
 
 **Shelf**:

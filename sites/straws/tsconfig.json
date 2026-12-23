@@ -10,5 +10,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "skipLibCheck": true
   },
-  "include": ["src/reset.d.ts", "src/config.ts", "src/deck/**/*.ts", "src/scripts/**/*.ts"]
+  "include": ["src/*.d.ts", "src/config.ts", "src/deck/**/*.ts", "src/scripts/**/*.ts"]
 }

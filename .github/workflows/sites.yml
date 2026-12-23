@@ -56,7 +56,7 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Drive the built site end to end
-        run: npm run verify:e2e
+        run: sh scripts/verify-e2e.sh scripts/verify.js
         env:
           SHOTS_DIR: reports/ui-evidence
       - name: Test-count evidence (e2e)
@@ -70,12 +70,49 @@ jobs:
           path: sites/straws/reports/ui-evidence
           if-no-files-found: error
 
+  # The card is a 3D object, and each browser draws 3D its own way. WebKit is
+  # what every iPhone uses.
+  straws-3d:
+    name: Straws in 3D (${{ matrix.engine }})
+    needs: [changes]
+    if: needs.changes.outputs.straws == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    defaults:
+      run:
+        working-directory: sites/straws
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/straws/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # The WebKit download has stalled until the job timed out, twice, so a
+      # stalled one is dropped and tried again. It takes about 30s when well.
+      - name: Install the browser
+        run: |
+          for try in 1 2 3; do
+            timeout 120 npx playwright install --with-deps ${{ matrix.engine }} && exit 0
+          done
+          exit 1
+      - name: Drive the 3D table
+        run: sh scripts/verify-e2e.sh scripts/verify-3d.js
+        env:
+          ENGINES: ${{ matrix.engine }}
+
   # The one check to require: a site that didn't change is skipped, which passes.
   match:
     name: Sites match
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [changes, straws]
+    needs: [changes, straws, straws-3d]
     if: always()
     steps:
       - name: Every changed site passed its checks and wears the shared theme
