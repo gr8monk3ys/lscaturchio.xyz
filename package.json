@@ -117,7 +117,7 @@
     "pre-commit": "bunx lint-staged && bun run typecheck"
   },
   "lint-staged": {
-    "*.{js,cjs,mjs,ts,tsx}": "eslint --max-warnings 0"
+    "{*,!(sites)/**/*}.{js,cjs,mjs,ts,tsx}": "eslint --max-warnings 0"
   },
   "overrides": {
     "better-sqlite3": "^13.2.0"

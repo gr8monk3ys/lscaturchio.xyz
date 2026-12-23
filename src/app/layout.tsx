@@ -36,7 +36,7 @@ const displayFont = Fraunces({
 // Not preloaded, like Fraunces, so it never competes with the portrait for
 // the mobile LCP.
 const handFont = localFont({
-  src: "./fonts/LorenzoHand-Bold.woff2",
+  src: "../../theme/fonts/LorenzoHand-Bold.woff2",
   weight: "700",
   display: "swap",
   preload: false,

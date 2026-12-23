@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+@import '../../theme/theme.css';
+/* Tailwind reads the whole repo for class names. The sites are not this one. */
+@source not '../../sites';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -608,10 +611,10 @@
 
 @layer base {
   :root {
-    --background: 45 31% 95%;
-    --foreground: 210 15% 12%;
+    --background: var(--day-page);
+    --foreground: var(--day-ink);
     /* A hairline in the ink colour, kept for the few dividers that need it. */
-    --rule: 210 15% 12%;
+    --rule: var(--day-ink);
     /* Gloss ochre: the rule and label of a margin note. 31%, so a 12px label
        holds 4.5:1 on the page. */
     --gloss: 38 53% 31%;
@@ -627,17 +630,16 @@
        10% panel is small, so 55% does the separating that 25% cannot. */
     --scrim: 0 0% 4%;
     --scrim-alpha: 0.25;
-    --card: 45 33% 97%;
-    --card-foreground: 210 15% 12%;
-    --popover: 45 33% 97%;
-    --popover-foreground: 210 15% 12%;
-    --primary: 152 52% 20%;
+    --card: var(--day-card);
+    --card-foreground: var(--day-ink);
+    --popover: var(--day-card);
+    --popover-foreground: var(--day-ink);
+    --primary: var(--day-green);
     --primary-foreground: 0 0% 100%;
     --secondary: 152 38% 36%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 45 22% 90%;
-    /* 34%: 6.9:1 on the page and 6.1:1 on --muted. */
-    --muted-foreground: 215 10% 34%;
+    --muted: var(--day-tint);
+    --muted-foreground: var(--day-ink-muted);
     --accent: 42 30% 88%;
     --accent-foreground: 215 15% 16%;
     /* 38%, not shadcn's 60.2%. At 60.2% this is #ef4444, which measures
@@ -646,9 +648,9 @@
        7.10:1, in the same band as --primary's 9.15:1. */
     --destructive: 0 72% 38%;
     --destructive-foreground: 0 0% 98%;
-    --border: 42 18% 82%;
+    --border: var(--day-hairline);
     --input: 42 15% 74%;
-    --ring: 152 52% 20%;
+    --ring: var(--day-green);
     --radius: 0.75rem;
 
     /* Status colors - for badges, alerts, notifications */
@@ -684,21 +686,21 @@
   }
 
   .dark {
-    --background: 220 15% 8%;
-    --foreground: 0 0% 98%;
+    --background: var(--night-page);
+    --foreground: var(--night-ink);
     --rule: 220 10% 46%;
     --gloss: 38 55% 62%;
     --scrim-alpha: 0.55;
-    --card: 220 15% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 220 15% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 152 44% 46%;
+    --card: var(--night-card);
+    --card-foreground: var(--night-ink);
+    --popover: var(--night-card);
+    --popover-foreground: var(--night-ink);
+    --primary: var(--night-green);
     --primary-foreground: 220 15% 8%;
     --secondary: 152 38% 32%;
     --secondary-foreground: 220 15% 8%;
-    --muted: 220 10% 16%;
-    --muted-foreground: 220 10% 70%;
+    --muted: var(--night-tint);
+    --muted-foreground: var(--night-ink-muted);
     --accent: 210 16% 16%;
     --accent-foreground: 0 0% 98%;
     /* Lighter at night, like every other token here. This was 30.6% — the
@@ -709,9 +711,9 @@
        --primary's 6.36:1. */
     --destructive: 0 70% 70%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 10% 18%;
+    --border: var(--night-hairline);
     --input: 220 10% 18%;
-    --ring: 152 44% 46%;
+    --ring: var(--night-green);
 
     /* Status colors - dark mode variants */
     --success: 142 71% 45%;

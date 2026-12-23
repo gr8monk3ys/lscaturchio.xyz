@@ -57,12 +57,17 @@ jobs:
             // Vercel then attaches no deployment and marks the commit's Vercel
             // status "Ignored Build Step", and production keeps the previous
             // build. Check the newest commit Vercel actually built instead.
+            //
+            // The sites under sites/ have Vercel projects of their own on this
+            // repo. Their statuses and deployments carry the project's name and
+            // say nothing about this site, so leave them out.
+            const otherSite = /grasping-straws|discord-server/;
             let sha = head.sha;
             for (let i = 0; i < 30; i++) {
               const { data: combined } = await github.rest.repos.getCombinedStatusForRef({
                 owner, repo, ref: sha,
               });
-              const vercel = combined.statuses.filter((s) => s.context.startsWith('Vercel'));
+              const vercel = combined.statuses.filter((s) => s.context.startsWith('Vercel') && !otherSite.test(s.context));
               const skipped = vercel.length > 0 &&
                 vercel.every((s) => /Ignored Build Step/i.test(s.description ?? ''));
               if (!skipped) break;
@@ -72,9 +77,14 @@ jobs:
               sha = commit.parents[0].sha;
             }
 
-            const { data: deployments } = await github.rest.repos.listDeployments({
-              owner, repo, sha: sha, environment: 'Production', per_page: 5,
+            // With several projects on a repo, Vercel names this environment
+            // "Production – <project>" instead of plain "Production".
+            const { data: all } = await github.rest.repos.listDeployments({
+              owner, repo, sha: sha, per_page: 30,
             });
+            const deployments = all.filter(
+              (d) => d.environment.startsWith('Production') && !otherSite.test(d.environment),
+            );
             if (deployments.length === 0) {
               core.setFailed(
                 `No Production deployment exists for ${branch}@${sha.slice(0, 7)}. ` +

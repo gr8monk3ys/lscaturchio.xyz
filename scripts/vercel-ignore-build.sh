@@ -22,6 +22,7 @@ if git diff --quiet "$base" HEAD -- . \
   ':(exclude).impeccable' \
   ':(exclude)src/__tests__' \
   ':(exclude)e2e' \
+  ':(exclude)sites' \
   ':(exclude,glob)*.md'; then
   echo "Only docs, tests or CI files changed since ${base:0:7}; skipping the build."
   exit 0

@@ -1,0 +1,86 @@
+name: Sites
+
+# The sites under sites/, each checked only when it or the shared theme changed.
+# lscaturchio.xyz itself is held to the theme by its own Test job in ci.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Changed sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      straws: ${{ steps.diff.outputs.straws }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Anything but a clean "no difference" means check the site.
+          changed() { git diff --quiet "$BASE" HEAD -- "$@" theme .github/workflows/sites.yml && echo false || echo true; }
+          echo "straws=$(changed sites/straws)" >> "$GITHUB_OUTPUT"
+
+  straws:
+    name: Straws
+    needs: [changes]
+    if: needs.changes.outputs.straws == 'true'
+    # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.56.1 cannot
+    # install Chromium. Move this on when Playwright is bumped past that.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sites/straws
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/straws/package-lock.json
+      - run: npm ci
+      - name: Verify (checks, unit tests, build)
+        run: npm run verify:check
+      - name: Test-count evidence (unit)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/verify_summary.py unit reports/unit.xml
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Drive the built site end to end
+        run: npm run verify:e2e
+        env:
+          SHOTS_DIR: reports/ui-evidence
+      - name: Test-count evidence (e2e)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/verify_summary.py e2e reports/e2e.xml
+      - name: Upload UI evidence (screenshots + trace)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: straws-ui-evidence
+          path: sites/straws/reports/ui-evidence
+          if-no-files-found: error
+
+  # The one check to require: a site that didn't change is skipped, which passes.
+  match:
+    name: Sites match
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [changes, straws]
+    if: always()
+    steps:
+      - name: Every changed site passed its checks and wears the shared theme
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case "$RESULTS" in *failure*|*cancelled*) exit 1 ;; esac
