@@ -6,11 +6,11 @@ import {
   getOpenRouterClient,
 } from '@/lib/ai-provider';
 
-const OPENAI_CHAT_MODEL = process.env.OPENAI_CHAT_MODEL || 'gpt-4o-mini';
+const OPENAI_CHAT_MODEL = process.env.OPENAI_CHAT_MODEL || 'gpt-6-luna';
 const OPENAI_FALLBACK_CHAT_MODEL =
-  process.env.OPENAI_FALLBACK_CHAT_MODEL || 'gpt-4.1-nano';
+  process.env.OPENAI_FALLBACK_CHAT_MODEL || 'gpt-5.6-luna';
 const OPENROUTER_CHAT_MODEL =
-  process.env.OPENROUTER_CHAT_MODEL || 'openai/gpt-4.1-nano';
+  process.env.OPENROUTER_CHAT_MODEL || 'openai/gpt-6-luna';
 const OPENROUTER_FALLBACK_CHAT_MODEL =
   process.env.OPENROUTER_FALLBACK_CHAT_MODEL || '';
 const OLLAMA_DEFAULT_MODEL = 'llama3.2';
@@ -66,8 +66,10 @@ async function tryOpenAICompatibleProvider({
           { role: 'system', content: systemPrompt },
           { role: 'user', content: query },
         ],
-        temperature: 0.4,
-        max_tokens: 1000,
+        // These are reasoning models: without 'none' they spend the token cap on
+        // hidden thinking, and they reject `temperature` and `max_tokens`.
+        reasoning_effort: 'none',
+        max_completion_tokens: 1000,
       });
 
       const answer = completion.choices[0]?.message?.content || null;
