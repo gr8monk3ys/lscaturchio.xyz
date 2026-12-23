@@ -1,5 +1,6 @@
 import { Hero, heroNotes } from "@/components/home/Hero";
 import { CurrentlyGlosses } from "@/components/home/currently-strip";
+import { LetterWheel, WheelScope } from "@/components/home/letter-wheel";
 import { NewHereSection } from "@/components/home/new-here-section";
 import { ScrollCaseStudies } from "@/components/home/scroll-case-studies";
 import { WhatIThink } from "@/components/home/what-i-think";
@@ -83,7 +84,7 @@ export default async function Home() {
   const notes = heroNotes(Boolean(latestRepo), Boolean(latestPost));
 
   return (
-    <div className="relative isolate mx-auto flex min-h-screen w-full max-w-[84rem] flex-col px-[clamp(1.25rem,4vw,4.5rem)]">
+    <div className="relative isolate mx-auto min-h-screen w-full max-w-[97rem] px-[clamp(1.25rem,4vw,4.5rem)]">
       <BreadcrumbStructuredData
         items={[
           {
@@ -94,23 +95,37 @@ export default async function Home() {
       />
       <JsonLdScript id="projects-schema" data={projectsJsonLd()} />
 
-      {/* Hero: thesis, ask-my-site-anything, and what I'm up to in the margin */}
-      <Hero
-        notes={notes}
-        currently={<CurrentlyGlosses latestPost={latestPost} latestRepo={latestRepo} {...notes} />}
-      />
+      <WheelScope name="Lorenzo Scaturchio">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-x-[5%]">
+          {/* The wheel stays beside the page and spells what is being read. On
+              a phone it opens the page and then scrolls away with it. */}
+          <div className="lg:col-start-2 lg:row-start-1">
+            <div className="grid place-items-center pt-4 lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)] lg:pt-0">
+              <LetterWheel className="w-[92%] max-w-[calc(100svh-8rem)] lg:w-full" />
+            </div>
+          </div>
 
-      {/* What the work does for the people using it, before the essays */}
-      <ScrollCaseStudies />
+          <div className="beside-wheel min-w-0 lg:col-start-1 lg:row-start-1">
+            {/* Hero: thesis, the wheel's field, ask-my-site-anything, and what I'm up to */}
+            <Hero
+              notes={notes}
+              currently={<CurrentlyGlosses latestPost={latestPost} latestRepo={latestRepo} {...notes} />}
+            />
 
-      {/* The writing, technology first; the full archive is one click away */}
-      <WhatIThink posts={publishedBlogs} />
+            {/* What the work does for the people using it, before the essays */}
+            <ScrollCaseStudies />
 
-      {/* The person behind the rest of it */}
-      <WhoIAm />
+            {/* The writing, technology first; the full archive is one click away */}
+            <WhatIThink posts={publishedBlogs} />
 
-      {/* Wayfinding for first-time visitors */}
-      <NewHereSection popularPosts={popularPosts} essayCount={publishedBlogs.length} />
+            {/* The person behind the rest of it */}
+            <WhoIAm />
+
+            {/* Wayfinding for first-time visitors */}
+            <NewHereSection popularPosts={popularPosts} essayCount={publishedBlogs.length} />
+          </div>
+        </div>
+      </WheelScope>
     </div>
   );
 }

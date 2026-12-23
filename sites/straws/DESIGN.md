@@ -2,23 +2,23 @@
 name: Grasping Straws?
 description: A poker-size deck of lateral-thinking prompts, dealt one card at a time on a page from the lscaturchio.xyz notebook.
 colors:
-  paper: "#f9f8f5"
-  paper-card: "#fbfaf9"
-  paper-tinted: "#eeece7"
-  cut-edge: "#dedbd3"
-  ink: "#1a1f23"
-  ink-muted: "#606976"
+  paper: "#f6f9f5"
+  paper-card: "#fcfefc"
+  paper-tinted: "#e9f0e9"
+  cut-edge: "#d5e0d6"
+  ink: "#10271b"
+  ink-muted: "#49614f"
   forest-ink: "#184e35"
-  moss: "#397f5e"
-  hairline: "#e2dbd5"
-  night: "#111317"
-  night-card: "#16181d"
-  night-tinted: "#25272d"
-  night-cut-edge: "#33363e"
-  night-ink: "#fafafa"
-  night-ink-muted: "#abb0ba"
-  forest-ink-dark: "#42a979"
-  night-hairline: "#292c32"
+  moss: "#184e35"
+  hairline: "#cad7cf"
+  night: "#113324"
+  night-card: "#0c291c"
+  night-tinted: "#1c4331"
+  night-cut-edge: "#2a5642"
+  night-ink: "#f2f9f3"
+  night-ink-muted: "#b4d1be"
+  forest-ink-dark: "#d3f1dc"
+  night-hairline: "#3c5d4c"
 typography:
   display:
     fontFamily: "Lorenzo Hand, Fraunces, Iowan Old Style, Georgia, serif"
@@ -134,7 +134,7 @@ components:
 
 **Creative North Star: "A Card on the Notebook Page"**
 
-This site is a page from the same notebook as lscaturchio.xyz. It is set on that site's paper, in its ink, ruled with its sand hairline and captioned with its wall labels; at night it is the same cool night page. What this page adds to the notebook is one object: a tarot-proportion card (5:7) with a visible thickness, a stack of spent edges beneath it, and two shadows that behave like a real card lifting from a desk. Everything else is flat paper around that object. The masthead is a running head set as a wall label, the piles are miniature stacks of the same stock, and the dialog is a sheet of the page with a scrim behind it. Nothing competes with the deal.
+This site is a page from the same notebook as lscaturchio.xyz. It is set on that site's paper, in its ink, ruled with its hairline and captioned with its wall labels; at night it is the same dark green night page. What this page adds to the notebook is one object: a tarot-proportion card (5:7) with a visible thickness, a stack of spent edges beneath it, and two shadows that behave like a real card lifting from a desk. Everything else is flat paper around that object. The masthead is a running head set as a wall label, the piles are miniature stacks of the same stock, and the dialog is a sheet of the page with a scrim behind it. Nothing competes with the deal.
 
 The material is paper, not glass. Card faces carry grain (a fractal-noise tile at 3.4% multiply in light, 5.5% overlay in dark, or a WebGL fibre shader when available), structure is drawn with 1px hairlines, and there is one green pen. Density is low and the rhythm is editorial: generous vertical air, one serif for reading and one mono for labels, and a type scale sized by apparent x-height so the two families read at the same optical size.
 
@@ -158,27 +158,27 @@ The palette, the hairline, the wall label and the night page are adopted from ls
 
 ## Colors
 
-One paper, one ink, one hairline and one green pen in the light theme; the same four at night, cool rather than warm. Every value lives in `src/deck/palette.ts`, which the print scripts and the asset generator import. The stylesheet, the manifest, the theme-color metas and the theme toggle cannot import it, so `tests/palette.test.mjs` compares each of them to the module and fails if either side is edited alone.
+One paper, one ink, one hairline and one green pen in the light theme; the same four at night, on dark green. Every value lives in `../../theme/theme.css`, shared with lscaturchio.xyz. `src/deck/palette.ts` is the printed deck's own palette and does not follow it. The manifest, the theme-color metas and the theme toggle cannot read the theme, so `tests/palette.test.mjs` holds them to it.
 
 ### Primary
 - **Forest Ink** (`forest-ink`, `--accent`): the one pen, 9.1:1 on Paper. Prose links, the `:focus-visible` outline, the `::selection` background, and a 12% tint on the discard pile's layers. It is the website's link colour and is used as it stands.
-- **Moss** (`moss`, `--moss`): the same pen at label weight, 4.5:1 on Paper. In 13px mono capitals Forest Ink sits 1.7:1 from Ink and reads as black, so a label that turns green turns Moss instead: a hovered text control, the pressed "set aside" state, a hovered pile label, a link set in mono (the invitations under a shared card, the links in the credit line), and the "Get the deck" CTA.
-- **Forest Ink (dark)** (`forest-ink-dark`): the night value of both `--accent` and `--moss`, 6.4:1 on Night. It is light enough to hold at any weight, so night needs no second green.
+- **Moss** (`moss`, `--moss`): the same green under the name label-weight states use: a hovered text control, the pressed "set aside" state, a hovered pile label, a link set in mono, and the "Get the deck" CTA. It was a lighter green until the theme settled on one.
+- **Forest Ink (dark)** (`forest-ink-dark`): the night value of both `--accent` and `--moss`, 11.4:1 on Night. It is light enough to hold at any weight, so night needs no second green.
 
 ### Neutral
 - **Paper** (`paper`, `--bg`): page ground, dialog surface, and the text colour of selected text. Also the light `theme-color` and the manifest's two colours.
 - **Paper Card** (`paper-card`, `--card`): the printed face of the card and of each card in a spread. It is a single step off Paper (1.02:1), so the card is separated by its hairline border and its shadows, not by its fill.
 - **Paper Tinted** (`paper-tinted`, `--edge-face`): the face of cards lower in the stack (deck edges and mini-pile layers). The website's recessed paper, used here for stock that sits in the top card's shadow.
 - **Cut Edge** (`cut-edge`, `--spine`): the 3px spine of the card. Paper Tinted taken one step darker in the same hue; the only light-theme colour that is derived here and is not a website token.
-- **Ink** (`ink`, `--ink`): all reading text, the tally numerals, the pile counts, the wordmark. Every light-theme shadow is Ink, thinned (`rgb(26 31 35 / …)`).
+- **Ink** (`ink`, `--ink`): all reading text, the tally numerals, the pile counts, the wordmark. Every light-theme shadow is Ink, thinned (`rgb(16 39 27 / …)`).
 - **Ink Muted** (`ink-muted`, `--muted`): every wall label at rest: masthead, hints, section headings, the card-back mark, card ids, the dialog title, every resting text control. 5.2:1 on Paper.
 - **Hairline** (`hairline`, `--line` and `--rule`): the 1px border on card faces and deck edges, and the 1px rule under the masthead, under the dialog head, around the dialog, above the credit line, between the rows of the contents page, and around the ghost of an empty pile. Two custom properties, one value.
-- **Night / Night Card / Night Tinted / Night Cut-edge / Night Ink / Night Ink Muted / Night Hairline**: the dark-theme counterparts, applied role-for-role, hue 220. Note the inversion: on night stock the under-card and cut edge are *lighter* than the ground, and the edge rim is white at 15% rather than Ink at 22%.
+- **Night / Night Card / Night Tinted / Night Cut-edge / Night Ink / Night Ink Muted / Night Hairline**: the dark-theme counterparts, applied role-for-role. Note the inversion: on night stock the under-card and cut edge are *lighter* than the ground, and the edge rim is white at 15% rather than Ink at 22%.
 
 ### Named Rules
 **The One Pen Rule.** Green is the only hue on the page and it means "interactive or chosen": links, focus, selection, hover, the pressed shelf state, the CTA, and the discard tint. It never fills a surface and never colours a heading or body text. Forest Ink at reading size, Moss at label size; they are one pen at two weights, not two accents.
 
-**The Sand Hairline Rule** (the website's). A divider is 1px of Hairline: sand-toned, never neutral grey, never a tinted ink, never thicker. More structure is more rules and more space, not darker lines.
+**The Hairline Rule** (the website's). A divider is 1px of Hairline: green-grey, never neutral grey, never a tinted ink, never thicker. More structure is more rules and more space, not darker lines.
 
 **The Two Papers Rule.** Dark mode is the notebook at night, not an inverted palette. Every token has a dark twin defined twice (the `prefers-color-scheme` media query and `[data-theme="dark"]`) and the two blocks must stay identical, which the verifier computes and the palette test compares as written; grain switches from multiply to overlay and lower edges switch from shadow to rim light.
 
@@ -228,13 +228,13 @@ Card stock casts; nothing else does. The card lifts with two shadows at once: th
 Everything that is not a card is flat, as on the website: the masthead is separated by a hairline, the dialog by its hairline border and a scrim, and a hovered control changes colour, it does not rise.
 
 ### Shadow Vocabulary
-- **Ambient** (`0 14px 36px -14px rgb(26 31 35 / 0.28)`; dark `0 16px 40px -14px rgb(0 0 0 / 0.6)`): the card's broad ground shadow, on `.card-shadow-ambient`.
-- **Contact** (`0 1px 2px rgb(26 31 35 / 0.08), 0 3px 8px -4px rgb(26 31 35 / 0.2)`; dark `0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5)`): the card's tight seat shadow.
-- **Edge cast** (`0 -1px 3px -1px rgb(26 31 35 / 0.16)`; dark `0 -2px 5px -2px rgb(0 0 0 / 0.6)`): the upward cast on each deck edge so the slivers read as separate cards.
+- **Ambient** (`0 14px 36px -14px rgb(16 39 27 / 0.28)`; dark `0 16px 40px -14px rgb(0 0 0 / 0.6)`): the card's broad ground shadow, on `.card-shadow-ambient`.
+- **Contact** (`0 1px 2px rgb(16 39 27 / 0.08), 0 3px 8px -4px rgb(16 39 27 / 0.2)`; dark `0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px -4px rgb(0 0 0 / 0.5)`): the card's tight seat shadow.
+- **Edge cast** (`0 -1px 3px -1px rgb(16 39 27 / 0.16)`; dark `0 -2px 5px -2px rgb(0 0 0 / 0.6)`): the upward cast on each deck edge so the slivers read as separate cards.
 - **Face bevel** (`inset 0 1px 0 var(--edge-light), inset 0 -1px 0 var(--edge-shade)`): a one-pixel light top and shaded bottom inside every card face.
 - **Spread card** (`var(--shadow-contact)` at rest; `var(--shadow-ambient), var(--shadow-contact)` with `translateY(-4px) rotate(-0.7deg)` on hover): a card in miniature casts the card's own two shadows, from the same tokens.
 - **Mini-pile layer** (`0 1px 0 var(--rule)`): a single hairline drop so stacked layers are countable.
-- **Scrim** (`rgb(17 19 23 / 62%)` with a 4px blur, on `.spread::backdrop`): Night, thinned, in both themes. Not a shadow: it is how the dialog separates, since the dialog itself casts nothing.
+- **Scrim** (`rgb(17 51 36 / 62%)` with a 4px blur, on `.spread::backdrop`): Night, thinned, in both themes. Not a shadow: it is how the dialog separates, since the dialog itself casts nothing.
 
 ### Named Rules
 **The Two-Shadow Rule.** A lifted card always carries both an ambient and a contact shadow on separate layers. One shadow cannot express weight because lift and spread change at different rates.
@@ -300,7 +300,7 @@ A `<button>` at 5:7, 14px radius, `perspective: 900px`, cursor `grab`, `touch-ac
 - **Don't** put a shadow on anything that is not card stock: not the masthead, not the dialog, not a control, not a heading.
 - **Don't** write a hex or an `rgb()` into a rule; a rule takes a `var()`, and a shadow is thinned Ink.
 - **Don't** draw a rule in a tinted ink or in neutral grey; a rule is Hairline.
-- **Don't** set Forest Ink in label-size mono in the light theme; it reads as black. That is what Moss is for.
+- **Don't** let green alone say a label is chosen; the underline drops or the count changes with it.
 - **Don't** add Instrument Sans or any other face; the website's body font is not this page's.
 - **Don't** apply grain as a live CSS filter or outside a face's own stacking context; it is a tiled background image at `--grain-opacity` with `--grain-blend`.
 - **Don't** set type below the 0.8rem mono step or scale labels with `em` fractions; the floor is ~11.5px apparent.

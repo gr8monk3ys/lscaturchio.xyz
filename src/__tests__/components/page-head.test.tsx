@@ -8,6 +8,11 @@ describe('PageHead', () => {
     expect(screen.getByText('Garden · Reading')).toBeInTheDocument();
   });
 
+  it('draws the seal of its title, hidden from assistive tech', () => {
+    const { container } = render(<PageHead kicker="Garden" title="Books" />);
+    expect(container.querySelector('svg[aria-hidden="true"] path')).not.toBeNull();
+  });
+
   it('renders the title as the page h1', () => {
     render(<PageHead kicker="Garden · Reading" title="Books" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Books' })).toBeInTheDocument();

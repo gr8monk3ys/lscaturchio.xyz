@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Rss, Send, Pizza } from "lucide-react";
 
+import { Sigil } from "@/components/ui/sigil";
 import { footerColumns } from "@/constants/navlinks";
 import { socials } from "@/constants/socials";
 
@@ -25,7 +26,7 @@ function Footer() {
     /* The colophon, set like the last page of the book: the same column top
        rules as every spread above it, then the site map. */
     <footer className="relative mx-auto w-full max-w-[84rem] bg-background px-[clamp(1.25rem,4vw,4.5rem)] pt-12 text-foreground transition-colors duration-300">
-      <div className="grid grid-cols-2 gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-10 border-t-2 border-primary pt-8 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+      <div className="grid grid-cols-2 gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-10 border-t border-border pt-8 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
         {/* Colophon */}
         <div className="col-span-2 space-y-5 lg:col-span-1">
           {/* `text-card-title`, not `text-section-title`. The site name in
@@ -34,6 +35,7 @@ function Footer() {
               about an idea was the author's name at the bottom of it. Same
               rank, quieter type: chrome should not outweigh the thing it
               frames. */}
+          <Sigil className="mb-6 w-36" />
           <h2 className="text-card-title text-primary">Lorenzo Scaturchio</h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             AI systems by day, essays about the world they land in the rest of

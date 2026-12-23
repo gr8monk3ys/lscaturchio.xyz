@@ -14,7 +14,7 @@ import { liveCards, draftSlots } from "../src/deck/cards.ts";
 import { edgesFor } from "../src/deck/deck.ts";
 import { EDITIONS } from "../src/deck/editions.ts";
 import { FLIP_MS, READABLE_BUDGET_MS } from "../src/deck/motion.ts";
-import { theme, UNTIL_RESTYLE } from "./theme.js";
+import { theme } from "./theme.js";
 import fs from "node:fs";
 import zlib from "node:zlib";
 import os from "node:os";
@@ -335,8 +335,7 @@ const wearsTheme = async (p, mode, where) => {
     probe.remove();
     return { page: body.backgroundColor, ink: body.color, green };
   });
-  const day = mode === "day" ? UNTIL_RESTYLE["--bg"] : undefined;
-  const wanted = { page: rgb(day ?? theme[`--${mode}-page`]), ink: rgb(theme[`--${mode}-ink`]), green: rgb(theme[`--${mode}-green`]) };
+  const wanted = { page: rgb(theme[`--${mode}-page`]), ink: rgb(theme[`--${mode}-ink`]), green: rgb(theme[`--${mode}-green`]) };
   const off = Object.keys(wanted).filter((k) => seen[k] !== wanted[k]).map((k) => `${k} is ${seen[k]}, the theme says ${wanted[k]}`);
   check(`${where} wears the shared theme (${mode})`, off.length === 0, off.join("; "));
 };

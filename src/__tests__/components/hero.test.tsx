@@ -1,17 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { WheelScope } from '@/components/home/letter-wheel';
 import { Hero, heroNotes } from '@/components/home/Hero';
+
+const renderHero = () => render(<Hero />, { wrapper: ({ children }) => <WheelScope name="Lorenzo Scaturchio">{children}</WheelScope> });
 
 describe('Hero', () => {
   it('renders the name as the masthead heading', () => {
-    render(<Hero />);
+    renderHero();
     expect(
       screen.getByRole('heading', { name: /Lorenzo Scaturchio/ })
     ).toBeInTheDocument();
   });
 
   it('exposes a labelled ask form that GETs to /chat', () => {
-    const { container } = render(<Hero />);
+    const { container } = renderHero();
     const input = screen.getByLabelText('Ask my site anything');
     expect(input).toHaveAttribute('name', 'q');
     const form = container.querySelector('form');
@@ -27,7 +30,7 @@ describe('Hero', () => {
   });
 
   it('renders suggestion links that prefill the chat query', () => {
-    render(<Hero />);
+    renderHero();
     const suggestion = screen.getByRole('link', { name: 'What do you actually do?' });
     expect(suggestion.getAttribute('href')).toContain('/chat?q=');
   });

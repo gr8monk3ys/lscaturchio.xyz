@@ -60,11 +60,11 @@ const handleGet = async (request: NextRequest): Promise<NextResponse> => {
   // this outside the document and cannot read `var(--…)`. That is the reason
   // the drift was possible, so the token names are in the comments: if
   // DESIGN.md changes, this is the file that will not follow on its own.
-  const INK = '#1a1f23';            // ink
-  const MUTED = '#4e555f';          // ink-muted
+  const INK = '#10271b';            // ink
+  const MUTED = '#49614f';          // ink-muted
   const GREEN = '#184e35';          // forest-ink
-  const HAIRLINE = '#d9d4c9';       // hairline
-  const PAPER = '#f6f4ee';          // paper
+  const HAIRLINE = '#cad7cf';       // hairline
+  const PAPER = '#f6f9f5';          // paper
   const SERIF = "'Fraunces', Georgia, 'Times New Roman', serif";
   const SANS = "ui-sans-serif, system-ui, sans-serif";
 

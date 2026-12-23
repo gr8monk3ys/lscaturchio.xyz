@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { HeroAsk } from "@/components/home/hero-ask";
 import type { ReactNode } from "react";
+import { WheelField } from "@/components/home/letter-wheel";
 import { NoteRef, Spread } from "@/components/ui/spread";
 
 export interface HeroNotes {
@@ -21,14 +21,14 @@ export function heroNotes(hasRepo: boolean, hasPost: boolean): HeroNotes {
 
 interface HeroProps {
   notes?: HeroNotes;
-  /** The glosses under the portrait: what I'm building, writing, reading. */
+  /** The glosses under the text: what I'm building, writing, reading. */
   currently?: ReactNode;
 }
 
 /**
- * The opening spread. The text says what I do; the margin carries the
- * receipts: the portrait, then what I am building, writing, reading and
- * watching, each a gloss the text points at.
+ * The opening spread, beside the letter wheel. The text says what I do; the
+ * glosses under it carry the receipts: what I am building, writing, reading
+ * and watching, each one the text can point at.
  */
 export function Hero({ notes = {}, currently }: HeroProps) {
   const { buildingNote, essayNote } = notes;
@@ -43,29 +43,11 @@ export function Hero({ notes = {}, currently }: HeroProps) {
         </>
       }
       marginLabel="What I'm up to right now"
-      margin={
-        <>
-          {/* Preloaded, but not `fetchPriority="high"`: on a phone the margin
-              follows the text, so the statement is the LCP there. */}
-          <figure>
-            <div className="relative aspect-square w-full max-w-[20rem] overflow-hidden bg-muted">
-              <Image
-                src="/images/portrait.webp"
-                alt="Lorenzo Scaturchio"
-                fill
-                priority
-                sizes="(max-width: 767px) 90vw, 320px"
-                className="object-cover object-top"
-              />
-            </div>
-          </figure>
-          {currently}
-        </>
-      }
+      margin={currently}
     >
       <h1 className="text-display text-primary">
-        <span className="ink-line">Hey, I&apos;m</span>{" "}
-        <span className="ink-line">Lorenzo Scaturchio</span>
+        <span className="ink-line">Lorenzo</span>{" "}
+        <span className="ink-line">Scaturchio</span>
       </h1>
 
       <p className="text-statement mt-8 max-w-[34em] text-foreground">
@@ -89,6 +71,8 @@ export function Hero({ notes = {}, currently }: HeroProps) {
         </a>
         , which brings it to construction, HVAC, logistics and manufacturing businesses.
       </p>
+
+      <WheelField className="mt-10" />
 
       <HeroAsk />
     </Spread>

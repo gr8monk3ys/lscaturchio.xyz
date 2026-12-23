@@ -9,34 +9,15 @@ const FEATURED_SLUGS = ["cocoon", "verso", "merge-gate", "monkey-smp"] as const;
 
 const CASE_STUDIES = listHomeCaseStudies(FEATURED_SLUGS);
 
-/** The pen stroke from a margin note back to the picture it is about. */
-function HandArrow() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 96 52"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.25"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="relative z-10 -ml-16 mb-1 hidden h-13 w-24 text-gloss lg:block"
-    >
-      <path d="M92 44C81 18 51 7 8 21" />
-      <path d="M22 9C17 14 12 18 7 21c6 3 12 5 19 6" />
-    </svg>
-  );
-}
-
 /**
- * The work, before the essays. One spread per project: its picture in the text
- * column, and what I would scribble beside a printout of it in the margin.
+ * The work, before the essays. One spread per project: its picture, then
+ * what it measures, in the hand. The wheel spells each name as it is read.
  */
 export function ScrollCaseStudies() {
   return (
     <>
       <Spread folio="Things I made" className="pb-0">
-        <h2 className="text-section-title">Things I actually shipped.</h2>
+        <h2 data-seal="Projects" className="text-section-title">Things I actually shipped.</h2>
         <p className="text-statement mt-5 max-w-[34em] text-foreground">
           {`${spellCount(CASE_STUDIES.length)} things I built, each written up as who it is for and what changes for them. All of them are running; none of them are demos.`}
         </p>
@@ -52,20 +33,16 @@ export function ScrollCaseStudies() {
           folio={item.kicker}
           marginLabel={`${item.title}: what it measures`}
           margin={
-            /* The offset sets the notes level with the picture, not the title. */
-            <div className="lg:pt-24">
-              <HandArrow />
-              <ul className="space-y-3">
-                {item.metrics.map((metric) => (
-                  <li key={metric} className="gloss">
-                    {metric}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {item.metrics.map((metric) => (
+                <li key={metric} className="gloss">
+                  {metric}
+                </li>
+              ))}
+            </ul>
           }
         >
-          <h3 id={`case-study-${item.slug}-title`} className="text-section-title">
+          <h3 id={`case-study-${item.slug}-title`} data-seal={item.title.split(":")[0]} className="text-section-title">
             {item.title}
           </h3>
           <Link

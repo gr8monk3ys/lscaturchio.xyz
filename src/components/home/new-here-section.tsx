@@ -151,7 +151,7 @@ export function NewHereSection({ popularPosts, essayCount }: NewHereSectionProps
         ) : undefined
       }
     >
-      <h2 className="text-section-title">New here? Start with these.</h2>
+      <h2 data-seal="Start here" className="text-section-title">New here? Start with these.</h2>
 
       <LedgerRows items={steps} className="mt-8 space-y-8">
         {(step) => (

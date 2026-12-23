@@ -58,47 +58,41 @@
 
 :root {
   color-scheme: light dark;
-  /* Paper: the light theme. The ink and the pen come from the shared theme;
-     the hex values are the paper this site wore before it joined, kept until
-     the next restyle. tests/palette.test.mjs lists them and holds the rest
-     to theme/theme.css. */
-  --bg: #f9f8f5; /* Paper */
-  --card: #fbfaf9; /* Paper Card */
+  /* Paper: the light theme, every colour from theme/theme.css. */
+  --bg: hsl(var(--day-page)); /* Paper */
+  --card: hsl(var(--day-card)); /* Paper Card */
   --ink: hsl(var(--day-ink)); /* Ink */
-  --muted: #606976; /* Ink Muted */
+  --muted: hsl(var(--day-ink-muted)); /* Ink Muted */
   /* Forest Ink, the one pen: 9.1:1 on Paper. It is the website's link
      colour and is used as it stands, not lightened. */
   --accent: hsl(var(--day-green));
   --accent-strong: hsl(var(--day-green));
-  /* Moss, the pen at label weight. In 13px mono capitals Forest Ink is
-     1.7:1 from Ink and reads as black, so a label that turns green (a
-     hovered or pressed control, a link set in mono) turns Moss: 4.5:1 on
-     Paper, and unmistakably green. Prose links stay Forest Ink. */
-  --moss: #397f5e;
-  /* The Sand Hairline Rule: a border and a divider are the same 1px of
+  /* The pen at label weight. One green now, as on the website. */
+  --moss: hsl(var(--day-green));
+  /* The Hairline Rule: a border and a divider are the same 1px of
      Hairline. A rule is never a tinted ink. */
-  --line: #e2dbd5;
-  --rule: #e2dbd5;
+  --line: hsl(var(--day-hairline));
+  --rule: hsl(var(--day-hairline));
 
   /* Elevation is two layers, not one: the contact shadow tightens as the
      card settles while the ambient stays broad. A single shadow cannot
      express weight, because lift and spread change at different rates.
      Card stock is the only thing that casts; every shadow is Ink, thinned. */
-  --shadow-ambient: 0 14px 36px -14px rgb(26 31 35 / 0.28);
-  --shadow-contact: 0 1px 2px rgb(26 31 35 / 0.08), 0 3px 8px -4px rgb(26 31 35 / 0.2);
+  --shadow-ambient: 0 14px 36px -14px rgb(16 39 27 / 0.28);
+  --shadow-contact: 0 1px 2px rgb(16 39 27 / 0.08), 0 3px 8px -4px rgb(16 39 27 / 0.2);
 
   /* paper stock */
   --grain-opacity: 0.034;
   --grain-blend: multiply;
   --edge-light: rgb(255 255 255 / 0.6);
-  --edge-shade: rgb(26 31 35 / 0.07);
+  --edge-shade: rgb(16 39 27 / 0.07);
   --sheen: rgb(255 255 255 / 0.5);
-  --edge-cast: 0 -1px 3px -1px rgb(26 31 35 / 0.16);
-  --edge-rim: rgb(26 31 35 / 0.22);
+  --edge-cast: 0 -1px 3px -1px rgb(16 39 27 / 0.16);
+  --edge-rim: rgb(16 39 27 / 0.22);
   /* Paper Tinted: lower cards sit in the card's shadow */
-  --edge-face: #eeece7;
+  --edge-face: hsl(var(--day-tint));
   /* the cut edge of the stock: Paper Tinted, a step darker */
-  --spine: #dedbd3;
+  --spine: #d5e0d6;
 
   --flip-ms: 460ms;
 
@@ -143,12 +137,12 @@
    drift, and tests/palette.test.mjs compares them as written. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Night: the same notebook after dark. Cool (hue 220), not a warm desk. */
+    /* Night: the same notebook after dark, on dark green paper. */
     --bg: hsl(var(--night-page)); /* Night */
     --card: hsl(var(--night-card)); /* Night Card */
     --ink: hsl(var(--night-ink)); /* Night Ink */
     --muted: hsl(var(--night-ink-muted)); /* Night Ink Muted */
-    --accent: hsl(var(--night-green)); /* Forest Ink, lifted for night paper: 6.4:1 */
+    --accent: hsl(var(--night-green)); /* the pen, pale on night paper: 11.4:1 */
     --accent-strong: hsl(var(--night-green));
     --moss: hsl(var(--night-green)); /* already light enough at label weight on night */
     --line: hsl(var(--night-hairline)); /* Night Hairline */
@@ -171,17 +165,17 @@
        stack reads when the card and the page are a shade apart. */
     --edge-face: hsl(var(--night-tint));
     /* the cut edge: Night Tinted, a step lighter */
-    --spine: #33363e;
+    --spine: #2a5642;
   }
 }
 
 :root[data-theme="dark"] {
-    /* Night: the same notebook after dark. Cool (hue 220), not a warm desk. */
+    /* Night: the same notebook after dark, on dark green paper. */
     --bg: hsl(var(--night-page)); /* Night */
     --card: hsl(var(--night-card)); /* Night Card */
     --ink: hsl(var(--night-ink)); /* Night Ink */
     --muted: hsl(var(--night-ink-muted)); /* Night Ink Muted */
-    --accent: hsl(var(--night-green)); /* Forest Ink, lifted for night paper: 6.4:1 */
+    --accent: hsl(var(--night-green)); /* the pen, pale on night paper: 11.4:1 */
     --accent-strong: hsl(var(--night-green));
     --moss: hsl(var(--night-green)); /* already light enough at label weight on night */
     --line: hsl(var(--night-hairline)); /* Night Hairline */
@@ -204,7 +198,7 @@
        stack reads when the card and the page are a shade apart. */
     --edge-face: hsl(var(--night-tint));
     /* the cut edge: Night Tinted, a step lighter */
-    --spine: #33363e;
+    --spine: #2a5642;
 }
 
 /* Cross-document page transitions, from the browser itself — no router, no
@@ -663,7 +657,7 @@ button.pile:not([disabled]):focus-visible .pile-label {
    legible, which read as a panel floating over a live page rather than as
    the page being set down. The scrim is Night, thinned, in both themes. */
 .spread::backdrop {
-  background: rgb(17 19 23 / 62%);
+  background: rgb(17 51 36 / 62%);
   -webkit-backdrop-filter: blur(4px); /* Safari needed the prefix until 18 */
   backdrop-filter: blur(4px);
 }
