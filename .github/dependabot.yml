@@ -7,6 +7,8 @@ updates:
   schedule:
     interval: monthly
   open-pull-requests-limit: 3
+  cooldown:
+    default-days: 7
   commit-message:
     prefix: ci
   groups:
