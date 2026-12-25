@@ -72,18 +72,23 @@ describe('generateChatAnswer', () => {
       expect(result).toEqual({
         answer: 'an answer',
         provider: 'openai',
-        model: 'gpt-4o-mini',
+        model: 'gpt-6-luna',
         usedFallbackModel: false,
       });
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
-          model: 'gpt-4o-mini',
+          model: 'gpt-6-luna',
           messages: [
             { role: 'system', content: 'sys' },
             { role: 'user', content: 'q' },
           ],
+          reasoning_effort: 'none',
+          max_completion_tokens: 1000,
         }),
       );
+      // Reasoning models reject both of these with a 400.
+      expect(mockCreate.mock.calls[0]?.[0]).not.toHaveProperty('temperature');
+      expect(mockCreate.mock.calls[0]?.[0]).not.toHaveProperty('max_tokens');
       expect(mockIsOllamaAvailable).not.toHaveBeenCalled();
     });
 
@@ -98,7 +103,7 @@ describe('generateChatAnswer', () => {
       expect(result).toMatchObject({
         answer: 'fallback answer',
         provider: 'openai',
-        model: 'gpt-4.1-nano',
+        model: 'gpt-5.6-luna',
         usedFallbackModel: true,
       });
     });
@@ -122,7 +127,7 @@ describe('generateChatAnswer', () => {
 
       const result = await generateChatAnswer('sys', 'q');
 
-      expect(result).toMatchObject({ model: 'gpt-4.1-nano', usedFallbackModel: true });
+      expect(result).toMatchObject({ model: 'gpt-5.6-luna', usedFallbackModel: true });
       expect(mockCreate).toHaveBeenCalledTimes(2);
     });
 
@@ -176,7 +181,7 @@ describe('generateChatAnswer', () => {
       expect(result).toEqual({
         answer: 'routed answer',
         provider: 'openrouter',
-        model: 'openai/gpt-4.1-nano',
+        model: 'openai/gpt-6-luna',
         usedFallbackModel: false,
       });
     });

@@ -36,7 +36,7 @@ test.describe('Chat', () => {
           data: {
             answer: 'I work on AI and machine learning projects.',
             provider: 'openai',
-            model: 'gpt-4o-mini',
+            model: 'gpt-6-luna',
             degraded: false,
           },
         }),
@@ -62,7 +62,7 @@ test.describe('Chat', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          data: { answer: 'Response', provider: 'openai', model: 'gpt-4o-mini', degraded: false },
+          data: { answer: 'Response', provider: 'openai', model: 'gpt-6-luna', degraded: false },
         }),
       })
     })
@@ -101,7 +101,7 @@ test.describe('Chat', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          data: { answer: 'Great question!', provider: 'openai', model: 'gpt-4o-mini', degraded: false },
+          data: { answer: 'Great question!', provider: 'openai', model: 'gpt-6-luna', degraded: false },
         }),
       })
     })
