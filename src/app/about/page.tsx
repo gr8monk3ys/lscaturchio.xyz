@@ -10,7 +10,7 @@ import Link from "next/link";
 
 export const metadata = buildPageMetadata({
   title: "About",
-  description: "Writer and engineer from Southern California — absurdism, Arctic Monkeys, film as introspection, and the seam between how systems are meant to work and how they do.",
+  description: "Lorenzo Scaturchio, a writer and engineer from Southern California: absurdism, Arctic Monkeys, films, music, and what he does when he is not coding.",
   path: "/about",
 });
 

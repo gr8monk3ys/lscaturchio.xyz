@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-04",
+  "lastUpdated": "2026-12-26",
   "location": {
     "label": "Los Angeles",
     "detail": "Building VivanceData and taking on a few AI consulting projects."
@@ -13,7 +13,7 @@
     {
       "title": "Monkey SMP",
       "href": "/projects/monkey-smp",
-      "note": "A modded Minecraft factions server on Fabric and 26.2, packaged so anyone can host it from one download. Season I: 7 November 2026."
+      "note": "A free Minecraft economy server with lifesteal PvP, for Java and Bedrock with nothing to install. Its new season opens Saturday 30 January 2027."
     },
     {
       "title": "Patina & Chime",
@@ -38,8 +38,8 @@
   ],
   "thinkingAbout": [
     "Whether self-hosting is a technical preference or a political one, and what changes if it is the second.",
-    "How much of what gets called productivity is really just legibility to someone else.",
+    "How much of my work is done so that someone else can see it was done.",
     "Tools that degrade gracefully when the company behind them disappears.",
-    "Why the interesting part of a recommendation system is what it refuses to show you."
+    "What a recommendation system decides not to show me."
   ]
 }

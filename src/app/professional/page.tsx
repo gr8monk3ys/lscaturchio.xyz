@@ -94,8 +94,8 @@ export default function ProfessionalPage() {
               That order matters more than which framework is involved.
             </p>
             <p>
-              If you can&apos;t explain it simply, you don&apos;t understand it well enough.
-              Feynman said it first and I have not found a counterexample.
+              I try to explain a thing in plain words before I build it. When I can&apos;t, I
+              usually don&apos;t understand it yet.
             </p>
           </div>
         </section>
@@ -107,15 +107,15 @@ export default function ProfessionalPage() {
             <div className="px-0 py-6 md:pr-8">
               <h3 className="text-card-title">RAG systems</h3>
               <p className="mt-3 text-muted-foreground">
-                Exploring different use cases for retrieval-augmented generation and making them more
-                marketable. Basically trying to get paid for doing cool stuff.
+                Retrieval that answers from your own documents and shows the passage it used. The chat
+                on this site is the public example.
               </p>
             </div>
             <div className="px-0 py-6 md:pl-8">
               <h3 className="text-card-title">Open source</h3>
               <p className="mt-3 text-muted-foreground">
-                Contributing to open-source projects and building tools that make data science more
-                accessible. FOSS is how the internet should work.
+                Small tools that make data science easier to open and use, with the source on GitHub
+                where it can be.
               </p>
             </div>
           </div>

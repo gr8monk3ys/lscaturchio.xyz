@@ -61,8 +61,7 @@ export default function LinksPage() {
           title={<>Links &amp; Resources</>}
           blurb={
             <>
-              A curated collection of documentation, indie blogs, and YouTube channels that have shaped
-              my thinking. Consider this my digital bookshelf.
+              Documentation, indie blogs and YouTube channels I keep going back to.
             </>
           }
         />
@@ -72,11 +71,10 @@ export default function LinksPage() {
         ))}
 
         <div className="mt-8 border-t border-border pt-6">
-          <span className="label-mono block">About This Page</span>
+          <span className="label-mono block">About this page</span>
           <p className="mt-3 text-muted-foreground">
-            This list is constantly evolving. I add things as I discover them and remove things that no longer
-            resonate. If you have suggestions for resources I should check out, feel free to reach out. I&apos;m
-            always looking for new rabbit holes to fall into.
+            I add things as I find them and take them out when I stop using them. If something belongs
+            here, send it to me.
           </p>
         </div>
       </div>

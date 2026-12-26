@@ -40,7 +40,8 @@ January 2020 - May 2021
 
 Key Projects (case studies at lscaturchio.xyz/projects; source linked where the repo is public):
 - Monkey SMP: a whitelisted, modded Minecraft Java server on Fabric with a cross-platform installer,
-  hash-pinned mods, a live world map and pull-based overnight deploys. Season I: 7 November 2026.
+  hash-pinned mods, a live world map and pull-based overnight deploys. Its next
+  season, a mod-free economy server for Java and Bedrock, opens 30 January 2027.
 - Front Desk: the Discord bot for the Chill Gamers community; replaced Lurkr and MEE6, bridges to the
   Minecraft server, and writes catch-up summaries with a local Ollama model.
 - Hollow Crown: a rooftop stealth game in Godot 4.7 with a ten-night roguelite mode, The Long Winter.

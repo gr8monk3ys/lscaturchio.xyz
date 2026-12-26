@@ -74,7 +74,7 @@ const ALLOWED: Array<{ file: string; match: string; reason: string }> = [
     reason: "A figure from the cited copyright litigation, not site inventory.",
   },
   {
-    file: "src/app/blog/zorhan-mamdani-politics/content.mdx",
+    file: "src/app/blog/zohran-mamdani-politics/content.mdx",
     match: "669 posts",
     reason: "A measured figure about someone else's account, not site inventory.",
   },

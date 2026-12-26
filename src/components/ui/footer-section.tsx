@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Rss, Send, Pizza } from "lucide-react";
+import { Rss, Pizza } from "lucide-react";
 
 import { Sigil } from "@/components/ui/sigil";
 import { footerColumns } from "@/constants/navlinks";
@@ -17,9 +17,6 @@ const utilityLinkClass =
  * garden gets its doorway here instead.
  */
 function Footer() {
-  const substackUrl =
-    socials.find((social) => social.label === "Substack")?.href ||
-    "https://substack.com/@gr8monk3ys";
   const currentYear = new Date().getFullYear();
 
   return (
@@ -55,7 +52,7 @@ function Footer() {
                 key={social.label}
                 href={social.href}
                 target="_blank"
-                rel={"relMe" in social && social.relMe ? "me noopener noreferrer" : "noopener noreferrer"}
+                rel="noopener noreferrer"
                 className={iconLinkClass}
                 title={social.label}
                 aria-label={social.label}
@@ -70,10 +67,6 @@ function Footer() {
               <Rss className="h-4 w-4" />
               RSS
             </Link>
-            <a href={substackUrl} target="_blank" rel="noopener noreferrer" className={utilityLinkClass}>
-              <Send className="h-4 w-4" />
-              Newsletter
-            </a>
             <a
               href="https://www.buymeacoffee.com/lorenzoscak"
               target="_blank"

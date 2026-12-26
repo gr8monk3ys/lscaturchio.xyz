@@ -166,7 +166,6 @@ export default async function RootLayout({
         {/* Webmention endpoints (IndieWeb) */}
         <link rel="webmention" href={`https://webmention.io/${WEBMENTION_DOMAIN}/webmention`} />
         <link rel="pingback" href={`https://webmention.io/${WEBMENTION_DOMAIN}/xmlrpc`} />
-        <link rel="me" href="https://social.lscaturchio.xyz/@gr8monk3ys" />
 
         {/* Core Meta Tags */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

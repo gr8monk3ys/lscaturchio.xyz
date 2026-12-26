@@ -52,7 +52,7 @@ export function HowIWorkSection() {
               /work-with-me — which opened on 02 and had no 01. */}
           <SectionHeader
             title="How I work"
-            description="Not a methodology. Five things I actually do, each one because skipping it cost me something."
+            description="Five things I do, each one because skipping it cost me something."
           />
 
           <span className="label-mono block">Principles</span>

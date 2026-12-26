@@ -38,14 +38,10 @@ export function siteJsonLd() {
         // The hero: "Right now that work is VivanceData".
         worksFor: { "@id": VIVANCEDATA_ORG_ID },
         sameAs: [
-          "https://social.lscaturchio.xyz/@gr8monk3ys",
           "https://github.com/gr8monk3ys",
           "https://linkedin.com/in/lorenzo-scaturchio",
-          "https://www.instagram.com/lorenzo.scaturchio",
           "https://letterboxd.com/gr8monk3ys/",
           "https://www.goodreads.com/user/show/168274083-lorenzo",
-          "https://leetcode.com/u/gr8monk3ys/",
-          "https://substack.com/@gr8monk3ys",
         ],
       },
       {

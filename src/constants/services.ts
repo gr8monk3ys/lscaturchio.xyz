@@ -10,15 +10,15 @@ export interface ServiceContent {
 export const SERVICES: ServiceContent[] = [
   {
     title: 'AI agents and automation',
-    subtitle: 'Agents built around your task, not a template',
+    subtitle: 'Agents built around your task',
     tabs: [
       {
         name: 'What I build',
-        content: "I build agents that do a named job: read a pile of documents and answer from them with the source attached, or take a repetitive step out of a workflow. Each one is scoped to your task, not assembled from a template.",
+        content: "I build agents that do a named job: read a pile of documents and answer from them with the source attached, or take a repetitive step out of a workflow. Each one is scoped to your task.",
       },
       {
         name: 'How it works',
-        content: "We start with a conversation about what you're trying to accomplish. Then I prototype quickly, iterate based on your feedback, and deliver something production-ready. No 50-page proposals - just working software.",
+        content: "We start with a conversation about what you're trying to accomplish. Then I build a prototype, change it with your feedback, and deliver the working version.",
       },
       {
         name: 'Use cases',
@@ -26,7 +26,7 @@ export const SERVICES: ServiceContent[] = [
       },
       {
         name: 'Getting started',
-        content: "Book a free 30-minute call and tell me what you're working on. I'll give you honest feedback on whether AI is the right solution and what it would take to build. No sales pitch, just straight talk.",
+        content: "Book a free 30-minute call and tell me what you're working on. I'll tell you whether AI is the right tool for it and what it would take to build.",
       },
     ],
   },
@@ -57,11 +57,11 @@ export const SERVICES: ServiceContent[] = [
   },
   {
     title: 'Technical consulting',
-    subtitle: 'Get unstuck on AI/ML projects with hands-on help',
+    subtitle: 'Help with an AI or ML project your team already has',
     tabs: [
       {
         name: 'How I help',
-        content: "Sometimes you don't need someone to build the whole thing - you just need expertise to unblock your team. I do code reviews, architecture sessions, pair programming, and strategic planning for AI projects.",
+        content: "Sometimes you don't need someone to build the whole thing, only to help your team past one part of it. I do code reviews, architecture sessions, pair programming, and strategic planning for AI projects.",
       },
       {
         name: 'Common asks',
@@ -69,7 +69,7 @@ export const SERVICES: ServiceContent[] = [
       },
       {
         name: 'Engagement types',
-        content: 'One-time deep dives, weekly office hours, or embedded support with your team. Flexible arrangements based on what you actually need. Remote-friendly, async-friendly.',
+        content: 'One-time deep dives, weekly office hours, or embedded support with your team. Remote, and async where that suits you.',
       },
       {
         name: 'Background',
