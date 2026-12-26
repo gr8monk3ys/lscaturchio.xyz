@@ -52,7 +52,7 @@ export function PersonalFavorites() {
                 Personal favorites
               </h2>
               <p className="text-lg max-w-prose text-muted-foreground">
-                The small things that make me who I am.
+                Small things, in no particular order.
               </p>
             </div>
           </m.div>
@@ -75,8 +75,8 @@ export function PersonalFavorites() {
           </div>
 
           <m.div variants={itemVariants} className="mt-4">
-            <p className="max-w-2xl text-lg text-muted-foreground italic">
-              &ldquo;What are some of the topics I write about as well as enjoy reading? Generally you&apos;ll see me covering: Mindfulness, the state of media (Indie Art, Sci-Fi), consumerism and privacy, and anything else that strikes my fancy.&rdquo;
+            <p className="max-w-2xl text-lg text-muted-foreground">
+              I read and write about mindfulness, indie art, sci-fi, consumerism, privacy, and whatever else catches my eye.
             </p>
           </m.div>
         </m.div>

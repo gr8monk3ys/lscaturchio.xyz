@@ -42,10 +42,10 @@ export function AboutHero() {
         a balanced lifestyle where we truly prioritize time spent together as a family unit.
       </p>
       <p className="text-statement mt-5 text-foreground">
-        The usual exploration of self began in high school, delving into corners of the internet
-        to learn outside of traditional education. Was most of it useless? Absolutely. But there
-        are hidden gems that shaped my philosophy towards life. When I&apos;m not coding, you&apos;ll
-        find me rock climbing, running, surfing, or producing indie/folk music with industrial textures.
+        In high school I started looking things up on my own, in corners of the internet no class
+        would have sent me to. Most of it was useless. Some of it still shapes how I think. When
+        I&apos;m not coding, I&apos;m climbing, running, surfing, or making indie folk with
+        industrial textures.
       </p>
     </Spread>
   );

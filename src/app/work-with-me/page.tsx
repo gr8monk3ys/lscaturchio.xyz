@@ -109,11 +109,11 @@ export default function WorkWithMePage() {
         <header className="max-w-2xl">
           <span className="label-mono block">Remote, from Los Angeles</span>
           <h1 className="text-page-title mt-5 text-balance text-foreground">
-            Ship the smallest reliable version first.
+            AI consulting and build work.
           </h1>
           <p className="text-statement mt-5 max-w-2xl text-muted-foreground">
-            I help teams turn vague AI ideas into working systems with clear scope, measured
-            quality, and a delivery a team can keep running.
+            I take a loose idea for AI and build the first version that works, with the scope
+            written down and the quality measured. Then I hand it over so your team can run it.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

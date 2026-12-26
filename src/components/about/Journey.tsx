@@ -34,29 +34,26 @@ export function AboutJourney() {
           animate="visible"
           className="space-y-6"
         >
-          <Heading as="h2">Philosophy &amp; Learning</Heading>
+          <Heading as="h2">Philosophy and learning</Heading>
           <m.div
             variants={itemVariants}
             className="w-full max-w-2xl space-y-4 text-lg"
           >
             <m.p variants={itemVariants}>
-              I would like to say that I fall under the camp of absurdism. Authors like Camus, Nietzsche,
-              and Carl Jung have profoundly influenced my worldview. The Red Book, in particular, reshaped
-              how I think about the human psyche and self-exploration. I believe in the importance of
-              understanding the human condition, particularly our ability to understand morality and
-              objective reality.
+              If I had to pick a camp it would be absurdism. Camus, Nietzsche and Jung are the writers
+              who shaped how I see things, and The Red Book changed how I think about the mind. The
+              question I keep reading for is how people decide what is right, and whether any of it is
+              true outside our own heads.
             </m.p>
             <m.p variants={itemVariants}>
-              Between 2023 and present day, I&apos;ve found myself obsessively watching movies and falling
-              in love with various plots, cinematography, and method acting. This, along with reading, has
-              become my primary catalyst for introspection and philosophical growth. I&apos;m a big fan of
-              Richard Feynman&apos;s style of explaining complex topics in the simplest form - it&apos;s the
-              best way to truly understand something.
+              Since 2023 I have watched a lot of films, for the plots, the cinematography and the
+              acting. Films and books are where I do most of my thinking about my own life. I like how
+              Richard Feynman explained hard things in plain words, and I try to do the same.
             </m.p>
             <m.p variants={itemVariants}>
-              My goal with technology is to create solutions that make data science problems into open-source,
-              user-friendly applications. I particularly enjoy the intersection of nature and technology -
-              the idea that both are inverse relationships of each other, yet they can work synonymously.
+              With software, I like taking data science that only runs in a notebook and making it
+              something open source that a person can open and use. I also like the places where nature
+              and technology meet. They look like opposites, and they still work together.
             </m.p>
           </m.div>
         </m.div>

@@ -6,33 +6,27 @@ import { useRef } from "react";
 const interests = [
   {
     title: "Chess",
-    description: "Strategic thinking and pattern recognition over the board",
-    tags: ["Strategy", "Tactics"]
+    description: "Over the board, for the patterns."
   },
   {
     title: "Film",
-    description: "Appreciating cinematography, storytelling, and visual art",
-    tags: ["Cinema", "Storytelling"]
+    description: "Logged as I watch them, on the films page."
   },
   {
     title: "Running",
-    description: "Pushing physical and mental boundaries",
-    tags: ["Sport", "10k"]
+    description: "10k, badly enough to keep enjoying it."
   },
   {
-    title: "Music Production",
-    description: "Creating and mixing indie & electronic music",
-    tags: ["Electronic", "Production"]
+    title: "Music production",
+    description: "Indie folk with industrial textures. A five-song EP is being recorded."
   },
   {
     title: "Travel",
-    description: "Exploring new cultures and perspectives",
-    tags: ["Adventure", "Culture"]
+    description: "With a Fuji X-T30 II in the bag."
   },
   {
     title: "Coffee",
-    description: "Discovering unique roasts and brewing methods",
-    tags: ["Brewing", "Roasting"]
+    description: "Rose City Coffee Co. is the one I go back to."
   },
 ];
 
@@ -78,13 +72,13 @@ export function Interests() {
           className="flex flex-col gap-10"
         >
           <m.div variants={itemVariants} className="flex gap-4 flex-col items-start">
-            <span className="label-mono block">What I love</span>
+            <span className="label-mono block">Spare time</span>
             <div className="flex gap-2 flex-col">
               <h2 className="text-section-title">
                 Interests and hobbies
               </h2>
               <p className="max-w-2xl text-lg">
-                A glimpse into what keeps me curious and motivated beyond the code.
+                What I do when I&apos;m not working.
               </p>
             </div>
           </m.div>
@@ -101,9 +95,6 @@ export function Interests() {
                 </h3>
                 <p className="mt-2 text-lg text-muted-foreground">
                   {interest.description}
-                </p>
-                <p className="label-mono mt-4">
-                  {interest.tags.join(", ")}
                 </p>
               </m.div>
             ))}
