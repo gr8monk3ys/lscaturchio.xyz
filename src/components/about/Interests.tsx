@@ -10,11 +10,11 @@ const interests = [
   },
   {
     title: "Film",
-    description: "Logged as I watch them, on the films page."
+    description: "The ones I've watched are on the films page."
   },
   {
     title: "Running",
-    description: "10k, badly enough to keep enjoying it."
+    description: "10k runs."
   },
   {
     title: "Music production",
@@ -22,11 +22,11 @@ const interests = [
   },
   {
     title: "Travel",
-    description: "With a Fuji X-T30 II in the bag."
+    description: "Photographed on a Fuji X-T30 II."
   },
   {
     title: "Coffee",
-    description: "Rose City Coffee Co. is the one I go back to."
+    description: "Rose City Coffee Co. is my favorite."
   },
 ];
 
