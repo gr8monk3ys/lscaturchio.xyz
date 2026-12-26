@@ -67,7 +67,7 @@ export const LIVE_PROJECTS: readonly LiveProject[] = [
     name: "Monkey SMP",
     url: "https://playmonkeysmp.com",
     summary:
-      "A modded Minecraft Java factions server with a one-command installer for every platform and a live world map.",
+      "A free Minecraft economy server with lifesteal PvP and short seasons, for Java and Bedrock, with a live world map.",
     slug: "monkey-smp",
   },
   {

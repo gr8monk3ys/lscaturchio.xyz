@@ -11,15 +11,15 @@ import { LedgerRows } from "@/components/ui/ledger-section";
 export const metadata: Metadata = {
   title: "Consulting",
   description:
-    "AI engineering, RAG systems, and practical automation. Clear scope, fast iteration, production-ready delivery.",
+    "AI engineering, RAG systems and automation: what I build, what it costs and how an engagement runs.",
 };
 
 const CALL_URL = "https://calendly.com/gr8monk3ys/30min";
 
 const fitSignals = [
-  "You need grounded answers, not a flashy demo.",
+  "You need answers you can check against a source.",
   "You care about reliability, cost, and failure modes.",
-  "You want clear scope and fast iteration with real checkpoints.",
+  "You want a written scope and checkpoints along the way.",
 ];
 
 const sprintPlan = [
@@ -113,8 +113,7 @@ export default function WorkWithMePage() {
           </h1>
           <p className="text-statement mt-5 max-w-2xl text-muted-foreground">
             I help teams turn vague AI ideas into working systems with clear scope, measured
-            quality, and a delivery a team can keep running. The goal is not a demo. The goal is
-            something you can trust, evaluate, and keep improving.
+            quality, and a delivery a team can keep running.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
