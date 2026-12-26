@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AUDIO_BYTES_BY_SLUG } from '@/generated/audio-manifest';
+import { getAudioByteLength } from '@/lib/audio';
 import { getAudioUrl } from '@/lib/audio-url';
 
 const SLUG_WITH_AUDIO = Object.keys(AUDIO_BYTES_BY_SLUG)[0];
@@ -37,6 +38,15 @@ describe('getAudioUrl', () => {
     vi.stubEnv('NEXT_PUBLIC_AUDIO_CDN_URL', '');
 
     expect(getAudioUrl(SLUG_WITH_AUDIO)).toBeNull();
+  });
+
+  it('finds the recording of a renamed essay under its old name', () => {
+    vi.stubEnv('NEXT_PUBLIC_AUDIO_CDN_URL', 'https://cdn.example.com/audio');
+
+    expect(getAudioUrl('zohran-mamdani-politics')).toBe(
+      'https://cdn.example.com/audio/zorhan-mamdani-politics.mp3'
+    );
+    expect(getAudioByteLength('zohran-mamdani-politics')).toBeGreaterThan(0);
   });
 
   it('returns null for a post with no recording', () => {

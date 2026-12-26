@@ -29,6 +29,12 @@ const nextConfig = {
       // The resume lives behind /api/resume (it logs downloads), so the URL
       // people actually type or paste was a 404.
       { source: '/resume', destination: '/api/resume', permanent: false },
+      // The slug misspelled Zohran Mamdani's first name.
+      {
+        source: '/blog/zorhan-mamdani-politics',
+        destination: '/blog/zohran-mamdani-politics',
+        permanent: true,
+      },
       {
         source: '/services',
         destination: '/work-with-me#services',

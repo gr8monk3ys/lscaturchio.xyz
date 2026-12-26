@@ -1,4 +1,4 @@
-import { hasAudioForSlug } from "@/lib/audio"
+import { audioFileName, hasAudioForSlug } from "@/lib/audio"
 
 /**
  * The URL of a blog post's audio, or `null` when this deployment has none to
@@ -32,5 +32,5 @@ export function getAudioUrl(slug: string): string | null {
   if (!cdnBase) return null
 
   const base = cdnBase.endsWith("/") ? cdnBase.slice(0, -1) : cdnBase
-  return `${base}/${slug}.mp3`
+  return `${base}/${audioFileName(slug)}.mp3`
 }
