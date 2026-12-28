@@ -1,6 +1,7 @@
 import { parseJson } from '@/__tests__/helpers/json';
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { useEffect, useState } from 'react';
+import { act, render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { BlogLayout } from '@/components/blog/BlogLayout';
 import { getSiteUrl } from '@/lib/site-url';
 import type { BlogPost } from '@/lib/getAllBlogs';
@@ -9,9 +10,22 @@ import type { BlogPost } from '@/lib/getAllBlogs';
 // (or fetch on mount). Stub them so this file tests the layout itself.
 vi.mock('@/components/blog/text-to-speech', () => ({ TextToSpeech: () => null }));
 vi.mock('@/components/blog/series-navigation', () => ({ SeriesNavigation: () => null }));
-vi.mock('@/components/blog/webmentions', () => ({ Webmentions: () => null }));
+vi.mock('@/components/blog/webmentions', () => ({
+  Webmentions: () => <section data-testid="webmentions" />,
+}));
 vi.mock('@/components/blog/giscus-comments', () => ({ GiscusComments: () => null }));
-vi.mock('@/components/blog/related-posts', () => ({ RelatedPosts: () => null }));
+vi.mock('@/components/blog/related-posts', () => ({
+  // Like the real one: nothing until its request settles.
+  RelatedPosts: function RelatedPosts() {
+    const [settled, setSettled] = useState(false);
+    useEffect(() => {
+      const settle = () => setSettled(true);
+      window.addEventListener('test:related-settled', settle);
+      return () => window.removeEventListener('test:related-settled', settle);
+    }, []);
+    return settled ? <section data-testid="related" /> : null;
+  },
+}));
 vi.mock('@/components/blog/blog-sidebar', () => ({
   BlogSidebar: () => null,
   EssayContentsInline: () => null,
@@ -66,6 +80,19 @@ describe('BlogLayout', () => {
       renderLayout({ post, children: <p>body</p> });
       expect(screen.getByTestId('newsletter-cta')).toBeInTheDocument();
     });
+  });
+
+  // A translator, extension or crawler that moves a node made React throw
+  // "insertBefore: not a child of this node" and replaced the essay with the
+  // error page when related essays arrived.
+  it('still shows late related essays after something else moved the next section', () => {
+    renderLayout({ post, children: <p>body</p> });
+    screen.getByTestId('webmentions').remove();
+
+    act(() => void window.dispatchEvent(new Event('test:related-settled')));
+
+    expect(screen.getByTestId('related')).toBeInTheDocument();
+    expect(screen.getByText('body')).toBeInTheDocument();
   });
 
   it('returns bare children for the RSS feed rendering', () => {
