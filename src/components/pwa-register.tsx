@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from 'react'
-import { logInfo, logWarn, logError } from '@/lib/logger'
+import { logInfo, logNotice, logError } from '@/lib/logger'
 
 export function PWARegister() {
   useEffect(() => {
@@ -39,9 +39,10 @@ export function PWARegister() {
         })
         .catch((error) => {
           if (cancelled) return;
-          // Warning, not error: the page works without the service worker, and
-          // the failures seen are old Chrome builds that cannot fetch sw.js.
-          logWarn('Service Worker registration failed', {
+          // A notice, so it raises no alert: the page works without the service
+          // worker, and the failures seen are old Chrome builds that cannot
+          // fetch sw.js, which nothing here can fix.
+          logNotice('Service Worker registration failed', {
             component: 'PWARegister',
             cause: error instanceof Error ? error.message : String(error),
           })
