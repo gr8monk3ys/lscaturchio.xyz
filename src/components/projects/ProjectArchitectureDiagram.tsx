@@ -180,7 +180,7 @@ function TalkerDiagram() {
         <Arrow x1={530} y1={85} x2={570} y2={121} label="reranked" />
         <Arrow x1={830} y1={121} x2={866} y2={121} label="final" />
 
-        <Box x={570} y={168} w={260} h={54} title="Evaluation" subtitle="58-question test set" />
+        <Box x={570} y={168} w={260} h={68} title="Evaluation" subtitle="58-question test set" />
         <Arrow x1={700} y1={164} x2={700} y2={156} label="scored" />
       </SvgBase>
     </DiagramShell>
@@ -228,8 +228,8 @@ function FraudStreamDiagram() {
         <Box x={712} y={150} w={244} h={70} title="Postgres" subtitle="Daily totals" />
 
         <Arrow x1={214} y1={121} x2={240} y2={121} label="ingest" />
-        <Arrow x1={430} y1={121} x2={456} y2={79} label="detect" />
-        <Arrow x1={430} y1={121} x2={456} y2={185} label="store" />
+        <Arrow x1={430} y1={121} x2={456} y2={79} />
+        <Arrow x1={430} y1={121} x2={456} y2={185} />
         <Arrow x1={686} y1={79} x2={712} y2={79} label="alert" />
         <Arrow x1={686} y1={185} x2={712} y2={185} label="load" />
       </SvgBase>
