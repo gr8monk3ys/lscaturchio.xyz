@@ -145,7 +145,7 @@ Absences future work must not fill in:
   outcome percentage is published because the controlled comparison was never
   run.
 - **No named consulting clients or logos.** Upwork work is described by count
-  and kind (4 clients, RAG document Q&A, fine-tuned classification), not by
+  and kind (3 clients since February 2026, mostly one mobile app), not by
   name.
 - **No press, awards or case-study numbers** beyond those in the timeline.
 

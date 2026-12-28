@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { constants, inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { timeline } from "@/constants/timeline";
 
 const PDF = "public/Lorenzo_Scaturchio_Resume.pdf";
 
@@ -28,5 +29,12 @@ describe("resume claims", () => {
       { encoding: "utf8" },
     ).trim();
     expect(hits).toBe("");
+  });
+
+  it("describes the Upwork job as Upwork's contract list does", () => {
+    const job = timeline.find((entry) => entry.company === "Upwork");
+    expect(job?.date).toBe("February 2026 - Present");
+    expect(job?.description).toContain("3 clients");
+    expect(readFileSync("public/my-data/experience.md", "utf8")).toMatch(/\| Upwork\nFebruary 2026 - Present/);
   });
 });

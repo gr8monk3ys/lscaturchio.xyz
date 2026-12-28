@@ -22,6 +22,10 @@
 // Freelancer" -> "Consultant AI Engineer", "Bioinformatics Data Analyst" ->
 // "Data Engineer") and the site had kept the old titles.
 //
+// Reconciled again 2026-12-28 against Upwork's own contract list: the first
+// contract is February 2026, for 3 clients, and none of it was ML work. The
+// entry had said August 2022, 4 clients, RAG and classification.
+//
 // Keep the two in sync. The site claiming roles, dates or numbers the resume
 // does not is worse than either being stale alone.
 export const timeline = [
@@ -39,14 +43,14 @@ export const timeline = [
   },
   {
     company: "Upwork",
-    title: "Consultant AI Engineer",
-    date: "August 2022 - Present",
+    title: "Freelance Software Engineer",
+    date: "February 2026 - Present",
     description:
-      "Discovery and scoping with clients, turning open-ended business problems into delivered systems.",
+      "Six small fixed-price contracts for 3 clients, four of them for the same person's mobile app.",
     responsibilities: [
-      "Delivered custom ML for 4 clients: RAG document Q&A, fine-tuned classification, and automated data pipelines.",
-      "Built the MLOps around them — CI/CD, model versioning, monitoring.",
-      "Set expectations up front, demoed work in progress, and documented each handoff.",
+      "Maintained a React Native app on iOS and Android: fixed layout faults and a blank startup screen, and added a version check that prompts people to update.",
+      "Shipped that app's releases to the App Store and Google Play.",
+      "Traced a podcast's removal from Apple Podcasts to a broken feed redirect, and confirmed the fix within a day of being hired.",
     ],
   },
   {

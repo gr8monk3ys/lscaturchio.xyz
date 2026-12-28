@@ -6,12 +6,11 @@ Current
 - After-hours calls answered and booked; permits and delivery paperwork read instead of re-keyed
 - Public demos: demo-missed-call.vercel.app, demo-paperwork.vercel.app, demo-field-photos.vercel.app
 
-Consultant AI Engineer | Upwork
-August 2022 - Present
-- Discovery and scoping with clients, turning open-ended business problems into delivered systems
-- Delivered custom ML for 4 clients: RAG document Q&A, fine-tuned classification, and automated data pipelines
-- Built the MLOps around them: CI/CD, model versioning, monitoring
-- Set expectations up front, demoed work in progress, and documented each handoff
+Freelance Software Engineer | Upwork
+February 2026 - Present
+- Six small fixed-price contracts for 3 clients, four of them for the same person's mobile app
+- Maintained a React Native app on iOS and Android and shipped its releases to the App Store and Google Play
+- Traced a podcast's removal from Apple Podcasts to a broken feed redirect, and confirmed the fix within a day of being hired
 
 Operations Coordinator | G&M Trailer Repair, Inc.
 2022 - Present

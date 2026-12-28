@@ -10,7 +10,7 @@ export const questions: FaqItem[] = [
   },
   {
     question: "What industries have you worked with?",
-    answer: "Food and restaurant data at Sizzle, plant-microbe research at JGI, a data lab at UC Merced, and four Upwork clients with document Q&A and classification work. The experience page lists each engagement with its numbers. If your domain is not on it, say so on the call and I will tell you whether that matters.",
+    answer: "Food and restaurant data at Sizzle, plant-microbe research at JGI, a data lab at UC Merced, and three clients on Upwork, mostly keeping one mobile app running. The experience page lists each engagement with its numbers. If your domain is not on it, say so on the call and I will tell you whether that matters.",
   },
   {
     question: "How do you handle pricing and estimates?",
