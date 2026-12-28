@@ -30,7 +30,7 @@ export const questions: FaqItem[] = [
   },
   {
     question: "Do you work with teams or just individuals?",
-    answer: "Both. I have worked one to one with individual clients through Upwork, and inside engineering teams at Sizzle, the Joint Genome Institute and a data lab at UC Merced. On a team I can advise, review code, or work as an embedded contributor."
+    answer: "Both. I have worked one to one with individual clients through Upwork, and inside teams at Sizzle, the Joint Genome Institute and a data lab at UC Merced, the last two as an intern. On a team I can advise, review code, or work as an embedded contributor."
   },
   {
     question: "What is your availability and typical response time?",

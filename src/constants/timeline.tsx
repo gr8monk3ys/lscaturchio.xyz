@@ -26,6 +26,10 @@
 // contract is February 2026, for 3 clients, and none of it was ML work. The
 // entry had said August 2022, 4 clients, RAG and classification.
 //
+// Same day: the Joint Genome Institute job was a research internship over two
+// summers, as his April 2022 resume had it, not a "Data Engineer" job for
+// fifteen months.
+//
 // Keep the two in sync. The site claiming roles, dates or numbers the resume
 // does not is worse than either being stale alone.
 export const timeline = [
@@ -67,8 +71,8 @@ export const timeline = [
   },
   {
     company: "Joint Genome Institute",
-    title: "Data Engineer",
-    date: "May 2020 - August 2021",
+    title: "Research Intern",
+    date: "May 2020 - August 2020, May 2021 - August 2021",
     description:
       "Built data processing pipelines in R for genomic homology comparison, with a team of researchers.",
     responsibilities: [
