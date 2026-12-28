@@ -11,7 +11,7 @@ August 2022 - Present
 - Discovery and scoping with clients, turning open-ended business problems into delivered systems
 - Delivered custom ML for 4 clients: RAG document Q&A, fine-tuned classification, and automated data pipelines
 - Built the MLOps around them: CI/CD, model versioning, monitoring
-- Maintained a 98% Job Success Score
+- Set expectations up front, demoed work in progress, and documented each handoff
 
 Operations Coordinator | G&M Trailer Repair, Inc.
 2022 - Present

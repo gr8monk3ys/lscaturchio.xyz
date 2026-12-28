@@ -7,8 +7,8 @@
 // silently reintroduced:
 //   - JGI "98% accuracy" was wrong. The model is KNN for plant-microbe
 //     interaction prediction and its score is F1 0.68.
-//   - Upwork "98% customer satisfaction rate" is really a 98% Job Success
-//     Score, a metric the Upwork platform computes and publishes.
+//   - Upwork "98%" is gone from the resume (2026-12-26): the public profile
+//     shows no such score.
 //   - Upwork "average efficiency increase of 25%" and "reducing operational
 //     costs by up to 20%" appear in neither the resume nor the LinkedIn copy.
 //     Removed rather than carried forward.
@@ -46,7 +46,7 @@ export const timeline = [
     responsibilities: [
       "Delivered custom ML for 4 clients: RAG document Q&A, fine-tuned classification, and automated data pipelines.",
       "Built the MLOps around them — CI/CD, model versioning, monitoring.",
-      "Maintained a 98% Job Success Score by setting expectations up front, demoing work in progress, and documenting the handoff.",
+      "Set expectations up front, demoed work in progress, and documented each handoff.",
     ],
   },
   {
