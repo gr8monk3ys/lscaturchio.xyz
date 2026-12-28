@@ -108,12 +108,6 @@ const ALLOWED: Array<{ file: string; match: string; reason: string }> = [
   // of entry in this list and it should shrink, not grow.
   {
     file: "src/constants/products.tsx",
-    match: "80 repos",
-    reason:
-      "merge-gate's governed repo count, hedged with a tilde: 78 repos in the sweep's repos.yml on 2026-10-21.",
-  },
-  {
-    file: "src/constants/products.tsx",
     match: "56 calculators",
     reason: "HealthCalc's calculator count. External to this repo.",
   },

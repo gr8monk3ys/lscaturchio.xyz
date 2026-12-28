@@ -127,8 +127,7 @@ set the chat answers from.
 - Work history in `src/constants/timeline.tsx`, reconciled 2026-09-01 against
   `~/code/resume` (`default/sections/experience.tex`, `docs/linkedin-copy.md`).
   Sourced figures include Sizzle's inference volume and p95 latency, the JGI
-  model's F1 score, Upwork's published Job Success Score, and VICE Lab's
-  runtime reduction.
+  model's F1 score, and VICE Lab's runtime reduction.
 - Project claims verified against their repos: Verso's 10,000 seeded works,
   Cocoon's 7 host permissions and zero network calls.
 - Real media data: ~1,600 films and a watchlist (Letterboxd), ~1,000 books
