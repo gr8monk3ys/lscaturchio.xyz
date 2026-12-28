@@ -38,7 +38,7 @@ const STEPS: Step[] = [
     id: "bound-the-damage",
     title: "Bound the blast radius",
     description:
-      "Cocoon scopes host permissions to exactly seven domains instead of <all_urls>. FraudStream masks the card number before anything is written. Decide what the system may touch before deciding what it does.",
+      "Cocoon scopes host permissions to exactly seven domains instead of <all_urls>. Talker posts nothing to the course forum until a person approves it. Decide what the system may touch before deciding what it does.",
   },
 ];
 

@@ -238,71 +238,71 @@ export const products: Product[] = [
     href: "/projects/fraud-stream",
     title: "FraudStream",
     description:
-      "A production-grade streaming pipeline that scores financial transactions for fraud in milliseconds rather than hours, built on Kafka, Spark Structured Streaming, and a Snowflake medallion warehouse.",
+      "A streaming pipeline that checks generated card transactions against eight fraud rules and sends alerts back to Kafka within seconds, built on Kafka, Spark Structured Streaming and Postgres. The data is synthetic; no real card has been near it.",
     thumbnail: fraudStream,
-    stack: ["Python", "Apache Kafka", "Spark Streaming", "Snowflake"],
+    stack: ["Python", "Apache Kafka", "Spark Streaming", "Postgres"],
     slug: "fraud-stream",
-    thesis: "Score a transaction for fraud in milliseconds, not hours",
+    thesis: "Flag a suspicious transaction in seconds, not overnight",
     featured: true,
-    categories: ["data-science", "open-source"],
+    categories: ["data-science"],
     status: "archived",
     startDate: "2025-08",
     sourcePrivate: true,
     caseStudy: {
       challenge:
-        "Financial institutions process thousands of card transactions a second, and hidden among them are account takeovers, card-testing attacks, and synthetic-identity fraud. Traditional batch processing surfaces these hours or days later — by which point the money is gone and the job is recovery, not prevention.",
+        "Card fraud shows up as a pattern across purchases: a run of tiny charges, two cities too far apart, a new customer buying big on day one. A nightly batch job sees the pattern after the money is gone. I wanted to know what it takes to see it while the transactions are still arriving.",
       solution:
-        "A streaming pipeline where transactions arrive through Kafka under Avro schema validation, pass multi-level data-quality checks, get enriched with velocity and anomaly features in Spark Structured Streaming, and land in Snowflake's Bronze/Silver/Gold layers. PII is masked with HMAC-SHA256 before anything is stored.",
+        "A generator sends synthetic transactions to Kafka. A Spark Structured Streaming job keeps each customer's recent history, runs eight hand-written rules over it, and publishes alerts to a second Kafka topic. Separate jobs keep every message in Bronze, validate and hash customer ids for Silver, and load daily totals into Postgres. There is no machine learning in it.",
       results: [
-        "Eight distinct fraud patterns detected, including card testing, geographic impossibility, merchant collusion, and bust-out fraud",
-        "Sub-second latency from transaction to alert",
-        "Schema validation via Avro and a Schema Registry, with quality scoring and trend monitoring",
-        "ML-ready feature set so a model can be dropped in without re-plumbing the pipeline",
+        "Eight fraud patterns, from card testing to impossible travel, each one a small rule with its own test",
+        "Measured alert latency: 95% of alerts out within about 4 seconds at 200 transactions a second, on one machine",
+        "Killing the detector halfway through neither loses an alert nor sends one twice; a test does exactly that",
+        "Weak spot, measured too: two in three bust-out alerts are ordinary customers having an expensive day",
       ],
       metrics: [
-        { label: "Fraud patterns", value: "8" },
-        { label: "Alert latency", value: "Sub-second" },
-        { label: "Warehouse", value: "Medallion" },
-        { label: "PII", value: "HMAC-SHA256" },
+        { label: "Fraud rules", value: "8" },
+        { label: "95% of alerts", value: "Within ~4 s" },
+        { label: "Data", value: "Synthetic" },
+        { label: "Customer ids", value: "Hashed in Silver" },
       ],
       process: [
         {
-          title: "Contract at the edge",
+          title: "One schema, both ends",
           description:
-            "Put Avro and a Schema Registry at ingestion so malformed producers fail at the boundary rather than corrupting downstream layers.",
+            "The producer and Spark read the same Avro files, so a change to a message is made in one place.",
         },
         {
-          title: "Quality as a measured signal",
+          title: "Rules without Spark",
           description:
-            "Layered required-field, type, range, and business-rule checks, then scored and trended quality so degradation triggers an alert instead of a silent drift.",
+            "Each rule is plain Python that takes a transaction and a history. The streaming job has to raise the same alerts the plain version does, and the end-to-end test checks that it does.",
         },
         {
-          title: "Feature engineering in-stream",
+          title: "Survive a crash",
           description:
-            "Calculated velocity metrics, risk scores, and geographic anomalies inside the streaming job so detection does not wait on a batch window.",
+            "Alerts and their batch number go to Kafka in one transaction, so a repeated batch is recognised and skipped.",
         },
         {
-          title: "Mask before you store",
+          title: "Hash before the cleaned layer",
           description:
-            "Applied HMAC-SHA256 to PII before the Bronze layer, so no raw identifier is ever written to the warehouse at rest.",
+            "Bronze keeps messages exactly as they came and has to stay private. From Silver on, a customer is a salted hash.",
         },
       ],
       whatIdDoNext: [
-        "Replace the rules layer with a trained model and hold the rules as a fallback and a baseline.",
-        "Add drift detection on the feature distributions, not just the data-quality checks.",
-        "Run a replay harness against labelled historical fraud to get real precision/recall numbers rather than pattern coverage.",
+        "Run it on a real cluster. Everything so far has been one machine.",
+        "Test the rules on labelled fraud I didn't generate. The current scores only show that the rules find what the generator hides.",
+        "Train a model and keep the rules as the baseline it has to beat.",
       ],
     },
     details: [
-      "Engineered a real-time fraud detection pipeline processing financial transactions through Kafka, Spark Structured Streaming, and Snowflake, detecting eight fraud patterns with sub-second transaction-to-alert latency.",
-      "Implemented Avro schema validation, multi-level data quality checks with scoring and trend monitoring, and HMAC-SHA256 PII masking ahead of the Bronze layer.",
+      "Built a streaming pipeline on Kafka and Spark that checks generated card transactions against eight fraud rules and sends alerts back to Kafka, with 95% of alerts out within about 4 seconds at 200 transactions a second on one machine.",
+      "Stored the data in Bronze, Silver and Gold layers with quality checks and hashed customer ids, loaded daily totals into Postgres, and tested that a killed detector restarts without repeating an alert.",
     ],
   },
   {
     href: "https://github.com/gr8monk3ys/TAlker",
     title: "Talker",
     description:
-      "An open source teaching assistant, built as a USC master's capstone, that drafts answers to course-forum questions from the lecture notes, with hybrid retrieval, a reranker, and an evaluation harness that scores its own retrieval.",
+      "An open source teaching assistant, started as a USC course project, that answers questions from the course's own documents, lists its sources, and drafts forum replies for a person to approve.",
     thumbnail: TAlker,
     stack: ["Python", "LangChain", "ChromaDB", "Streamlit"],
     slug: "talker",
@@ -316,17 +316,17 @@ export const products: Product[] = [
       challenge:
         "Students wait on course forums for answers that are already somewhere in the lecture notes. A chatbot that answers from general knowledge is worse than waiting: it is confident about a course it has never seen.",
       solution:
-        "A retrieval-augmented assistant over the course's own material. Questions run through hybrid retrieval (BM25 plus vector search in ChromaDB), a cross-encoder reranker and LLM query expansion, and the answer is drafted from what was retrieved. An optional Piazza bot closes the loop on the course forum itself.",
+        "A retrieval-augmented assistant over the course's own material. Questions run through hybrid retrieval (BM25 plus vector search in ChromaDB) and a cross-encoder reranker, and the answer is written from what was retrieved, with its sources listed. An optional Piazza bot drafts forum replies into a queue, and only the ones a person approves are posted.",
       results: [
         "Hybrid BM25 + vector retrieval, so exact course terms and paraphrased questions both find their passage",
-        "Six model providers behind one interface — OpenAI, Anthropic, Gemini, Cohere, Ollama and HuggingFace — with Ollama for a fully local setup, and token cost tracked per provider",
-        "A RAGAS-style LLM-as-judge harness that scores retrieval and answer quality instead of eyeballing it",
+        "Five chat providers behind one interface (OpenAI, Anthropic, Google, Cohere and Ollama), tested against stand-in servers; the current version has only run for real on Ollama",
+        "Reranking earned its place: on my own 58-question test set the mean reciprocal rank went from 0.82 to 0.87. Query expansion added nothing on top, so it is off by default",
       ],
       metrics: [
         { label: "Retrieval", value: "BM25 + vector" },
-        { label: "Providers", value: "6" },
-        { label: "Evaluation", value: "LLM-as-judge" },
-        { label: "Context", value: "MS capstone" },
+        { label: "Chat providers", value: "5" },
+        { label: "MRR with reranking", value: "0.82 to 0.87" },
+        { label: "Context", value: "USC course project" },
       ],
       process: [
         {
@@ -342,18 +342,18 @@ export const products: Product[] = [
         {
           title: "Measure the retriever",
           description:
-            "Built a RAGAS-style evaluation harness so a change to chunking or retrieval comes with a score, not an impression.",
+            "Wrote a small test course and 58 questions, so a change to chunking or retrieval comes with a score, not an impression.",
         },
         {
           title: "Meet students where they ask",
           description:
-            "Wired an optional Piazza bot so drafted answers land on the course forum instead of in a separate app nobody opens.",
+            "Built an optional Piazza bot that drafts replies and waits for a person to approve them. It has only been run against a stand-in for Piazza, never on a live course.",
         },
       ],
     },
     details: [
-      "Built a retrieval-augmented teaching assistant as a USC MS capstone, with hybrid BM25 + vector retrieval over ChromaDB, a cross-encoder reranker, and six interchangeable model providers.",
-      "Added a RAGAS-style LLM-as-judge evaluation harness and an optional Piazza bot that drafts answers on the course forum.",
+      "Built a RAG teaching assistant that answers questions from course documents and cites its sources, using hybrid BM25 + semantic search and cross-encoder reranking (MRR up from 0.82 to 0.87 on the project's own 58-question test set).",
+      "Added a Piazza bot that drafts replies for a person to approve before posting, support for five LLM providers, and token and cost tracking per answer.",
     ],
   },
   {

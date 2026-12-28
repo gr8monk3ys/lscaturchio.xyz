@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { constants, inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { products } from "@/constants/products";
 import { timeline } from "@/constants/timeline";
 
 const PDF = "public/Lorenzo_Scaturchio_Resume.pdf";
@@ -36,5 +37,22 @@ describe("resume claims", () => {
     expect(job?.date).toBe("February 2026 - Present");
     expect(job?.description).toContain("3 clients");
     expect(readFileSync("public/my-data/experience.md", "utf8")).toMatch(/\| Upwork\nFebruary 2026 - Present/);
+  });
+
+  it("claims only what FraudStream and Talker have actually run", () => {
+    // Per their READMEs: Snowflake never ran, alerts take seconds, Bronze keeps raw ids,
+    // there is no schema registry, and Talker has five chat and embedding providers.
+    const pages = JSON.stringify(
+      products.filter(({ slug }) => slug === "fraud-stream" || slug === "talker"),
+    );
+    const files = [
+      "src/components/projects/ProjectArchitectureDiagram.tsx",
+      "src/components/home/how-i-work-section.tsx",
+      "public/my-data/experience.md",
+      "public/my-data/about.md",
+    ].map((file) => readFileSync(file, "utf8"));
+    expect([pages, ...files].join("\n")).not.toMatch(
+      /snowflake|sub-second|in milliseconds|production-grade|schema registry|masks the card number|capstone|six (interchangeable )?(model )?providers/i,
+    );
   });
 });

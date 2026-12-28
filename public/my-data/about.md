@@ -1,6 +1,6 @@
 I'm Lorenzo Scaturchio, an AI engineer based in Los Angeles. I build VivanceData (https://www.vivancedata.com), which brings AI to construction, HVAC, logistics and manufacturing businesses: after-hours calls answered and booked, and permits and delivery paperwork read instead of re-keyed. I also take on a few consulting projects; the terms are at lscaturchio.xyz/work-with-me.
 
-Before that I was a machine learning engineer at Sizzle, a data engineer at the Joint Genome Institute, and an intern running hydropower models on a supercomputer at VICE Lab. I have a master's in Applied Data Science from USC; my capstone was Talker, a retrieval-augmented teaching assistant.
+Before that I was a machine learning engineer at Sizzle, a data engineer at the Joint Genome Institute, and an intern running hydropower models on a supercomputer at VICE Lab. I have a master's in Applied Data Science from USC; Talker, a retrieval-augmented teaching assistant, started as a course project there.
 
 What I build on my own time:
 
