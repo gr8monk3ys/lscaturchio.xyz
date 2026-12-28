@@ -51,8 +51,8 @@ Key Projects (case studies at lscaturchio.xyz/projects; source linked where the 
   behaviour (lockfiles, tests, patch/minor bumps); everything else waits for a human. v0.8.1.
 - homelab: a K3s cluster with a declarative service catalogue, cert-manager TLS, SOPS-encrypted
   secrets and a Prometheus stack. Successor to pi-lab, a Docker Compose homelab on a Raspberry Pi 5.
-- Talker: a USC MS capstone RAG teaching assistant with hybrid BM25 + vector retrieval over ChromaDB,
-  cross-encoder reranking, six model providers and an LLM-as-judge evaluation harness.
+- Talker: a RAG teaching assistant, started as a USC course project, with hybrid BM25 + vector retrieval
+  over ChromaDB, cross-encoder reranking, five chat providers and forum replies a person approves.
 - trading-bot: an Alpaca paper-trading momentum bot. Over 2020-2024 its best validated strategy
   returned +16.3% against SPY's +95.3%; it does not beat buy-and-hold and is paper only. Its inflated
   early backtests were measurement bugs, now caught by backtest-audit.
@@ -61,7 +61,8 @@ Key Projects (case studies at lscaturchio.xyz/projects; source linked where the 
   a 10,000-game Monte Carlo simulation.
 - Finance Owl: a personal finance app (NestJS, SvelteKit, Expo) with Plaid sync and optional,
   locally-runnable AI. Pre-launch.
-- FraudStream: real-time fraud detection over Kafka, Spark Structured Streaming and Snowflake.
+- FraudStream: eight fraud rules over a stream of synthetic card transactions, with Kafka, Spark
+  Structured Streaming and Postgres; alerts take seconds.
 - Verso: an offline-first diary for artworks over a 10,000-work Met catalogue.
 - Cocoon and Feedless: privacy-first browser extensions that soften algorithmic feeds and reduce
   sensory load, with zero tracking.
@@ -91,7 +92,6 @@ Frameworks & Libraries:
 Data & Streaming:
 - Apache Kafka
 - Spark Structured Streaming
-- Snowflake
 - Pandas/NumPy/SciPy
 
 Cloud & DevOps:

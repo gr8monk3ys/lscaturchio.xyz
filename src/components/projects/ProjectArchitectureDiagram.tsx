@@ -171,8 +171,8 @@ function TalkerDiagram() {
       <SvgBase viewBox="0 0 980 240">
         <Box x={24} y={78} w={210} h={86} title="Student" subtitle="Forum question" />
         <Box x={270} y={42} w={260} h={86} title="Retriever" subtitle="BM25 + ChromaDB vectors" />
-        <Box x={270} y={140} w={260} h={78} title="Sources" subtitle="Lecture notes, syllabus" />
-        <Box x={570} y={78} w={260} h={86} title="Generator" subtitle="Six providers, one interface" tone="primary" />
+        <Box x={270} y={140} w={260} h={78} title="Sources" subtitle="The course's documents" />
+        <Box x={570} y={78} w={260} h={86} title="Generator" subtitle="Five providers, one interface" tone="primary" />
         <Box x={866} y={78} w={90} h={86} title="Answer" subtitle="Citations" />
 
         <Arrow x1={234} y1={121} x2={270} y2={85} label="hybrid search" />
@@ -180,7 +180,7 @@ function TalkerDiagram() {
         <Arrow x1={530} y1={85} x2={570} y2={121} label="reranked" />
         <Arrow x1={830} y1={121} x2={866} y2={121} label="final" />
 
-        <Box x={570} y={168} w={260} h={54} title="Evaluation" subtitle="LLM-as-judge harness" />
+        <Box x={570} y={168} w={260} h={68} title="Evaluation" subtitle="58-question test set" />
         <Arrow x1={700} y1={164} x2={700} y2={156} label="scored" />
       </SvgBase>
     </DiagramShell>
@@ -217,19 +217,21 @@ function FraudStreamDiagram() {
   return (
     <DiagramShell
       title="Architecture"
-      subtitle="Transactions scored in-stream, masked before they are ever stored."
+      subtitle="Rules run on the stream; daily totals are built separately."
     >
       <SvgBase viewBox="0 0 980 240">
-        <Box x={24} y={78} w={190} h={86} title="Sources" subtitle="Mobile, POS, online" />
-        <Box x={240} y={78} w={190} h={86} title="Kafka" subtitle="Avro + Schema Registry" />
-        <Box x={456} y={36} w={230} h={86} title="Spark Streaming" subtitle="Features + quality" tone="primary" />
-        <Box x={456} y={150} w={230} h={70} title="Detection" subtitle="8 patterns, sub-second" />
-        <Box x={712} y={78} w={244} h={86} title="Snowflake" subtitle="Bronze / Silver / Gold" />
+        <Box x={24} y={78} w={190} h={86} title="Generator" subtitle="Synthetic purchases" />
+        <Box x={240} y={78} w={190} h={86} title="Kafka" subtitle="Transactions" />
+        <Box x={456} y={36} w={230} h={86} title="Spark detector" subtitle="8 rules, per customer" tone="primary" />
+        <Box x={456} y={150} w={230} h={70} title="Spark lake jobs" subtitle="Bronze / Silver / Gold" />
+        <Box x={712} y={36} w={244} h={86} title="Kafka" subtitle="Alerts" />
+        <Box x={712} y={150} w={244} h={70} title="Postgres" subtitle="Daily totals" />
 
         <Arrow x1={214} y1={121} x2={240} y2={121} label="ingest" />
-        <Arrow x1={430} y1={121} x2={456} y2={79} label="validate" />
-        <Arrow x1={571} y1={122} x2={571} y2={150} label="score" />
-        <Arrow x1={686} y1={79} x2={712} y2={121} label="masked" />
+        <Arrow x1={430} y1={121} x2={456} y2={79} />
+        <Arrow x1={430} y1={121} x2={456} y2={185} />
+        <Arrow x1={686} y1={79} x2={712} y2={79} label="alert" />
+        <Arrow x1={686} y1={185} x2={712} y2={185} label="load" />
       </SvgBase>
     </DiagramShell>
   );
