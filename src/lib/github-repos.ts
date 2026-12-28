@@ -1,6 +1,6 @@
 import type { GitHubRepo } from '@/types/github'
 import type { PortfolioRepo } from '@/types/github'
-import { logWarn } from '@/lib/logger'
+import { logNotice, logWarn } from '@/lib/logger'
 
 const GITHUB_USERNAME = 'gr8monk3ys'
 
@@ -34,6 +34,14 @@ export async function getGithubPortfolioRepos(): Promise<PortfolioRepo[]> {
         next: { revalidate: 3600 },
       }
     )
+
+    // Without a token GitHub counts requests per IP address, and Vercel's are
+    // shared, so running out of them is routine and the next hourly refresh
+    // clears it. With a token the same answer means something is wrong.
+    if (!process.env.GITHUB_TOKEN && (response.status === 403 || response.status === 429)) {
+      logNotice(`GitHub repos: rate limited (${response.status})`)
+      return []
+    }
 
     if (!response.ok) {
       throw new Error(`Failed to fetch repositories: ${response.status}`)
