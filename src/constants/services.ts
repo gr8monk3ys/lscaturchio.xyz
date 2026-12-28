@@ -22,7 +22,7 @@ export const SERVICES: ServiceContent[] = [
       },
       {
         name: 'Use cases',
-        content: "The work I have shipped is document question-answering over a client's own corpus, fine-tuned classification, and retrieval that cites its sources. If your repetitive task is not one of those, say so on the call and I will tell you whether it is a fit.",
+        content: "What I have shipped is a vision pipeline in production at Sizzle and, in my own projects, document question-answering and retrieval that cites its sources. If your repetitive task is not one of those, say so on the call and I will tell you whether it is a fit.",
       },
       {
         name: 'Getting started',
@@ -73,7 +73,7 @@ export const SERVICES: ServiceContent[] = [
       },
       {
         name: 'Background',
-        content: "Production retrieval and classification systems at Sizzle and for Upwork clients, a plant-microbe prediction model at JGI, and the search that runs this site. The work history on the experience page lists each with its numbers.",
+        content: "A production computer vision pipeline at Sizzle, a plant-microbe prediction model at JGI, and the search that runs this site. The work history on the experience page lists each with its numbers.",
       },
     ],
   },
