@@ -228,12 +228,20 @@ export function BlogLayout({
                 one thing that asks the reader for something rather than
                 offering them something, and because a personal essay should not
                 close on a GitHub-login iframe. */}
-            <RelatedPosts
-              currentTitle={post.title}
-              currentUrl={pathname}
-            />
+            {/* Both arrive after the page has loaded, each into a box that is
+                already there. Without one, React places them in front of the
+                next sibling and throws, taking the essay down with it, when a
+                translator or extension has moved that sibling. */}
+            <div>
+              <RelatedPosts
+                currentTitle={post.title}
+                currentUrl={pathname}
+              />
+            </div>
 
-            <Webmentions path={pathname} />
+            <div>
+              <Webmentions path={pathname} />
+            </div>
 
             <GiscusComments />
 
