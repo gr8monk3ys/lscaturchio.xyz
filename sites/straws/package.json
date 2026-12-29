@@ -34,5 +34,9 @@
     "playwright": "1.56.1",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.73.0"
+  },
+  "overrides": {
+    "domutils": ">=4.1.0",
+    "css-what": ">=8.1.0"
   }
 }
