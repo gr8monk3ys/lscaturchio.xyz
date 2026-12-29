@@ -131,7 +131,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Trial week: the factory reviews and merges here
 
-This overrides anything else here about drafts and merging, until the trial week is over. The week starts the day the factory's machine is back online, which shows here as the first `merge-gate/review` status posted after 2026-12-27, and ends seven days later. After that ignore this section, and delete it when you next edit this file.
+This overrides anything else here about drafts and merging, until the trial week is over. The week starts the day the factory's machine is back online, which is the day it merges this section into the default branch, and ends seven days later. After that ignore this section, and delete it when you next edit this file.
 
 - Open a pull request ready for review, not as a draft, once the repo's own checks pass locally.
 - Don't merge it by hand. The required checks and the factory's review (`merge-gate/review`) decide, and the gate merges it. The one exception is a merge the owner asks for in his own words.
