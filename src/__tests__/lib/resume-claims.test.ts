@@ -39,6 +39,15 @@ describe("resume claims", () => {
     expect(readFileSync("public/my-data/experience.md", "utf8")).toMatch(/\| Upwork\nFebruary 2026 - Present/);
   });
 
+  it("calls the genome institute job the two-summer internship it was", () => {
+    const dates = "May 2020 - August 2020, May 2021 - August 2021";
+    const job = timeline.find((entry) => entry.company === "Joint Genome Institute");
+    expect(job).toMatchObject({ title: "Research Intern", date: dates });
+    expect(readFileSync("public/my-data/experience.md", "utf8")).toContain(
+      `Research Intern | Joint Genome Institute (Berkeley, CA)\n${dates}`,
+    );
+  });
+
   it("claims only what FraudStream and Talker have actually run", () => {
     // Per their READMEs: Snowflake never ran, alerts take seconds, Bronze keeps raw ids,
     // there is no schema registry, and Talker has five chat and embedding providers.

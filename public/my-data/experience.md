@@ -25,8 +25,8 @@ June 2024 - May 2025
 - Integrated the model into a production REST API in Kotlin with a <200ms p95 target for 10+ B2B clients
 - Turned quality complaints into labeling guidelines across a 50k+ image dataset, raising accuracy by 12 points
 
-Data Engineer | Joint Genome Institute (Berkeley, CA)
-May 2020 - August 2021
+Research Intern | Joint Genome Institute (Berkeley, CA)
+May 2020 - August 2020, May 2021 - August 2021
 - Built data processing pipelines in R for genomic homology comparison
 - Engineered ETL for genome reference data, cutting preprocessing from 4 hours to 10 minutes
 - Delivered a KNN classifier for plant-microbe interaction prediction (F1 0.68)
