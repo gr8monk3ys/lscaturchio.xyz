@@ -1,0 +1,60 @@
+import type { BrowserOptions, RequestEventData } from "@sentry/nextjs"
+
+const isAddress = /^(https?:\/)?\//
+const withoutQuery = (address: string) => address.split(/[?#]/)[0]
+
+/** Cuts the query string off every address, where sign-in links keep their token. */
+function cutQueries(data: Record<string, unknown> = {}) {
+  for (const [key, value] of Object.entries(data)) {
+    if (/\.(query|fragment)$/.test(key)) delete data[key]
+    else if (typeof value === "string" && isAddress.test(value)) data[key] = withoutQuery(value)
+  }
+}
+
+function cleanRequest(request: RequestEventData = {}) {
+  // Sentry 10 sends incoming bodies whatever `httpBodies` says.
+  delete request.data
+  if (request.url) request.url = withoutQuery(request.url)
+}
+
+/**
+ * Limits what Sentry gets about a request to its method and path, plus the
+ * browser name in reports from the browser. Spread into every `Sentry.init`.
+ */
+export const sentryPrivacy = {
+  // Name every category. Setting `dataCollection` at all switches the ones left
+  // out to "collect".
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [],
+    urlQueryParams: false,
+    genAI: { inputs: false, outputs: false },
+    databaseQueryData: false,
+    stackFrameVariables: false,
+  } satisfies Required<
+    Omit<
+      NonNullable<BrowserOptions["dataCollection"]>,
+      "queryParams" | "graphQL" | "frameContextLines"
+    >
+  >,
+  beforeSend(event) {
+    cleanRequest(event.request)
+    return event
+  },
+  beforeSendTransaction(event) {
+    cleanRequest(event.request)
+    cutQueries(event.contexts?.trace?.data)
+    event.spans?.forEach((span) => {
+      cutQueries(span.data)
+      // Some steps are named after an address, such as "GET /picks?ticket=..."
+      span.description = span.description?.replace(/(\/[^\s?#]*)[?#]\S*/g, "$1")
+    })
+    return event
+  },
+  beforeBreadcrumb(breadcrumb) {
+    cutQueries(breadcrumb.data)
+    return breadcrumb
+  },
+} satisfies BrowserOptions

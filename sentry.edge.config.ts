@@ -4,6 +4,7 @@
  */
 
 import * as Sentry from "@sentry/nextjs";
+import { sentryPrivacy } from "./src/lib/sentry-privacy";
 
 // Only initialize Sentry if DSN is configured
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -24,6 +25,7 @@ const SENTRY_ENABLED = ["production", "preview"].includes(SENTRY_ENVIRONMENT.tri
 if (SENTRY_DSN && SENTRY_ENABLED) {
   Sentry.init({
     dsn: SENTRY_DSN,
+    ...sentryPrivacy,
 
     // Performance Monitoring (lower rate for edge)
     // No `tracesSampleRate`, for the same reason as the client and server

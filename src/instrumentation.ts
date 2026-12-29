@@ -26,7 +26,8 @@ export const onRequestError = async (
     const Sentry = await import('@sentry/nextjs');
     Sentry.captureException(err, {
       extra: {
-        path: request.path,
+        // Links can hold private values after the `?`
+        path: request.path.split('?')[0],
         method: request.method,
         routerKind: context.routerKind,
         routePath: context.routePath,
