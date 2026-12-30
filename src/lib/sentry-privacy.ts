@@ -11,7 +11,20 @@ function cutQueries(data: Record<string, unknown> = {}) {
   }
 }
 
-function cleanEvent(event: Pick<Event, "request" | "contexts">) {
+const isScript = /^[^?#]*\.[cm]?[jt]sx?([?#]|$)/
+/** An error in a script written into the page has the page address as its file name. */
+function cleanFrames(event: Pick<Event, "exception">) {
+  for (const { stacktrace } of event.exception?.values ?? []) {
+    for (const frame of stacktrace?.frames ?? []) {
+      const { filename, abs_path } = frame
+      if (filename && !isScript.test(filename)) frame.filename = withoutQuery(filename)
+      if (abs_path && !isScript.test(abs_path)) frame.abs_path = withoutQuery(abs_path)
+    }
+  }
+}
+
+function cleanEvent(event: Pick<Event, "request" | "contexts" | "exception">) {
+  cleanFrames(event)
   // The full address of the page that failed
   cutQueries(event.contexts?.nextjs)
   const { request } = event
