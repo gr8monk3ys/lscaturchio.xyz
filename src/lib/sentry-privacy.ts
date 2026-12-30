@@ -1,4 +1,4 @@
-import type { BrowserOptions, RequestEventData } from "@sentry/nextjs"
+import type { BrowserOptions, Event } from "@sentry/nextjs"
 
 const isAddress = /^(https?:\/)?\//
 const withoutQuery = (address: string) => address.split(/[?#]/)[0]
@@ -11,10 +11,17 @@ function cutQueries(data: Record<string, unknown> = {}) {
   }
 }
 
-function cleanRequest(request: RequestEventData = {}) {
+function cleanEvent(event: Pick<Event, "request" | "contexts">) {
+  // The full address of the page that failed
+  cutQueries(event.contexts?.nextjs)
+  const { request } = event
+  if (!request) return
   // Sentry 10 sends incoming bodies whatever `httpBodies` says.
   delete request.data
   if (request.url) request.url = withoutQuery(request.url)
+  for (const name of Object.keys(request.headers ?? {})) {
+    if (name.toLowerCase() !== "user-agent") delete request.headers?.[name]
+  }
 }
 
 /**
@@ -40,11 +47,11 @@ export const sentryPrivacy = {
     >
   >,
   beforeSend(event) {
-    cleanRequest(event.request)
+    cleanEvent(event)
     return event
   },
   beforeSendTransaction(event) {
-    cleanRequest(event.request)
+    cleanEvent(event)
     cutQueries(event.contexts?.trace?.data)
     event.spans?.forEach((span) => {
       cutQueries(span.data)

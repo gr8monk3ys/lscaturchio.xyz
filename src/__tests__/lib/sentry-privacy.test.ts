@@ -3,6 +3,8 @@ import type { AddressInfo } from "net"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 import * as Sentry from "@sentry/nextjs"
 
+import { sentryPrivacy } from "@/lib/sentry-privacy"
+
 // Built here because Sentry also sends the source lines around an error.
 const secret = (name: string) => ["private", name].join("-")
 const ip = Array(4).fill(9).join(".")
@@ -85,5 +87,18 @@ describe("Sentry leaves private request data out", () => {
     expect(all).toContain('"to":"/api/contact"')
     expect(all.match(/private-\w+/g)).toBeNull()
     expect(all).not.toContain(ip)
+  })
+  it("drops the page a visitor came from, which older browser versions of Sentry add", () => {
+    const event = {
+      request: {
+        url: "https://example.com/",
+        headers: { Referer: `https://example.com/?t=${secret("referer")}`, "User-Agent": "Firefox" },
+      },
+    }
+    const clean = { url: "https://example.com/", headers: { "User-Agent": "Firefox" } }
+    expect(sentryPrivacy.beforeSend({ type: undefined, ...structuredClone(event) }).request).toEqual(clean)
+    expect(
+      sentryPrivacy.beforeSendTransaction({ type: "transaction", ...structuredClone(event) }).request
+    ).toEqual(clean)
   })
 })
