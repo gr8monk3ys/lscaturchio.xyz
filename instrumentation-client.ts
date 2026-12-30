@@ -7,6 +7,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { initBotId } from "botid/client/core";
 import { BOTID_PROTECT } from "@/lib/form-guard/shared";
+import { sentryPrivacy } from "@/lib/sentry-privacy";
 
 // Attaches a BotID challenge token to requests on every route that declares
 // the human form guard; the guard reads the verdict (src/lib/form-guard). A
@@ -36,6 +37,7 @@ const SENTRY_ENABLED = ["production", "preview"].includes(SENTRY_ENVIRONMENT.tri
 if (SENTRY_DSN && SENTRY_ENABLED) {
   Sentry.init({
     dsn: SENTRY_DSN,
+    ...sentryPrivacy,
 
     // No `tracesSampleRate`. `next.config.mjs` sets
     // `treeshake.removeTracing`, which strips the SDK's tracing code from the
@@ -72,16 +74,6 @@ if (SENTRY_DSN && SENTRY_ENABLED) {
       /https?:\/\/(www\.)?lscaturchio\.xyz/,
       /https?:\/\/localhost/,
     ],
-
-    // Add user context before sending
-    beforeSend(event) {
-      // Remove PII from errors
-      if (event.user) {
-        delete event.user.ip_address;
-        delete event.user.email;
-      }
-      return event;
-    },
 
     // Session Replay is deliberately NOT enabled. It recorded 10% of reader
     // sessions and 100% of sessions that hit an error, which the privacy

@@ -4,6 +4,7 @@
  */
 
 import * as Sentry from "@sentry/nextjs";
+import { sentryPrivacy } from "./src/lib/sentry-privacy";
 
 // Only initialize Sentry if DSN is configured
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -24,6 +25,7 @@ const SENTRY_ENABLED = ["production", "preview"].includes(SENTRY_ENVIRONMENT.tri
 if (SENTRY_DSN && SENTRY_ENABLED) {
   Sentry.init({
     dsn: SENTRY_DSN,
+    ...sentryPrivacy,
 
     // Performance Monitoring
     // No `tracesSampleRate`. `next.config.mjs` sets
@@ -45,14 +47,5 @@ if (SENTRY_DSN && SENTRY_ENABLED) {
       // Rate limiting responses (expected behavior)
       "Too Many Requests",
     ],
-
-    // Remove PII before sending
-    beforeSend(event) {
-      if (event.user) {
-        delete event.user.ip_address;
-        delete event.user.email;
-      }
-      return event;
-    },
   });
 }
