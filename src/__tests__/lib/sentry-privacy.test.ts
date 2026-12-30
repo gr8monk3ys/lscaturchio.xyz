@@ -101,4 +101,13 @@ describe("Sentry leaves private request data out", () => {
       sentryPrivacy.beforeSendTransaction({ type: "transaction", ...structuredClone(event) }).request
     ).toEqual(clean)
   })
+
+  it("hides the page address that an inline script error carries as a file name", () => {
+    const files = ["app:///_next/static/chunks/main.js?v=1", "node_modules/next/dist/shared/lib/router.js"]
+    const frames = (page: string) => [page, ...files].map((name) => ({ filename: name, abs_path: name }))
+    const stacktrace = { frames: frames(`app:///reset-password?token=${secret("query")}`) }
+    const event = { type: undefined, exception: { values: [{ stacktrace }] } }
+    sentryPrivacy.beforeSend(event)
+    expect(stacktrace.frames).toEqual(frames("app:///reset-password"))
+  })
 })
